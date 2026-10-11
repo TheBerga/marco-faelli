@@ -1,0 +1,26 @@
+---
+// The site is static: an event that was upcoming at build time may be over by the time
+// the page is viewed. Move those to the archive (or hide them where there is none).
+---
+
+<script>
+  const now = new Date();
+  const oggi = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const prossimi = document.querySelector('[data-prossimi]');
+  const archivio = document.querySelector('[data-archivio]');
+
+  if (prossimi) {
+    const conclusi = [...prossimi.querySelectorAll<HTMLElement>('[data-evento]')].filter(
+      (evento) => (evento.dataset.fine ?? '') < oggi,
+    );
+    for (const evento of conclusi) {
+      if (archivio) archivio.prepend(evento);
+      else evento.remove();
+    }
+    if (archivio?.children.length) document.querySelector<HTMLElement>('[data-archivio-sezione]')?.removeAttribute('hidden');
+    if (!prossimi.querySelector('[data-evento]')) {
+      prossimi.setAttribute('hidden', '');
+      document.querySelector('[data-prossimi-vuoto]')?.removeAttribute('hidden');
+    }
+  }
+</script>

@@ -1,0 +1,122 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { externalUrl } from '../lib/nav';
+import { dayNumber, monthShort, year, longDate, weekday, dateRange } from '../lib/date';
+
+interface Props {
+  evento: CollectionEntry<'eventi'>;
+}
+
+const { evento } = Astro.props;
+const { titolo, data, data_fine, ora, luogo, citta, ruolo, link } = evento.data;
+const { Content } = await render(evento);
+const fine = data_fine && data_fine > data ? data_fine : undefined;
+const quando = fine ? dateRange(data, fine) : `${weekday(data)} ${longDate(data)}`;
+const dove = [luogo, citta].filter(Boolean).join(', ');
+---
+
+<li class="evento" data-evento data-fine={fine ?? data}>
+  <time class="evento__data" datetime={data}>
+    <span class="evento__giorno">{dayNumber(data)}</span>
+    <span class="evento__mese">{monthShort(data)} {year(data)}</span>
+  </time>
+  <div class="evento__corpo">
+    {ruolo && <p class="evento__ruolo">{ruolo}</p>}
+    <h3>{titolo}</h3>
+    <p class="evento__dove">
+      {dove && <strong>{dove}</strong>}
+      <span>{quando}{ora && ` · ore ${ora}`}</span>
+    </p>
+    <div class="evento__testo"><Content /></div>
+    {
+      link && (
+        <a class="freccia" href={externalUrl(link)} rel="noopener">
+          Maggiori informazioni
+        </a>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .evento {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.25rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .evento:last-child {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .evento__data {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .evento__giorno {
+    font-family: var(--display);
+    font-size: 3.25rem;
+    font-weight: 700;
+    line-height: 0.9;
+    font-variant-numeric: lining-nums;
+  }
+  .evento__mese {
+    margin-top: 0.5rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .evento__ruolo {
+    margin: 0 0 0.4rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accento-evento, var(--oro));
+  }
+  h3 {
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+    font-weight: 600;
+  }
+  .evento__dove {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.9rem;
+    margin: 0.6rem 0 0;
+    font-size: 1rem;
+  }
+  .evento__dove span::first-letter {
+    text-transform: uppercase;
+  }
+  .evento__testo {
+    max-width: 40rem;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+  .evento__testo :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .evento__testo:empty {
+    display: none;
+  }
+  .freccia {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .evento {
+      grid-template-columns: 9rem 1fr;
+      gap: 2.5rem;
+      padding-block: 2.25rem;
+    }
+    .evento__giorno {
+      font-size: 4.75rem;
+    }
+  }
+</style>

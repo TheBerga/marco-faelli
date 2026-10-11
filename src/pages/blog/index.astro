@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Testata from '../../components/Testata.astro';
+import PostRiga from '../../components/PostRiga.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Articoli e saggi di Marco Faelli su opera, prassi esecutiva, coro e direzione.">
+  <Testata occhiello="Blog" sotto="Appunti, riflessioni e studi su opera, coro e prassi esecutiva.">Articoli e <em>saggi</em></Testata>
+
+  <section class="sezione carta">
+    <div class="contenitore">
+      {
+        posts.length > 0 ? (
+          <ul class="elenco">
+            {posts.map((post) => (
+              <PostRiga post={post} />
+            ))}
+          </ul>
+        ) : (
+          <p class="vuoto">I primi scritti saranno pubblicati a breve.</p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .elenco {
+    --accento-post: var(--rosso-scuro);
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .elenco :global(.post:first-child) {
+    border-top: 0;
+  }
+  .elenco :global(.post:first-child a) {
+    padding-top: 0;
+  }
+  .elenco :global(h3) {
+    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+  }
+  .vuoto {
+    margin: 0;
+    text-align: center;
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+</style>

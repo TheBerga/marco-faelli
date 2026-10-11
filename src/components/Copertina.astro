@@ -1,0 +1,120 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Foto from './Foto.astro';
+import sito from '../data/sito.json';
+
+interface Props {
+  libro: CollectionEntry<'libri'>;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { libro, sizes = '(min-width: 56rem) 24rem, 70vw', loading = 'lazy' } = Astro.props;
+const { titolo, sottotitolo, coautore, copertina, ordine } = libro.data;
+const tinte = ['gialla', 'rossa', 'nera'];
+const tinta = tinte[(Math.max(ordine, 1) - 1) % tinte.length];
+---
+
+{
+  copertina ? (
+    <div class="copertina copertina--foto">
+      <Foto src={copertina} alt={`Copertina di «${titolo}»`} sizes={sizes} widths={[320, 480, 720, 960]} loading={loading} />
+    </div>
+  ) : (
+    <div class={`copertina copertina--${tinta}`} role="img" aria-label={`Copertina di «${titolo}»`}>
+      <div class="copertina__interno">
+        <p class="copertina__autore">{coautore ? `${coautore} · ${sito.nome}` : sito.nome}</p>
+        <div>
+          <p class="copertina__titolo">{titolo}</p>
+          <span class="copertina__filetto" />
+          {sottotitolo && <p class="copertina__sotto">{sottotitolo}</p>}
+        </div>
+        <p class="copertina__piede">Saggio</p>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .copertina {
+    container-type: inline-size;
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      -6px 0 0 -3px rgba(0, 0, 0, 0.25) inset,
+      0 30px 50px -20px rgba(0, 0, 0, 0.75),
+      0 12px 20px -12px rgba(0, 0, 0, 0.6);
+  }
+  .copertina--foto {
+    aspect-ratio: auto;
+  }
+  .copertina--foto :global(img) {
+    width: 100%;
+  }
+  .copertina--gialla {
+    background: linear-gradient(170deg, #fdecc9, var(--giallo) 50%, var(--giallo-scuro));
+    color: var(--bruno);
+    --accento: var(--rosso);
+  }
+  .copertina--rossa {
+    background: linear-gradient(160deg, #a9111a, #6d0a10);
+    color: var(--avorio);
+    --accento: var(--oro);
+  }
+  .copertina--nera {
+    background: #1b1512;
+    color: var(--avorio);
+    --accento: var(--rosso);
+    outline: 1px solid var(--nero-3);
+  }
+  .copertina__interno {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    margin: 0;
+    padding: 9cqw 8cqw;
+    border: 1px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: -1.6cqw;
+    text-align: center;
+    scale: 0.94;
+  }
+  .copertina p {
+    margin: 0;
+  }
+  .copertina__autore,
+  .copertina__piede {
+    font-family: var(--sans);
+    font-size: 3.4cqw;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .copertina__piede {
+    color: var(--accento);
+  }
+  .copertina__titolo {
+    font-family: var(--display);
+    font-size: 12.5cqw;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .copertina__filetto {
+    display: block;
+    width: 18cqw;
+    height: 2px;
+    margin: 6cqw auto;
+    background: var(--accento);
+  }
+  .copertina__sotto {
+    font-family: var(--display);
+    font-size: 5cqw;
+    font-style: italic;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+</style>

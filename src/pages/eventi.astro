@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import EventoRiga from '../components/EventoRiga.astro';
+import EventiAggiorna from '../components/EventiAggiorna.astro';
+import { getEventi } from '../lib/content';
+
+const { prossimi, passati } = await getEventi();
+---
+
+<Base title="Eventi" description="Concerti, presentazioni e conferenze di Marco Faelli: i prossimi appuntamenti e l’archivio degli eventi passati.">
+  <Testata occhiello="Cartellone" sotto="Concerti, presentazioni, conferenze: gli appuntamenti in programma e quelli già andati in scena.">
+    Eventi
+  </Testata>
+
+  <section class="sezione gialla prossimi">
+    <div class="contenitore">
+      <div class="testata-sezione">
+        <div>
+          <p class="occhiello">In cartellone</p>
+          <h2 class="titolo-sezione">Prossimi <em>appuntamenti</em></h2>
+        </div>
+      </div>
+      <ul class="lista" data-prossimi hidden={prossimi.length === 0}>
+        {prossimi.map((evento) => <EventoRiga evento={evento} />)}
+      </ul>
+      <p class="vuoto" data-prossimi-vuoto hidden={prossimi.length > 0}>
+        Nessun appuntamento in programma al momento.
+      </p>
+    </div>
+  </section>
+
+  <section class="sezione" data-archivio-sezione hidden={passati.length === 0}>
+    <div class="contenitore">
+      <div class="testata-sezione">
+        <div>
+          <p class="occhiello">Archivio</p>
+          <h2 class="titolo-sezione">Eventi <em>passati</em></h2>
+        </div>
+      </div>
+      <ul class="lista lista--archivio" data-archivio>
+        {passati.map((evento) => <EventoRiga evento={evento} />)}
+      </ul>
+    </div>
+  </section>
+  <EventiAggiorna />
+</Base>
+
+<style>
+  .prossimi {
+    --accento-evento: var(--rosso-scuro);
+  }
+  .lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lista--archivio {
+    color: var(--avorio-2);
+  }
+  .lista--archivio :global(.evento__giorno) {
+    color: var(--grigio);
+  }
+  .vuoto {
+    margin: 0;
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+</style>

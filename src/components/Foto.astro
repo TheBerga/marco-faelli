@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { resolveMedia } from '../lib/media';
+
+interface Props {
+  src: string;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { src, alt, widths = [480, 800, 1200, 1600], sizes = '100vw', class: className, loading = 'lazy' } = Astro.props;
+const asset = resolveMedia(src);
+---
+
+{
+  asset ? (
+    <Image
+      src={asset}
+      alt={alt}
+      widths={widths.filter((width) => width <= asset.width).concat(asset.width)}
+      sizes={sizes}
+      class={className}
+      loading={loading}
+    />
+  ) : (
+    <img src={src} alt={alt} class={className} loading={loading} decoding="async" />
+  )
+}

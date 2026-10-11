@@ -1,0 +1,342 @@
+# Configurazione di Pages CMS (https://pagescms.org): il pannello con cui si
+# aggiornano articoli, eventi, libri e testi del sito senza toccare il codice.
+
+media:
+  input: src/media
+  output: /media
+  rename: safe
+  categories: [image]
+
+settings:
+  commit:
+    identity: user
+
+content:
+  - name: blog
+    label: Blog · articoli e saggi
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [titolo, tipo, data, bozza]
+      primary: titolo
+      sort: [data, titolo]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: data
+        label: Data di pubblicazione
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: tipo
+        label: Tipo
+        type: select
+        default: Articolo
+        options:
+          values: [Articolo, Saggio]
+      - name: sommario
+        label: Sommario
+        description: Due o tre righe che presentano lo scritto. Compaiono negli elenchi e in cima alla pagina.
+        type: text
+      - name: immagine
+        label: Immagine di apertura (facoltativa)
+        type: image
+      - name: bozza
+        label: Bozza
+        description: Finché è attivo, lo scritto non compare sul sito.
+        type: boolean
+        default: false
+      - name: body
+        label: Testo
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: eventi
+    label: Eventi
+    type: collection
+    path: src/content/eventi
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{primary}.md"
+    view:
+      fields: [titolo, data, citta]
+      primary: titolo
+      sort: [data, titolo]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: data
+        label: Data
+        description: Il giorno dopo questa data l’evento passa da solo tra quelli passati.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: data_fine
+        label: Data di fine (solo per eventi di più giorni)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: ora
+        label: Ora
+        description: "Per esempio: 20:30"
+        type: string
+      - name: luogo
+        label: Luogo
+        description: Teatro, sala, libreria…
+        type: string
+      - name: citta
+        label: Città
+        type: string
+      - name: ruolo
+        label: Ruolo o tipo di evento
+        description: "Per esempio: Maestro del Coro, Direttore, Incontro con l’autore, Conferenza"
+        type: string
+      - name: link
+        label: Link per maggiori informazioni (facoltativo)
+        description: Indirizzo completo, che inizia con https://
+        type: string
+      - name: body
+        label: Descrizione
+        description: Programma, interpreti, note (facoltativa).
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
+  - name: libri
+    label: Libri
+    type: collection
+    path: src/content/libri
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [titolo, ordine]
+      primary: titolo
+      sort: [ordine, titolo]
+      default:
+        sort: ordine
+        order: asc
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: sottotitolo
+        label: Sottotitolo
+        type: string
+      - name: coautore
+        label: Coautore (se presente)
+        type: string
+      - name: ordine
+        label: Ordine
+        description: Posizione nell’elenco dei libri (1 = primo).
+        type: number
+        default: 9
+      - name: copertina
+        label: Copertina
+        description: Se manca, il sito disegna una copertina tipografica.
+        type: image
+      - name: editore
+        label: Editore
+        type: string
+      - name: anno
+        label: Anno di pubblicazione
+        type: number
+      - name: pagine
+        label: Numero di pagine
+        type: number
+      - name: isbn
+        label: ISBN
+        type: string
+      - name: link_acquisto
+        label: Link per l’acquisto
+        description: Indirizzo completo, che inizia con https://
+        type: string
+      - name: citazione
+        label: Citazione in evidenza
+        description: Una frase del libro, senza virgolette.
+        type: text
+      - name: scena_immagine
+        label: Ritratto per la pagina iniziale
+        description: Se presente, il libro compare nella pagina iniziale come un “atto”, con il sipario che si apre su questa immagine.
+        type: image
+      - name: scena_nome
+        label: Nome sullo sfondo dell’atto
+        description: "Per esempio: Verdi"
+        type: string
+      - name: scena_didascalia
+        label: Didascalia del ritratto
+        type: string
+      - name: presentazioni
+        label: Dove è stato presentato
+        description: Le presentazioni del libro, ciascuna con la sua foto.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{luogo} · {citta}"
+        fields:
+          - name: luogo
+            label: Luogo
+            description: Teatro, libreria, festival…
+            type: string
+            required: true
+          - name: citta
+            label: Città
+            type: string
+          - name: data
+            label: Data
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: descrizione
+            label: Descrizione (facoltativa)
+            description: "Per esempio: chi ha dialogato con l’autore."
+            type: text
+          - name: foto
+            label: Foto
+            type: image
+      - name: body
+        label: Presentazione del libro
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: curriculum
+    label: Biografia
+    type: file
+    path: src/data/curriculum.json
+    format: json
+    fields:
+      - name: formazione
+        label: Formazione
+        description: Lasciare una riga vuota per andare a capo con un nuovo paragrafo.
+        type: text
+      - name: incarichi
+        label: Incarichi nei teatri
+        description: In ordine di tempo. Il primo e l’ultimo compaiono anche nella pagina iniziale.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{periodo} · {ente}"
+        fields:
+          - name: periodo
+            label: Periodo
+            description: "Per esempio: 1989 – 2002, oppure Oggi"
+            type: string
+          - name: ente
+            label: Teatro o istituzione
+            type: string
+          - name: ruolo
+            label: Ruolo
+            type: string
+          - name: nota
+            label: Nota (facoltativa)
+            type: text
+      - name: altre_collaborazioni
+        label: Altre collaborazioni
+        type: text
+      - name: direzione
+        label: Direzione d’orchestra
+        type: text
+      - name: repertorio
+        label: Repertorio sinfonico-corale
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{compositore}"
+        fields:
+          - name: compositore
+            label: Compositore
+            type: string
+          - name: opere
+            label: Opere
+            type: string
+            list: true
+      - name: musica_antica
+        label: Musica antica
+        type: text
+      - name: complessi
+        label: Complessi fondati
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+          - name: descrizione
+            label: Descrizione (facoltativa)
+            type: string
+      - name: didattica
+        label: Didattica
+        type: text
+      - name: materie
+        label: Materie insegnate
+        type: string
+        list: true
+
+  - name: sito
+    label: Impostazioni del sito
+    type: file
+    path: src/data/sito.json
+    format: json
+    fields:
+      - name: nome
+        label: Nome
+        type: string
+      - name: qualifiche
+        label: Qualifiche
+        description: Compaiono sulla locandina della pagina iniziale e in fondo a ogni pagina.
+        type: string
+        list: true
+      - name: descrizione
+        label: Descrizione per Google
+        description: Una o due frasi, usate dai motori di ricerca e quando il sito viene condiviso.
+        type: text
+      - name: presentazione
+        label: Presentazione nella pagina iniziale
+        description: Lasciare una riga vuota per andare a capo con un nuovo paragrafo.
+        type: text
+      - name: ritratto
+        label: Ritratto
+        description: Compare nella pagina iniziale e nella biografia.
+        type: image
+      - name: teatri
+        label: Teatri in locandina
+        description: L’elenco sulla locandina della pagina iniziale.
+        type: string
+        list: true
+      - name: email
+        label: Email di contatto
+        type: string
+      - name: facebook
+        label: Pagina Facebook (indirizzo completo)
+        type: string
+      - name: instagram
+        label: Profilo Instagram (indirizzo completo)
+        type: string
+      - name: youtube
+        label: Canale YouTube (indirizzo completo)
+        type: string
+      - name: chiave_web3forms
+        label: Chiave del modulo di contatto
+        type: string
+        hidden: true

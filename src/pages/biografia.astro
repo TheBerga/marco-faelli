@@ -1,0 +1,345 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import { getLibri } from '../lib/content';
+import cv from '../data/curriculum.json';
+import sito from '../data/sito.json';
+
+const paragrafi = (testo: string) => testo.split(/\n\s*\n/).filter(Boolean);
+const libri = await getLibri();
+---
+
+<Base
+  title="Biografia"
+  description="Il curriculum di Marco Faelli: la formazione, gli incarichi come Direttore del Coro nei teatri italiani, il repertorio sinfonico-corale, la musica antica, l’insegnamento."
+>
+  <Testata occhiello="Curriculum" sotto={sito.qualifiche.join(' · ')}>Biografia</Testata>
+
+  <section class="sezione carta">
+    <div class="contenitore bio">
+      <h2 class="bio__titolo">Formazione</h2>
+      <div class="prosa prosa--capolettera">
+        {paragrafi(cv.formazione).map((p) => <p>{p}</p>)}
+      </div>
+      {
+        sito.ritratto && (
+          <Foto
+            src={sito.ritratto}
+            alt={`Ritratto di ${sito.nome}`}
+            class="bio__ritratto"
+            sizes="(min-width: 56rem) 20rem, 90vw"
+            widths={[480, 720, 960]}
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="sezione">
+    <div class="contenitore">
+      <div class="testata-sezione">
+        <div>
+          <p class="occhiello">Dal 1975</p>
+          <h2 class="titolo-sezione">Nei <em>teatri</em></h2>
+        </div>
+      </div>
+
+      <ol class="incarichi">
+        {
+          cv.incarichi.map((incarico) => (
+            <li>
+              <p class="incarichi__periodo">{incarico.periodo}</p>
+              <div>
+                <h3>{incarico.ente}</h3>
+                <p class="incarichi__ruolo">{incarico.ruolo}</p>
+                {incarico.nota && <p class="incarichi__nota">{incarico.nota}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="altre">{cv.altre_collaborazioni}</p>
+    </div>
+  </section>
+
+  <section class="sezione gialla">
+    <div class="contenitore">
+      <div class="repertorio__testa">
+        <p class="occhiello">Sul podio</p>
+        <h2 class="titolo-sezione">Direttore <em>d’orchestra</em></h2>
+        <div class="prosa">
+          {paragrafi(cv.direzione).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <div class="fregio" aria-hidden="true"><span></span></div>
+      <h3 class="repertorio__titolo">Repertorio sinfonico-corale</h3>
+      <ul class="cartellone repertorio">
+        {
+          cv.repertorio.map((voce) => (
+            <li class="cartellone__riga">
+              <span class="cartellone__voce">{voce.compositore}</span>
+              <span class="cartellone__valore">{voce.opere.join(' · ')}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione carta">
+    <div class="contenitore bio">
+      <h2 class="bio__titolo">Musica antica</h2>
+      <div>
+        <div class="prosa">
+          {paragrafi(cv.musica_antica).map((p) => <p>{p}</p>)}
+        </div>
+        <ul class="complessi">
+          {
+            cv.complessi.map((complesso) => (
+              <li>
+                <strong>{complesso.nome}</strong>
+                {complesso.descrizione && <span>{complesso.descrizione}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione carta bio--seguito">
+    <div class="contenitore bio">
+      <h2 class="bio__titolo">Saggi</h2>
+      <ul class="saggi">
+        {
+          libri.map((libro) => (
+            <li>
+              <a href={`/libri/${libro.id}/`}>
+                <em>{libro.data.titolo}</em>
+              </a>
+              {libro.data.sottotitolo && <span>{libro.data.sottotitolo}</span>}
+              {libro.data.coautore && <span>In collaborazione con {libro.data.coautore}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione carta bio--seguito">
+    <div class="contenitore bio">
+      <h2 class="bio__titolo">Didattica</h2>
+      <div>
+        <div class="prosa">
+          {paragrafi(cv.didattica).map((p) => <p>{p}</p>)}
+        </div>
+        <h3 class="materie__titolo">Materie insegnate</h3>
+        <ul class="materie">
+          {cv.materie.map((materia) => <li>{materia}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bio {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  .bio__titolo {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rosso-scuro);
+  }
+  .bio :global(.bio__ritratto) {
+    width: 100%;
+    max-width: 22rem;
+    filter: grayscale(1) contrast(1.05);
+    border-bottom: 4px solid var(--rosso);
+  }
+  .bio--seguito {
+    padding-top: 0;
+  }
+  .bio--seguito .bio::before {
+    content: '';
+    grid-column: 1 / -1;
+    height: 1px;
+    margin-bottom: clamp(1.5rem, 5vw, 3.5rem);
+    background: rgba(23, 18, 14, 0.2);
+  }
+  @media (min-width: 56rem) {
+    .bio {
+      grid-template-columns: 16rem minmax(0, var(--prose)) 1fr;
+    }
+  }
+
+  /* Incarichi */
+  .incarichi {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .incarichi li {
+    display: grid;
+    gap: 0.5rem 3rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--nero-3);
+  }
+  .incarichi li:last-child {
+    border-bottom: 1px solid var(--nero-3);
+  }
+  .incarichi__periodo {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    color: var(--oro);
+    white-space: nowrap;
+  }
+  .incarichi h3 {
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  }
+  .incarichi__ruolo {
+    margin: 0.5rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--avorio-2);
+  }
+  .incarichi__nota {
+    max-width: 38rem;
+    margin: 0.8rem 0 0;
+    color: var(--grigio);
+  }
+  .incarichi li:last-child .incarichi__periodo {
+    color: var(--rosso);
+    font-style: italic;
+  }
+  .altre {
+    max-width: 42rem;
+    margin: 2.5rem 0 0;
+    color: var(--avorio-2);
+  }
+  @media (min-width: 48rem) {
+    .incarichi li {
+      grid-template-columns: 13rem 1fr;
+      align-items: baseline;
+    }
+    .incarichi__periodo {
+      font-size: 1.9rem;
+    }
+  }
+
+  /* Repertorio */
+  .repertorio__testa .prosa {
+    margin-top: 1.75rem;
+  }
+  .gialla .fregio {
+    margin-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  }
+  .gialla .fregio span {
+    background: var(--rosso-scuro);
+  }
+  .repertorio__titolo {
+    margin-bottom: 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .repertorio {
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 40rem) {
+    .repertorio .cartellone__riga {
+      flex-direction: column;
+      gap: 0.1rem;
+      padding-block: 0.8rem;
+      border-bottom: 1px dotted rgba(23, 18, 14, 0.45);
+    }
+    .repertorio .cartellone__riga::before {
+      display: none;
+    }
+    .repertorio .cartellone__valore {
+      max-width: none;
+      text-align: left;
+    }
+  }
+
+  /* Complessi, saggi, materie */
+  .complessi,
+  .saggi,
+  .materie {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .complessi {
+    max-width: var(--prose);
+    margin-top: 2.5rem;
+    border-top: 2px solid var(--inchiostro);
+  }
+  .complessi li,
+  .saggi li {
+    display: flex;
+    flex-direction: column;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba(23, 18, 14, 0.2);
+  }
+  .complessi strong,
+  .saggi a {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .saggi {
+    max-width: var(--prose);
+  }
+  .saggi li:first-child {
+    padding-top: 0;
+  }
+  .saggi a {
+    color: var(--rosso-scuro);
+    text-decoration: none;
+  }
+  .saggi a:hover {
+    text-decoration: underline;
+  }
+  .complessi span,
+  .saggi span {
+    color: #5a4d40;
+  }
+  .materie__titolo {
+    margin: 2.5rem 0 1rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rosso-scuro);
+  }
+  .materie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: var(--prose);
+  }
+  .materie li {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(23, 18, 14, 0.4);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+  }
+</style>

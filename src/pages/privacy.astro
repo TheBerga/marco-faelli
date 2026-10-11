@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import sito from '../data/sito.json';
+---
+
+<Base title="Privacy" description="Informativa sul trattamento dei dati personali del sito di Marco Faelli.">
+  <Testata occhiello="Informativa">Privacy</Testata>
+
+  <section class="sezione carta">
+    <div class="contenitore pagina">
+      <div class="prosa">
+        <p>
+          Questo sito è il sito personale di {sito.nome}, che è titolare del trattamento dei dati raccolti attraverso il
+          modulo di contatto{sito.email && <>, raggiungibile all’indirizzo <a href={`mailto:${sito.email}`}>{sito.email}</a></>}.
+        </p>
+
+        <h2>Quali dati vengono raccolti</h2>
+        <p>
+          Il sito non usa cookie di profilazione né strumenti di tracciamento. Gli unici dati personali trattati sono
+          quelli inseriti volontariamente nel modulo di contatto: nome, indirizzo email e contenuto del messaggio.
+        </p>
+
+        <h2>Perché e per quanto tempo</h2>
+        <p>
+          I dati vengono usati soltanto per rispondere alla richiesta ricevuta e sono conservati per il tempo necessario
+          a gestirla. Non vengono ceduti a terzi né usati per l’invio di comunicazioni promozionali.
+        </p>
+
+        <h2>Servizi tecnici</h2>
+        <p>
+          I messaggi del modulo sono recapitati tramite il servizio Web3Forms; il sito è ospitato da Vercel. Entrambi
+          trattano i dati come fornitori tecnici, per il solo tempo necessario a erogare il servizio.
+        </p>
+
+        <h2>I tuoi diritti</h2>
+        <p>
+          In qualsiasi momento puoi chiedere di accedere ai tuoi dati, di correggerli o di cancellarli scrivendo
+          {sito.email ? <> a <a href={`mailto:${sito.email}`}>{sito.email}</a></> : <> attraverso il <a href="/contatti/">modulo di contatto</a></>}.
+          Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pagina {
+    display: grid;
+    justify-items: center;
+  }
+</style>

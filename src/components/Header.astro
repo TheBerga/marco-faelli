@@ -1,0 +1,262 @@
+---
+import { nav } from '../lib/nav';
+import sito from '../data/sito.json';
+
+const path = Astro.url.pathname;
+const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+---
+
+<header class="intestazione">
+  <div class="contenitore intestazione__riga">
+    <a class="marchio" href="/" aria-label={`${sito.nome} — pagina iniziale`}>
+      <span>Marco</span> <span>Faelli</span>
+    </a>
+
+    <nav class="menu" aria-label="Navigazione principale">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button class="apri" type="button" aria-expanded="false" aria-controls="menu-mobile">
+      <span class="apri__testo">Menu</span>
+      <span class="apri__icona" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="mobile" id="menu-mobile" hidden>
+    <nav aria-label="Navigazione principale">
+      <ol>
+        {
+          nav.map((item, index) => (
+            <li>
+              <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                <span class="mobile__atto">{numerals[index]}</span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <p class="mobile__firma">{sito.qualifiche.join(' · ')}</p>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.apri');
+  const panel = document.getElementById('menu-mobile');
+
+  function setOpen(open: boolean) {
+    if (!button || !panel) return;
+    button.setAttribute('aria-expanded', String(open));
+    button.querySelector('.apri__testo')!.textContent = open ? 'Chiudi' : 'Menu';
+    panel.hidden = !open;
+    document.documentElement.classList.toggle('menu-aperto', open);
+  }
+
+  button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+  window.matchMedia('(min-width: 56rem)').addEventListener('change', () => setOpen(false));
+</script>
+
+<style>
+  .intestazione {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 9, 8, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--nero-3);
+  }
+  .intestazione__riga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--header);
+  }
+
+  .marchio {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .marchio span:last-child {
+    color: var(--oro);
+  }
+
+  .menu {
+    display: none;
+  }
+  .menu ul {
+    display: flex;
+    gap: clamp(1.25rem, 2.6vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    position: relative;
+    padding-block: 0.5rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--avorio);
+    transition: color 0.2s ease;
+  }
+  .menu a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--oro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .menu a:hover,
+  .menu a[aria-current='page'] {
+    color: var(--oro);
+  }
+  .menu a:hover::after,
+  .menu a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .apri {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0 0 0 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--avorio);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .apri__icona {
+    position: relative;
+    width: 1.6rem;
+    height: 0.7rem;
+  }
+  .apri__icona i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--oro);
+    transition: transform 0.3s ease, top 0.3s ease;
+  }
+  .apri__icona i:first-child {
+    top: 0;
+  }
+  .apri__icona i:last-child {
+    top: calc(100% - 2px);
+  }
+  .apri[aria-expanded='true'] .apri__icona i:first-child {
+    top: calc(50% - 1px);
+    transform: rotate(45deg);
+  }
+  .apri[aria-expanded='true'] .apri__icona i:last-child {
+    top: calc(50% - 1px);
+    transform: rotate(-45deg);
+  }
+
+  .mobile {
+    /* Absolute, not fixed: the header's backdrop-filter would trap a fixed panel inside it */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - var(--header));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem var(--gutter) 2.5rem;
+    background:
+      radial-gradient(ellipse 120% 60% at 50% 110%, rgba(196, 22, 31, 0.35), transparent 70%),
+      var(--nero);
+    overflow-y: auto;
+  }
+  .mobile[hidden] {
+    display: none;
+  }
+  .mobile ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mobile li {
+    border-bottom: 1px solid var(--nero-3);
+  }
+  .mobile a {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block: 1.1rem;
+    font-family: var(--display);
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-weight: 450;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .mobile a[aria-current='page'] {
+    color: var(--oro);
+    font-style: italic;
+  }
+  .mobile__atto {
+    width: 2rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--rosso);
+  }
+  .mobile__firma {
+    margin: 2rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grigio);
+  }
+
+  :global(html.menu-aperto) {
+    overflow: hidden;
+  }
+
+  @media (min-width: 56rem) {
+    .menu {
+      display: block;
+    }
+    .apri,
+    .mobile {
+      display: none;
+    }
+  }
+</style>

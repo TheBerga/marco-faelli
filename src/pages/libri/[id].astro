@@ -1,0 +1,294 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Copertina from '../../components/Copertina.astro';
+import Foto from '../../components/Foto.astro';
+import { getLibri } from '../../lib/content';
+import { longDate } from '../../lib/date';
+import { externalUrl } from '../../lib/nav';
+import sito from '../../data/sito.json';
+
+export async function getStaticPaths() {
+  const libri = await getLibri();
+  return libri.map((libro) => ({ params: { id: libro.id }, props: { libro } }));
+}
+
+interface Props {
+  libro: CollectionEntry<'libri'>;
+}
+
+const { libro } = Astro.props;
+const { titolo, sottotitolo, coautore, editore, anno, pagine, isbn, link_acquisto, citazione, copertina } = libro.data;
+const { Content } = await render(libro);
+const presentazioni = [...libro.data.presentazioni].sort((a, b) => (b.data ?? '').localeCompare(a.data ?? ''));
+const scheda = [
+  ['Autore', coautore ? `${coautore}, ${sito.nome}` : sito.nome],
+  ['Editore', editore],
+  ['Anno', anno],
+  ['Pagine', pagine],
+  ['ISBN', isbn],
+].filter(([, valore]) => valore);
+---
+
+<Base title={titolo} description={sottotitolo ? `${titolo}. ${sottotitolo}` : titolo} image={copertina} type="article">
+  <header class="frontespizio">
+    <div class="contenitore frontespizio__griglia">
+      <div class="frontespizio__copertina">
+        <Copertina libro={libro} loading="eager" />
+      </div>
+      <div>
+        <p class="occhiello"><a href="/libri/">Libri</a> · {coautore ? `Con ${coautore}` : 'Saggio'}</p>
+        <h1>{titolo}</h1>
+        {sottotitolo && <p class="frontespizio__sotto">{sottotitolo}</p>}
+
+        <dl class="scheda">
+          {
+            scheda.map(([voce, valore]) => (
+              <div>
+                <dt>{voce}</dt>
+                <dd>{valore}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="frontespizio__azioni">
+          {
+            link_acquisto && (
+              <a class="bottone" href={externalUrl(link_acquisto)} rel="noopener">
+                Acquista il libro
+              </a>
+            )
+          }
+          {
+            presentazioni.length > 0 && (
+              <a class="freccia" href="#presentazioni">
+                Dove è stato presentato
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sezione carta">
+    <div class="contenitore testo">
+      {citazione && <blockquote class="citazione">«{citazione}»</blockquote>}
+      <div class="prosa prosa--capolettera">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  {
+    presentazioni.length > 0 && (
+      <section class="sezione" id="presentazioni">
+        <div class="contenitore">
+          <div class="testata-sezione">
+            <div>
+              <p class="occhiello">Incontri con i lettori</p>
+              <h2 class="titolo-sezione">
+                Dove è stato <em>presentato</em>
+              </h2>
+            </div>
+          </div>
+
+          <ul class="presentazioni">
+            {presentazioni.map((presentazione) => (
+              <li>
+                <figure>
+                  {presentazione.foto ? (
+                    <Foto
+                      src={presentazione.foto}
+                      alt={`Presentazione di «${titolo}» – ${presentazione.luogo}`}
+                      sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw"
+                      widths={[480, 720, 960]}
+                    />
+                  ) : (
+                    <div class="presentazioni__segnaposto" aria-hidden="true">
+                      <span>{presentazione.citta ?? presentazione.luogo}</span>
+                    </div>
+                  )}
+                  <figcaption>
+                    {presentazione.data && <time datetime={presentazione.data}>{longDate(presentazione.data)}</time>}
+                    <strong>{presentazione.luogo}</strong>
+                    {presentazione.citta && <span class="presentazioni__citta">{presentazione.citta}</span>}
+                    {presentazione.descrizione && <p>{presentazione.descrizione}</p>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .frontespizio {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    background:
+      radial-gradient(ellipse 60% 100% at 20% 0%, rgba(196, 22, 31, 0.3), transparent 70%),
+      var(--nero);
+    border-bottom: 4px solid var(--oro);
+  }
+  .frontespizio__griglia {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .frontespizio__copertina {
+    width: min(68%, 18rem);
+  }
+  .occhiello a {
+    text-decoration: none;
+  }
+  .occhiello a:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 450;
+  }
+  .frontespizio__sotto {
+    max-width: 36rem;
+    margin: 1.25rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--oro);
+  }
+  .scheda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--nero-3);
+  }
+  .scheda dt {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grigio);
+  }
+  .scheda dd {
+    margin: 0.2rem 0 0;
+    font-size: 1.05rem;
+  }
+  .frontespizio__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .frontespizio__griglia {
+      grid-template-columns: 18rem 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+    }
+    .frontespizio__copertina {
+      width: 100%;
+    }
+  }
+
+  .testo {
+    display: grid;
+    justify-items: center;
+  }
+  .citazione {
+    max-width: 46rem;
+    margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-style: italic;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--rosso-scuro);
+  }
+
+  .presentazioni {
+    display: grid;
+    gap: 2.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .presentazioni figure {
+    margin: 0;
+  }
+  .presentazioni :global(img),
+  .presentazioni__segnaposto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .presentazioni :global(img) {
+    filter: saturate(0.9);
+  }
+  .presentazioni__segnaposto {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--giallo);
+    color: var(--bruno);
+    outline: 1px solid var(--bruno);
+    outline-offset: -0.6rem;
+    text-align: center;
+  }
+  .presentazioni__segnaposto span {
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+    border-top: 2px solid var(--rosso);
+    margin-top: 1rem;
+  }
+  figcaption time {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  figcaption strong {
+    margin-top: 0.35rem;
+    font-family: var(--display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .presentazioni__citta {
+    color: var(--grigio);
+  }
+  figcaption p {
+    margin: 0.6rem 0 0;
+    font-size: 0.98rem;
+    color: var(--avorio-2);
+  }
+  @media (min-width: 40rem) {
+    .presentazioni {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .presentazioni {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

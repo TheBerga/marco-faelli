@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Pagina non trovata">
+  <section class="sipario-calato">
+    <div class="contenitore">
+      <p class="occhiello">Errore 404</p>
+      <h1>Sipario <em>calato</em></h1>
+      <p>La pagina che cerchi non è in cartellone, oppure è stata spostata.</p>
+      <a class="bottone" href="/">Torna all’inizio</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sipario-calato {
+    display: grid;
+    place-items: center;
+    min-height: 70svh;
+    padding-block: 5rem;
+    text-align: center;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 40%, rgba(0, 0, 0, 0.7)),
+      repeating-linear-gradient(90deg, #3a0508 0, #8f0e16 2.4%, #b9141d 4.2%, #7a0b12 6.4%, #2f0406 9%, #6a0a10 11%, #3a0508 12.5%);
+  }
+  h1 {
+    font-size: clamp(3rem, 11vw, 7rem);
+  }
+  p:not(.occhiello) {
+    margin: 1.5rem 0 2.5rem;
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,163 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import { getPosts } from '../../lib/content';
+import { longDate } from '../../lib/date';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: { post, successivo: posts[index - 1], precedente: posts[index + 1] },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  successivo?: CollectionEntry<'blog'>;
+  precedente?: CollectionEntry<'blog'>;
+}
+
+const { post, successivo, precedente } = Astro.props;
+const { titolo, data, tipo, sommario, immagine, bozza } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={titolo} description={sommario} image={immagine} type="article">
+  <article>
+    <header class="testata">
+      <div class="contenitore">
+        <p class="occhiello">
+          <a href="/blog/">Blog</a> · {tipo}{bozza && ' · Bozza'}
+        </p>
+        <h1 class="titolo">{titolo}</h1>
+        <p class="testata__sotto"><time datetime={data}>{longDate(data)}</time></p>
+      </div>
+    </header>
+
+    <div class="sezione carta">
+      <div class="contenitore corpo">
+        {
+          immagine && (
+            <Foto src={immagine} alt="" class="corpo__immagine" sizes="(min-width: 60rem) 56rem, 100vw" loading="eager" />
+          )
+        }
+        {sommario && <p class="corpo__sommario">{sommario}</p>}
+        <div class="prosa prosa--capolettera">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    (precedente || successivo) && (
+      <nav class="altri" aria-label="Altri scritti">
+        <div class="contenitore altri__griglia">
+          {precedente ? (
+            <a href={`/blog/${precedente.id}/`}>
+              <span>← Precedente</span>
+              <strong>{precedente.data.titolo}</strong>
+            </a>
+          ) : (
+            <span />
+          )}
+          {successivo && (
+            <a class="altri__dx" href={`/blog/${successivo.id}/`}>
+              <span>Successivo →</span>
+              <strong>{successivo.data.titolo}</strong>
+            </a>
+          )}
+        </div>
+      </nav>
+    )
+  }
+</Base>
+
+<style>
+  .occhiello a {
+    text-decoration: none;
+  }
+  .occhiello a:hover {
+    text-decoration: underline;
+  }
+  .testata .titolo {
+    max-width: 56rem;
+    margin-inline: auto;
+    font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+  }
+  .testata__sotto {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .corpo {
+    display: grid;
+    justify-items: center;
+  }
+  .corpo :global(.corpo__immagine) {
+    width: 100%;
+    max-width: 56rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .corpo__sommario {
+    max-width: var(--prose);
+    width: 100%;
+    margin: 0 0 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(23, 18, 14, 0.25);
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--rosso-scuro);
+  }
+  .prosa {
+    width: 100%;
+  }
+
+  .altri {
+    padding-block: 2.5rem;
+    border-bottom: 1px solid var(--nero-3);
+  }
+  .altri__griglia {
+    display: grid;
+    gap: 2rem;
+  }
+  .altri a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+  .altri span {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .altri strong {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .altri a:hover strong {
+    color: var(--oro);
+  }
+  @media (min-width: 48rem) {
+    .altri__griglia {
+      grid-template-columns: 1fr 1fr;
+    }
+    .altri__dx {
+      text-align: right;
+      align-items: flex-end;
+    }
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Testata from '../../components/Testata.astro';
+import Copertina from '../../components/Copertina.astro';
+import { getLibri } from '../../lib/content';
+
+const libri = await getLibri();
+---
+
+<Base
+  title="Libri"
+  description="I saggi di Marco Faelli sulla prassi esecutiva del melodramma: «Filologia della prassi verdiana» e «Puccini e i suoi interpreti»."
+>
+  <Testata occhiello="I saggi" sotto="La prassi esecutiva del melodramma, da Verdi a Puccini, ricostruita sulle fonti.">Libri</Testata>
+
+  <section class="sezione scaffale">
+    <div class="contenitore">
+      {
+        libri.map((libro, index) => (
+          <article class="volume">
+            <a class="volume__copertina" href={`/libri/${libro.id}/`} tabindex="-1" aria-hidden="true">
+              <Copertina libro={libro} loading={index === 0 ? 'eager' : 'lazy'} />
+            </a>
+            <div class="volume__testo">
+              <p class="occhiello">
+                {libro.data.coautore ? `Con ${libro.data.coautore}` : 'Saggio'}
+                {libro.data.anno && ` · ${libro.data.anno}`}
+              </p>
+              <h2>
+                <a href={`/libri/${libro.id}/`}>{libro.data.titolo}</a>
+              </h2>
+              {libro.data.sottotitolo && <p class="volume__sotto">{libro.data.sottotitolo}</p>}
+              {libro.data.citazione && <blockquote>«{libro.data.citazione}»</blockquote>}
+              <div class="volume__azioni">
+                <a class="freccia" href={`/libri/${libro.id}/`}>
+                  Scopri il libro
+                </a>
+                {libro.data.presentazioni.length > 0 && (
+                  <a class="volume__presentato" href={`/libri/${libro.id}/#presentazioni`}>
+                    Presentato in {libro.data.presentazioni.length}{' '}
+                    {libro.data.presentazioni.length === 1 ? 'occasione' : 'occasioni'}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .scaffale {
+    background: linear-gradient(to bottom, var(--nero), #1c0708 55%, var(--nero));
+  }
+  .volume {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--nero-3);
+  }
+  .volume:first-child {
+    padding-top: 0;
+  }
+  .volume:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .volume__copertina {
+    display: block;
+    text-decoration: none;
+    width: min(70%, 17rem);
+    transition: transform 0.4s ease;
+  }
+  .volume__copertina:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+  h2 {
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--oro);
+  }
+  .volume__sotto {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--oro);
+  }
+  blockquote {
+    max-width: 36rem;
+    margin: 1.75rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--rosso);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--avorio-2);
+  }
+  .volume__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+  .volume__presentato {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--grigio);
+  }
+  @media (min-width: 48rem) {
+    .volume {
+      grid-template-columns: 17rem 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .volume__copertina {
+      width: 100%;
+    }
+    .volume:nth-child(even) {
+      grid-template-columns: 1fr 17rem;
+    }
+    .volume:nth-child(even) .volume__copertina {
+      order: 2;
+    }
+  }
+</style>

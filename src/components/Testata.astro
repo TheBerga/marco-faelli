@@ -1,0 +1,16 @@
+---
+interface Props {
+  occhiello?: string;
+  sotto?: string;
+}
+
+const { occhiello, sotto } = Astro.props;
+---
+
+<header class="testata">
+  <div class="contenitore">
+    {occhiello && <p class="occhiello">{occhiello}</p>}
+    <h1><slot /></h1>
+    {sotto && <p class="testata__sotto">{sotto}</p>}
+  </div>
+</header>
