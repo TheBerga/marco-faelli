@@ -1,13 +1,12 @@
 {
   "nome": "Marco Faelli",
   "qualifiche": [
-    "Direttore di coro",
+    "Direttore di corooo",
     "Direttore d’orchestra",
     "Saggista"
   ],
   "descrizione": "Marco Faelli, direttore di coro e d’orchestra, saggista. Dal Teatro alla Scala all’Arena di Verona, dal Teatro Regio di Parma al San Carlo di Napoli.",
   "presentazione": "Direttore di coro e d’orchestra, si è formato al Teatro alla Scala accanto a Romano Gandolfi e ha poi guidato i cori del Teatro Carlo Felice di Genova, del Teatro Regio di Parma, dell’Arena di Verona, del Teatro Lirico di Cagliari e del Teatro di San Carlo di Napoli. Oggi è Direttore del Coro al Festival Pucciniano di Torre del Lago.\n\nAlla pratica del podio affianca la ricerca: sulla musica antica, con i complessi da lui fondati a Parma, e sulla prassi esecutiva del melodramma, a cui ha dedicato i saggi su Verdi e su Puccini.",
-  "ritratto": "",
   "teatri": [
     "Teatro alla Scala",
     "Teatro Carlo Felice",
@@ -16,10 +15,5 @@
     "Teatro Lirico di Cagliari",
     "Teatro di San Carlo",
     "Festival Pucciniano"
-  ],
-  "email": "",
-  "facebook": "",
-  "instagram": "",
-  "youtube": "",
-  "chiave_web3forms": ""
+  ]
 }
