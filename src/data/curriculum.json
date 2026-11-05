@@ -2,92 +2,238 @@
   "formazione": "Laureato in Fisica Teorica presso l’Università di Parma, dopo gli studi di Composizione con Bruno Bettinelli si è diplomato in Direzione d’Orchestra presso il Conservatorio «G. Verdi» di Milano con Gabriele Bellini, perfezionandosi in seguito presso l’Accademia «Ottorino Respighi» di Roma con Ferenc Nagy e Hans Priem Bergrath, e quindi presso «I Pomeriggi Musicali» con Gianluigi Gelmetti.\n\nHa inoltre seguito per un certo periodo l’attività di Peter Maag, uno dei principali punti di riferimento (assieme ad Aldo Ceccato) per la sua formazione d’interprete.",
   "incarichi": [
     {
-      "periodo": "1975",
-      "ruolo": "Maestro Sostituto",
-      "ente": "Teatro Regio di Parma",
-      "nota": "Inizio dell’attività artistica."
-    },
-    {
       "periodo": "1980 – 1986",
-      "ruolo": "Assistente alla Direzione del Coro, quindi Altro Maestro del Coro",
       "ente": "Teatro alla Scala, Milano",
+      "ruolo": "Assistente alla Direzione del Coro, quindi Altro Maestro del Coro",
       "nota": "Collabora con Romano Gandolfi, di cui è stato allievo per la direzione corale, e con Giulio Bertola. Negli stessi anni è anche Direttore del Coro di Voci Bianche."
     },
     {
+      "periodo": "1975",
+      "ente": "Teatro Regio di Parma",
+      "ruolo": "Maestro Sostituto",
+      "nota": "Inizio dell’attività artistica."
+    },
+    {
       "periodo": "1986 – 1988",
-      "ruolo": "Direttore del Coro",
       "ente": "Teatro Carlo Felice, Genova",
-      "nota": ""
+      "ruolo": "Direttore del Coro"
     },
     {
       "periodo": "1989 – 2002",
-      "ruolo": "Direttore del Coro",
       "ente": "Teatro Regio di Parma",
-      "nota": ""
+      "ruolo": "Direttore del Coro"
     },
     {
       "periodo": "1996 – 2006",
-      "ruolo": "Direttore del Coro",
       "ente": "Fondazione Arturo Toscanini, Parma",
-      "nota": ""
+      "ruolo": "Direttore del Coro"
     },
     {
       "periodo": "2002 – 2010",
-      "ruolo": "Direttore del Coro",
       "ente": "Arena di Verona",
-      "nota": ""
+      "ruolo": "Direttore del Coro"
     },
     {
       "periodo": "2011 – 2014",
-      "ruolo": "Direttore del Coro",
       "ente": "Teatro Lirico di Cagliari",
+      "ruolo": "Direttore del Coro",
       "nota": "Nelle stagioni 2012 e 2013, su nomina del Sindaco, è anche Consulente Artistico del Teatro."
     },
     {
       "periodo": "2014 – 2018",
-      "ruolo": "Direttore del Coro",
       "ente": "Teatro di San Carlo, Napoli",
-      "nota": ""
+      "ruolo": "Direttore del Coro"
     },
     {
       "periodo": "Oggi",
-      "ruolo": "Direttore del Coro",
       "ente": "Festival Pucciniano, Torre del Lago",
-      "nota": ""
+      "ruolo": "Direttore del Coro"
     }
   ],
   "altre_collaborazioni": "Ha anche svolto attività di Direttore del Coro con i complessi di Radio France e della Radiotelevisione Spagnola, e presso il Teatro «Giuseppe Verdi» di Salerno. Come Direttore del Coro ha al suo attivo molte registrazioni discografiche.",
   "direzione": "Ha esordito come Direttore d’orchestra presso il Teatro Comunale dell’Opera di Genova, e ha poi diretto opere liriche e concerti sinfonici in Italia e all’estero; per alcuni anni è stato anche Direttore Principale dell’Orchestra Filarmonica di Parma (poi Orchestra del Teatro Regio di Parma).\n\nSi è specializzato soprattutto nel settore sinfonico-corale.",
   "repertorio": [
-    { "compositore": "Verdi", "opere": ["Requiem"] },
-    { "compositore": "Mozart", "opere": ["Requiem", "Grande Messa in do minore", "Davidde penitente", "Vesperae solennes de confessore", "Krönungsmesse"] },
-    { "compositore": "Beethoven", "opere": ["Christus am Ölberge", "Nona Sinfonia", "Fantasia per pianoforte, coro e orchestra"] },
-    { "compositore": "Bach", "opere": ["Weihnachtsoratorium", "Passione secondo Giovanni", "Passione secondo Matteo", "Magnificat", "Messe e Cantate"] },
-    { "compositore": "Händel", "opere": ["Dettinger Te Deum", "Utrecht Te Deum", "Dixit Dominus", "Messia", "Israele in Egitto", "Giuda Maccabeo"] },
-    { "compositore": "Haydn", "opere": ["Die Schöpfung", "Theresienmesse", "Missa Sancti Nicolai", "Te Deum"] },
-    { "compositore": "Vivaldi", "opere": ["Gloria", "Credo", "Magnificat", "Dixit Dominus", "Lauda Jerusalem", "Stabat Mater"] },
-    { "compositore": "Rossini", "opere": ["Stabat Mater", "Petite Messe Solennelle"] },
-    { "compositore": "Telemann", "opere": ["Oratorio di Natale"] },
-    { "compositore": "Buxtehude", "opere": ["Oratorio di Pasqua"] },
-    { "compositore": "Charpentier", "opere": ["Te Deum"] },
-    { "compositore": "Carissimi", "opere": ["Oratori"] },
-    { "compositore": "Cavalieri", "opere": ["La Rappresentatione di Anima et di Corpo"] },
-    { "compositore": "G. Gabrieli", "opere": ["Sacrae Symphoniae"] },
-    { "compositore": "Lully", "opere": ["Te Deum", "Dies Irae", "Alcidiane e Polexandre"] },
-    { "compositore": "Purcell", "opere": ["Cantate e Anthems"] },
-    { "compositore": "Pergolesi", "opere": ["Stabat Mater"] },
-    { "compositore": "Schütz", "opere": ["Historia der Geburt Christi", "Historia der Auferstehung"] },
-    { "compositore": "Salieri", "opere": ["Hofkapellmeistermesse"] },
-    { "compositore": "Saint-Saëns", "opere": ["Oratorio di Natale"] },
-    { "compositore": "Poulenc", "opere": ["Stabat Mater"] },
-    { "compositore": "Orff", "opere": ["Carmina Burana", "Catulli Carmina"] },
-    { "compositore": "Stravinsky", "opere": ["Les Noces", "Messa", "Sinfonia di Salmi"] }
+    {
+      "compositore": "Verdi",
+      "opere": [
+        "Requiem"
+      ]
+    },
+    {
+      "compositore": "Mozart",
+      "opere": [
+        "Requiem",
+        "Grande Messa in do minore",
+        "Davidde penitente",
+        "Vesperae solennes de confessore",
+        "Krönungsmesse"
+      ]
+    },
+    {
+      "compositore": "Beethoven",
+      "opere": [
+        "Christus am Ölberge",
+        "Nona Sinfonia",
+        "Fantasia per pianoforte, coro e orchestra"
+      ]
+    },
+    {
+      "compositore": "Bach",
+      "opere": [
+        "Weihnachtsoratorium",
+        "Passione secondo Giovanni",
+        "Passione secondo Matteo",
+        "Magnificat",
+        "Messe e Cantate"
+      ]
+    },
+    {
+      "compositore": "Händel",
+      "opere": [
+        "Dettinger Te Deum",
+        "Utrecht Te Deum",
+        "Dixit Dominus",
+        "Messia",
+        "Israele in Egitto",
+        "Giuda Maccabeo"
+      ]
+    },
+    {
+      "compositore": "Haydn",
+      "opere": [
+        "Die Schöpfung",
+        "Theresienmesse",
+        "Missa Sancti Nicolai",
+        "Te Deum"
+      ]
+    },
+    {
+      "compositore": "Vivaldi",
+      "opere": [
+        "Gloria",
+        "Credo",
+        "Magnificat",
+        "Dixit Dominus",
+        "Lauda Jerusalem",
+        "Stabat Mater"
+      ]
+    },
+    {
+      "compositore": "Rossini",
+      "opere": [
+        "Stabat Mater",
+        "Petite Messe Solennelle"
+      ]
+    },
+    {
+      "compositore": "Telemann",
+      "opere": [
+        "Oratorio di Natale"
+      ]
+    },
+    {
+      "compositore": "Buxtehude",
+      "opere": [
+        "Oratorio di Pasqua"
+      ]
+    },
+    {
+      "compositore": "Charpentier",
+      "opere": [
+        "Te Deum"
+      ]
+    },
+    {
+      "compositore": "Carissimi",
+      "opere": [
+        "Oratori"
+      ]
+    },
+    {
+      "compositore": "Cavalieri",
+      "opere": [
+        "La Rappresentatione di Anima et di Corpo"
+      ]
+    },
+    {
+      "compositore": "G. Gabrieli",
+      "opere": [
+        "Sacrae Symphoniae"
+      ]
+    },
+    {
+      "compositore": "Lully",
+      "opere": [
+        "Te Deum",
+        "Dies Irae",
+        "Alcidiane e Polexandre"
+      ]
+    },
+    {
+      "compositore": "Purcell",
+      "opere": [
+        "Cantate e Anthems"
+      ]
+    },
+    {
+      "compositore": "Pergolesi",
+      "opere": [
+        "Stabat Mater"
+      ]
+    },
+    {
+      "compositore": "Schütz",
+      "opere": [
+        "Historia der Geburt Christi",
+        "Historia der Auferstehung"
+      ]
+    },
+    {
+      "compositore": "Salieri",
+      "opere": [
+        "Hofkapellmeistermesse"
+      ]
+    },
+    {
+      "compositore": "Saint-Saëns",
+      "opere": [
+        "Oratorio di Natale"
+      ]
+    },
+    {
+      "compositore": "Poulenc",
+      "opere": [
+        "Stabat Mater"
+      ]
+    },
+    {
+      "compositore": "Orff",
+      "opere": [
+        "Carmina Burana",
+        "Catulli Carmina"
+      ]
+    },
+    {
+      "compositore": "Stravinsky",
+      "opere": [
+        "Les Noces",
+        "Messa",
+        "Sinfonia di Salmi"
+      ]
+    }
   ],
   "musica_antica": "Con i complessi da lui fondati si è dedicato anche alla musica antica, curando la ricerca, la trascrizione e la riproposta di numerose opere inedite, con speciale attenzione ai criteri esecutivi filologici.\n\nÈ stato per anni Direttore Artistico della rassegna di musica barocca «Incontri Musicali Farnesiani», che si svolge a Parma dal 1997 e di cui è stato fondatore. Nell’ambito di questa rassegna ha proposto in prima esecuzione numerosi inediti, di cui ha curato la trascrizione, in particolare legati alla tradizione musicale delle diverse corti che hanno retto il Ducato di Parma: dai Farnese, ai Borbone, a Maria Luigia d’Austria.",
   "complessi": [
-    { "nome": "Collegium Farnesianum", "descrizione": "Orchestra barocca che opera con strumenti originali" },
-    { "nome": "Coro Cameristico Maria Luigia", "descrizione": "" },
-    { "nome": "Coro Filarmonico di Parma", "descrizione": "" }
+    {
+      "nome": "Collegium Farnesianum",
+      "descrizione": "Orchestra barocca che opera con strumenti originali"
+    },
+    {
+      "nome": "Coro Cameristico Maria Luigia"
+    },
+    {
+      "nome": "Coro Filarmonico di Parma"
+    }
   ],
   "didattica": "Ha svolto intensa attività di pianista accompagnatore in molti concerti, e di docente di «Interpretazione dello spartito lirico», collaborando con il Centro di Perfezionamento per artisti lirici del Teatro alla Scala, con l’Accademia Lirica e Corale Città di Osimo e con la Showa University di Tokyo, dove ha anche tenuto lezioni di direzione d’orchestra e di esercitazioni orchestrali.\n\nÈ stato docente presso i Corsi di formazione della Fondazione Toscanini e ha insegnato presso i Conservatori di Parma, Mantova e Salerno e presso gli Istituti di Alta Formazione «Achille Peri» di Reggio Emilia e «Orazio Vecchi» di Modena.",
   "materie": [
