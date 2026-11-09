@@ -17,9 +17,9 @@ presentazioni:
     data: 2023-10-31
     descrizione: Dialogano con l'autore Maria Mercedes Carrara Verdi, Cristina
       Bersanelli, Giuseppe Martini
-  - luogo: Esempio · Nome della libreria
-    citta: Milano
-    data: 2025-05-10
+  - luogo: Club dei Ventisette
+    citta: Parma
+    data: 2025-04-08
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
