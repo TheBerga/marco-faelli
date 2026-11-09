@@ -34,6 +34,10 @@ presentazioni:
       Lirica di Piacenza, Opera Libera - Ambasciatori di Verdi. Intervengono il
       soprano Marina Rebeka, il tenore Matteo Lippi, il pianista Gianluca
       Ascheri, Dino Rizzo, William Fratti, Marco Faverzani, Giorgio Panicati
+  - luogo: Complesso Monumentale della Pilotta - Auditorium dei voltoni
+    citta: Parma
+    data: 2024-11-09
+    descrizione: Dialoga con l'autore Paola Corani
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
