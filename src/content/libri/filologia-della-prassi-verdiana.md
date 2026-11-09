@@ -12,7 +12,7 @@ scena_immagine: /media/verdi-boldini-1886.jpg
 scena_nome: Verdi
 scena_didascalia: Giovanni Boldini, Ritratto di Giuseppe Verdi, 1886
 presentazioni:
-  - luogo: Viale Gorizia 2
+  - luogo: Circolo "Parma Lirica"
     citta: Parma
     data: 2023-10-31
     descrizione: Dialogano con l'autore Maria Mercedes Carrara Verdi, Cristina
