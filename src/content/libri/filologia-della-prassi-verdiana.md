@@ -38,6 +38,16 @@ presentazioni:
     citta: Parma
     data: 2024-11-09
     descrizione: Dialoga con l'autore Paola Cirani
+  - luogo: TeleReggio - "Il salotto della lirica"
+    citta: Reggio Emilia
+    data: 2025-02-22
+    descrizione: Interviene Joseph Ferro. Conduce Ilaria Notari
+  - luogo: Conservatorio "Luigi Boccherini"
+    citta: Lucca
+    data: 2026-04-28
+  - luogo: Rotary Club Salsomaggiore Terme
+    citta: Salsomaggiore Terme
+    data: 2023-11-23
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
