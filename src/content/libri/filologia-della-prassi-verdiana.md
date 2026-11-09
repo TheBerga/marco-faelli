@@ -2,29 +2,25 @@
 titolo: Filologia della prassi verdiana
 sottotitolo: Come le opere di Verdi venivano realmente eseguite al tempo del Maestro
 ordine: 1
-editore: ""
-anno: ""
-pagine: ""
-isbn: ""
-copertina: ""
-link_acquisto: ""
+editore: Amazon
+anno: 2023
+pagine: 485
+isbn: "9798851530401"
+citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una
+  strana commistione di tradizione e di novità.
 scena_immagine: /media/verdi-boldini-1886.jpg
 scena_nome: Verdi
 scena_didascalia: Giovanni Boldini, Ritratto di Giuseppe Verdi, 1886
-citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una strana commistione di tradizione e di novità.
 presentazioni:
-  - luogo: Esempio · Nome del teatro o della sala
+  - luogo: Viale Gorizia 2
     citta: Parma
-    data: 2025-03-15
-    descrizione: Presentazione di esempio, da sostituire con una vera. Qui si può indicare chi ha dialogato con l’autore.
-    foto: ""
+    data: 2023-10-31
+    descrizione: Dialogano con l'autore Maria Mercedes Carrara Verdi, Cristina
+      Bersanelli, Giuseppe Martini
   - luogo: Esempio · Nome della libreria
     citta: Milano
     data: 2025-05-10
-    descrizione: ""
-    foto: ""
 ---
-
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
 E, in effetti, possiamo affermare che le problematiche inerenti alla prassi esecutiva dell’opera verdiana non sono state finora affrontate se non in modo marginale (e, soprattutto, settoriale), contrariamente a quanto si è fatto per altri stili, dove già da tempo la ricerca storica finalizzata all’esecuzione si è rivelata necessaria per colmare le lacune di una tradizione discontinua.
