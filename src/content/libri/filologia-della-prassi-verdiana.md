@@ -27,6 +27,13 @@ presentazioni:
     citta: Gazoldo degli Ippoliti (MN)
     data: 2024-04-14
     descrizione: Intervengono il baritono Arnaldo Anselmi e il pianista Carlo Benatti
+  - luogo: Sala dei Teatini
+    citta: Piacenza
+    data: 2024-04-21
+    descrizione: Organizzata da Fondazione Teatri di Piacenza, Circolo Amici della
+      Lirica di Piacenza, Opera Libera - Ambasciatori di Verdi. Intervengono il
+      soprano Marina Rebeka, il tenore Matteo Lippi, il pianista Gianluca
+      Ascheri, Dino Rizzo, William Fratti, Marco Faverzani, Giorgio Panicati
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
