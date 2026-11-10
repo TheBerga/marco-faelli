@@ -45,6 +45,7 @@ presentazioni:
     citta: Parma
     data: 2024-11-09
     descrizione: Dialoga con l'autore Paola Cirani
+    foto: /media/foto-da-marco-faelli-5.jpg
   - luogo: TeleReggio - "Il salotto della lirica"
     citta: Reggio Emilia
     data: 2025-02-22
