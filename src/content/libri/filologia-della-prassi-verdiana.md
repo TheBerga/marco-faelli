@@ -32,6 +32,7 @@ presentazioni:
     citta: Gazoldo degli Ippoliti (MN)
     data: 2024-04-14
     descrizione: Intervengono il baritono Arnaldo Anselmi e il pianista Carlo Benatti
+    foto: /media/img20261110232624.jpg
   - luogo: Sala dei Teatini
     citta: Piacenza
     data: 2024-04-21
