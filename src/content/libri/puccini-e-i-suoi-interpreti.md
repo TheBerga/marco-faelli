@@ -2,7 +2,7 @@
 titolo: Puccini e i suoi interpreti
 sottotitolo: Dalla prassi ottocentesca alla prassi contemporanea
 ordine: 2
-copertina: /media/locandina-corretta.jpg
+copertina: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 citazione: Nel periodo in cui Puccini scrive si verifica una rapida evoluzione
   nella pratica vocale e nelle modalità esecutive.
 scena_immagine: /media/puccini-1908.jpg
