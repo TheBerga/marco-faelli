@@ -22,6 +22,7 @@ presentazioni:
   - luogo: Club dei Ventisette
     citta: Parma
     data: 2025-04-08
+    foto: /media/foto-da-marco-faelli-2.jpg
   - luogo: Casa di Riposo per Musicisti - Fondazione Giuseppe Verdi
     citta: Milano
     data: 2025-05-23
