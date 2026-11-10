@@ -26,6 +26,7 @@ presentazioni:
   - luogo: Casa di Riposo per Musicisti - Fondazione Giuseppe Verdi
     citta: Milano
     data: 2025-05-23
+    foto: /media/milano-casa-verdi.jpg
   - luogo: Circolo "Postumia"
     citta: Gazoldo degli Ippoliti (MN)
     data: 2024-04-14
