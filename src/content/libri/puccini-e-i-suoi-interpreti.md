@@ -10,7 +10,7 @@ citazione: Nel periodo in cui Puccini scrive si verifica una rapida evoluzione
 scena_immagine: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 scena_nome: Puccini
 presentazioni:
-  - luogo: Esempio · Nome del teatro o della sala
+  - luogo: Fondazione Festival Puccini, Giardionop
     citta: Torre del Lago
     data: 2025-08-02
     descrizione: Presentazione di esempio, da sostituire con una vera.
