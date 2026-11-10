@@ -50,6 +50,7 @@ presentazioni:
     citta: Reggio Emilia
     data: 2025-02-22
     descrizione: Interviene Joseph Ferro. Conduce Ilaria Notari
+    foto: /media/foto-da-marco-faelli-6.jpg
   - luogo: Conservatorio "Luigi Boccherini"
     citta: Lucca
     data: 2026-04-28
