@@ -26,6 +26,7 @@ presentazioni:
   - luogo: Casa di Riposo per Musicisti - Fondazione Giuseppe Verdi
     citta: Milano
     data: 2025-05-23
+    descrizione: Dialoga con l'autore il Maestro Aldo Ceccato
     foto: /media/milano-casa-verdi.jpg
   - luogo: Circolo "Postumia"
     citta: Gazoldo degli Ippoliti (MN)
