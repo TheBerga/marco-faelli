@@ -2,6 +2,7 @@
 titolo: Filologia della prassi verdiana
 sottotitolo: Come le opere di Verdi venivano realmente eseguite al tempo del Maestro
 ordine: 1
+copertina: /media/marco-faelli-filologia-della-prassi-verdiana.jpg
 editore: Amazon
 anno: 2023
 pagine: 485
