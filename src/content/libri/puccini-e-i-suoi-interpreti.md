@@ -6,7 +6,7 @@ copertina: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 link_acquisto: https://link.amazon/B0eLkq1Se
 citazione: Nel periodo in cui Puccini scrive si verifica una rapida evoluzione
   nella pratica vocale e nelle modalità esecutive.
-scena_immagine: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti-1.jpg
+scena_immagine: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 scena_nome: Puccini
 scena_didascalia: Giacomo Puccini nel 1908 (foto A. Dupont, Library of Congress)
 presentazioni:
