@@ -14,6 +14,7 @@ presentazioni:
     citta: Torre del Lago
     data: 2025-08-02
     descrizione: Presentazione di esempio, da sostituire con una vera.
+    foto: /media/torre-del-lago-giardino-butterfly-2.jpg
 ---
 La letteratura su Giacomo Puccini è molto ampia e analizza in modo approfondito la maggior parte degli aspetti più rilevanti della sua opera. Tuttavia, non è mai stato condotto uno studio completo sui primi interpreti delle composizioni del Maestro, né sulle loro caratteristiche tecniche e artistiche.
 
