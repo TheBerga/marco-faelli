@@ -18,6 +18,7 @@ presentazioni:
     data: 2023-10-31
     descrizione: Dialogano con l'autore Maria Mercedes Carrara Verdi, Cristina
       Bersanelli, Giuseppe Martini
+    foto: /media/foto-da-marco-faelli.jpg
   - luogo: Club dei Ventisette
     citta: Parma
     data: 2025-04-08
