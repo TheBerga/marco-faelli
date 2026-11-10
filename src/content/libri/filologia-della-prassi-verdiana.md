@@ -10,7 +10,7 @@ isbn: "9798851530401"
 link_acquisto: https://link.amazon/B0cM3UY5A
 citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una
   strana commistione di tradizione e di novità.
-scena_immagine: /media/marco-faelli-filologia-della-prassi-verdiana-2.jpg
+scena_immagine: /media/marco-faelli-filologia-della-prassi-verdiana.jpg
 scena_nome: Verdi
 scena_didascalia: Giovanni Boldini, Ritratto di Giuseppe Verdi, 1886
 presentazioni:
