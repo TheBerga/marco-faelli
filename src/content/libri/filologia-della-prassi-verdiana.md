@@ -54,6 +54,7 @@ presentazioni:
   - luogo: Conservatorio "Luigi Boccherini"
     citta: Lucca
     data: 2026-04-28
+    foto: /media/foto-da-marco-faelli-7.jpg
   - luogo: Rotary Club Salsomaggiore Terme
     citta: Salsomaggiore Terme
     data: 2023-11-23
