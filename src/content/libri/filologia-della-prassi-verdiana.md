@@ -12,7 +12,6 @@ citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una
   strana commistione di tradizione e di novità.
 scena_immagine: /media/marco-faelli-filologia-della-prassi-verdiana.jpg
 scena_nome: Verdi
-scena_didascalia: Giovanni Boldini, Ritratto di Giuseppe Verdi, 1886
 presentazioni:
   - luogo: Circolo "Parma Lirica"
     citta: Parma
