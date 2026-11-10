@@ -30,7 +30,7 @@ Images in `src/media` are resized and converted to WebP at build time, so photos
 
 1. **GitHub** — create a repository (private is fine) and push this folder to it.
 2. **Vercel** — "Add New → Project", import the repository. Astro is detected automatically; no settings to change. Every push to `main` redeploys the site in about a minute.
-3. **Domain** — buy the domain at any registrar, add it under Vercel → Project → Settings → Domains and set the DNS records Vercel shows. Then add an environment variable `SITE_URL` (for example `https://www.marcofaelli.it`) under Settings → Environment Variables and redeploy: it is used for the sitemap, RSS feed and link previews.
+3. **Domain** — buy the domain at any registrar, add it under Vercel → Project → Settings → Domains and set the DNS records Vercel shows. Then add an environment variable `SITE_URL` (for example `https://www.marcofaelli.com`) under Settings → Environment Variables and redeploy: it is used for the sitemap, RSS feed and link previews.
 
 ## The editor (Pages CMS)
 

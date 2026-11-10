@@ -5,7 +5,7 @@ import { unified } from '@astrojs/markdown-remark';
 import { remarkMedia } from './src/lib/remark-media.mjs';
 
 // Set SITE_URL in Vercel once the domain is connected (used for sitemap, RSS and social previews).
-const site = process.env.SITE_URL || 'https://www.marcofaelli.it';
+const site = process.env.SITE_URL || 'https://www.marcofaelli.com';
 
 // https://astro.build/config
 export default defineConfig({
