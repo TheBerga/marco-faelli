@@ -7,9 +7,10 @@ editore: Amazon
 anno: 2023
 pagine: 485
 isbn: "9798851530401"
+link_acquisto: https://link.amazon/B0cM3UY5A
 citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una
   strana commistione di tradizione e di novità.
-scena_immagine: /media/verdi-boldini-1886.jpg
+scena_immagine: /media/marco-faelli-filologia-della-prassi-verdiana-1.jpg
 scena_nome: Verdi
 scena_didascalia: Giovanni Boldini, Ritratto di Giuseppe Verdi, 1886
 presentazioni:
