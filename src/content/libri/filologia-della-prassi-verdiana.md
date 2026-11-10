@@ -40,6 +40,7 @@ presentazioni:
       Lirica di Piacenza, Opera Libera - Ambasciatori di Verdi. Intervengono il
       soprano Marina Rebeka, il tenore Matteo Lippi, il pianista Gianluca
       Ascheri, Dino Rizzo, William Fratti, Marco Faverzani, Giorgio Panicati
+    foto: /media/foto-da-marco-faelli-3.jpg
   - luogo: Complesso Monumentale della Pilotta - Auditorium dei voltoni
     citta: Parma
     data: 2024-11-09
