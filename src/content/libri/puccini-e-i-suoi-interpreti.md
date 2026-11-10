@@ -8,7 +8,6 @@ citazione: Nel periodo in cui Puccini scrive si verifica una rapida evoluzione
   nella pratica vocale e nelle modalità esecutive.
 scena_immagine: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 scena_nome: Puccini
-scena_didascalia: Giacomo Puccini nel 1908 (foto A. Dupont, Library of Congress)
 presentazioni:
   - luogo: Esempio · Nome del teatro o della sala
     citta: Torre del Lago
