@@ -9,9 +9,14 @@ pagine: 485
 isbn: "9798851530401"
 link_acquisto: https://link.amazon/B0cM3UY5A
 citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una
-  strana commistione di tradizione e di novità.
+  strana commistione di tradizione e di novità. Infatti, la realtà che emerge da
+  uno studio filologico della prassi dell'epoca è quantomeno sorprendente, e
+  mostra che molte convenzioni, generalmente accettate a proposito della musica
+  di Verdi, richiedono, se esaminate in una prospettiva storica, una sostanziale
+  rivisitazione.
 scena_immagine: /media/marco-faelli-filologia-della-prassi-verdiana.jpg
 scena_nome: Verdi
+scena_didascalia: Giuseppe Verdi
 presentazioni:
   - luogo: Circolo "Parma Lirica"
     citta: Parma
