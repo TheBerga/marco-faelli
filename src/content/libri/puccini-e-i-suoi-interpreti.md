@@ -5,15 +5,25 @@ ordine: 2
 copertina: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 anno: 2026
 link_acquisto: https://link.amazon/B0eLkq1Se
-citazione: Nel periodo in cui Puccini scrive si verifica una rapida evoluzione
-  nella pratica vocale e nelle modalità esecutive.
+citazione: >-
+  Nel periodo in cui Puccini scrive si verifica una rapida evoluzione nella
+  pratica vocale e nelle modalità esecutive, con un progressivo allontanamento
+  dalle consuetudini ottocentesche per approdare alla metodologia novecentesca
+  e, in particolare nell’ambito della vocalità, alla moderna tecnica del canto
+  lirico.
+
+  L’esame delle caratteristiche vocali ed esecutive dei primi interpreti
+  pucciniani e il confronto con quelle dei grandi cantanti verdiani
+  dell’Ottocento, e con la prassi allora dominante, consentono di seguire il
+  processo evolutivo che proprio in quegli anni è in corso, sia sul piano
+  tecnico, sia su quello artistico.
 scena_immagine: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
 scena_nome: Puccini
 presentazioni:
-  - luogo: Fondazione Festival Puccini, Giardionop
+  - luogo: Fondazione Festival Puccini, Giardino Butterfly
     citta: Torre del Lago
     data: 2025-08-02
-    descrizione: Presentazione di esempio, da sostituire con una vera.
+    descrizione: Dialogano con l'autore Giovanni Godi, Paola Cirani, Lisa Domenici
     foto: /media/torre-del-lago-giardino-butterfly-2.jpg
 ---
 La letteratura su Giacomo Puccini è molto ampia e analizza in modo approfondito la maggior parte degli aspetti più rilevanti della sua opera. Tuttavia, non è mai stato condotto uno studio completo sui primi interpreti delle composizioni del Maestro, né sulle loro caratteristiche tecniche e artistiche.
