@@ -10,7 +10,8 @@ const site = process.env.SITE_URL || 'https://www.marcofaelli.com';
 // https://astro.build/config
 export default defineConfig({
   site,
-  integrations: [sitemap()],
+  // The hidden page /un-secolo-denso-di-eventi is reachable only by direct link: keep it out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/un-secolo-denso-di-eventi') })],
   devToolbar: { enabled: false },
   markdown: {
     processor: unified({ remarkPlugins: [remarkMedia] }),

@@ -1,0 +1,593 @@
+---
+// Pagina nascosta: raggiungibile solo con il link diretto, esclusa da menu, sitemap e motori di ricerca.
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/un-secolo.css';
+import { Image } from 'astro:assets';
+import { ambiti, vite, novita, VERDI } from '../data/un-secolo';
+import { LARGHEZZA, ALTEZZA, terra, reticolo, punti, inquadra } from '../lib/mappa-1813';
+
+import verdiRitratto from '../assets/un-secolo/verdi-ritratto.png';
+import casaNatale from '../assets/un-secolo/roncole-casa-natale.png';
+import taro from '../assets/un-secolo/dipartimento-del-taro.png';
+import battesimo from '../assets/un-secolo/atto-di-battesimo.png';
+import lipsia from '../assets/un-secolo/battaglia-di-lipsia.png';
+import austen from '../assets/un-secolo/jane-austen.png';
+import hoffmann from '../assets/un-secolo/hoffmann.png';
+import foscolo from '../assets/un-secolo/foscolo.png';
+import napoleone from '../assets/un-secolo/ingres-napoleone-in-trono.png';
+import riviere from '../assets/un-secolo/ingres-mademoiselle-riviere.png';
+import agamennone from '../assets/un-secolo/ingres-inviati-di-agamennone.png';
+
+const ANNO_MIN = 1740;
+const ANNO_MAX = 1990;
+const x = (anno: number) => ((anno - ANNO_MIN) / (ANNO_MAX - ANNO_MIN)) * 100;
+const tacche = [1750, 1800, 1850, 1900, 1950];
+
+// Tappe della mappa del 1813: quali luoghi si accendono e dove si sposta l'inquadratura.
+const tappe = [
+  { pins: ['lipsia', 'lutzen', 'bautzen', 'dresda', 'parigi'], vista: inquadra(['lipsia', 'lutzen', 'bautzen', 'dresda', 'parigi'], 90) },
+  { pins: ['varsavia', 'lipsia'], vista: inquadra(['varsavia', 'lipsia', 'dresda'], 120) },
+  { pins: ['vitoria', 'sansebastian'], vista: inquadra(['vitoria', 'sansebastian'], 210) },
+  { pins: ['vitoria'], vista: inquadra(['vitoria', 'sansebastian'], 110) },
+  { pins: ['sansebastian'], vista: inquadra(['vitoria', 'sansebastian'], 110) },
+  { pins: ['roncole', 'napoli', 'illiria'], vista: inquadra(['roncole', 'napoli', 'illiria', 'altoadige'], 80) },
+  { pins: ['friuli', 'altoadige', 'trentino', 'cadore', 'polesine', 'illiria'], vista: inquadra(['friuli', 'altoadige', 'trentino', 'cadore', 'polesine', 'illiria', 'roncole'], 50) },
+  { pins: ['caracas'], vista: inquadra(['caracas'], 230) },
+];
+const vistaIntera = `0 0 ${LARGHEZZA} ${ALTEZZA}`;
+
+const capitoli = [
+  { id: 'sipario', nome: 'Sipario' },
+  { id: 'ouverture', nome: 'Ouverture' },
+  { id: 'contemporanei', nome: 'Contemporanei' },
+  { id: 'quando-nasce', nome: 'Quando nasce Verdi' },
+  { id: 'prologo', nome: 'Prologo' },
+  { id: 'atto-1813', nome: '1813' },
+];
+
+// 89 tacche del quadrante: un anno ciascuna, dal 1813 al 1901
+const quadrante = Array.from({ length: VERDI.morte - VERDI.nascita + 1 }, (_, i) => {
+  const a = (i / (VERDI.morte - VERDI.nascita + 1)) * Math.PI * 2 - Math.PI / 2;
+  const lunga = (VERDI.nascita + i) % 10 === 0;
+  const r1 = lunga ? 168 : 174;
+  return {
+    x1: 200 + Math.cos(a) * r1,
+    y1: 200 + Math.sin(a) * r1,
+    x2: 200 + Math.cos(a) * 184,
+    y2: 200 + Math.sin(a) * 184,
+    lunga,
+    anno: VERDI.nascita + i,
+  };
+});
+---
+
+<!doctype html>
+<html lang="it" class="secolo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#0b0908" />
+    <title>1813–1901: un secolo denso di eventi — Marco Faelli</title>
+    <meta name="description" content="Giuseppe Verdi nasce nel 1813 e muore nel 1901: la sua vicenda, quindi, si svolge quasi nell’arco di un secolo." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <div class="grana" aria-hidden="true"></div>
+    <div class="filo" aria-hidden="true"><span></span></div>
+
+    <a class="uscita" href="/">Marco Faelli</a>
+
+    <nav class="capitoli" aria-label="Capitoli">
+      <ol>
+        {
+          capitoli.map((c) => (
+            <li>
+              <a href={`#${c.id}`} data-capitolo={c.id}>
+                <span>{c.nome}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <main>
+      <!-- ============ SIPARIO ============ -->
+      <section id="sipario" class="sipario" data-pin>
+        <div class="palco">
+          <canvas class="polvere" aria-hidden="true"></canvas>
+          <div class="occhio-di-bue" aria-hidden="true"></div>
+          <figure class="ritratto">
+            <div class="cornice-ovale">
+              <Image src={verdiRitratto} alt="Ritratto di Giuseppe Verdi" widths={[332]} loading="eager" />
+            </div>
+          </figure>
+
+          <div class="tenda tenda-sx" aria-hidden="true"><span class="frangia"></span></div>
+          <div class="tenda tenda-dx" aria-hidden="true"><span class="frangia"></span></div>
+          <div class="mantovana" aria-hidden="true"></div>
+
+          <div class="titolo">
+            <h1>
+              <span class="anni"><span>1813</span><span class="trattino">–</span><span>1901</span></span><span class="vh">: </span>
+              <span class="sottotitolo">un secolo denso di eventi</span>
+            </h1>
+            <button class="alza" type="button" data-alza>
+              <span>Alza il sipario</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OUVERTURE ============ -->
+      <section id="ouverture" class="ouverture">
+        <div class="colonna">
+          <p class="apertura" data-reveal>Giuseppe Verdi nasce nel <strong class="oro">1813</strong> e muore nel <strong class="oro">1901</strong>: la sua vicenda, quindi, si svolge quasi nell’arco di un secolo. Ma non si tratta di un <em>“secolo qualunque”</em>: si tratta del periodo che ha visto le più radicali trasformazioni in campo</p>
+          <ul class="campi" aria-label="campi" data-reveal>
+            <li style="--i:0">politico,</li>
+            <li style="--i:1">sociale,</li>
+            <li style="--i:2">filosofico,</li>
+            <li style="--i:3">scientifico,</li>
+            <li style="--i:4">tecnologico,</li>
+            <li style="--i:5">artistico.</li>
+          </ul>
+        </div>
+
+        <div class="musicale" data-reveal>
+          <svg class="pentagramma" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+            {[20, 40, 60, 80, 100].map((y, i) => <path d={`M0 ${y} C 300 ${y - 18}, 900 ${y + 18}, 1200 ${y}`} style={`--i:${i}`} />)}
+          </svg>
+          <p class="musicale-testo"><span class="e">E, ovviamente,</span> <span class="parola">musicale.</span></p>
+        </div>
+
+        <div class="colonna">
+          <p data-reveal>Lo stesso linguaggio verdiano, infatti, partecipa all’evoluzione <em>“esponenziale”</em> del secolo XIX: nato da schemi ancora settecenteschi, raggiungerà aspetti di <em>“modernità”</em> sorprendente.</p>
+          <p class="sorprendente" data-reveal>E sorprendente è il fatto che Verdi, avendo raggiunto un’età assai avanzata per il suo tempo, sia stato testimone di eventi che ci appaiono <span class="distanti"><span>enormemente</span> <span>distanti</span> <span>tra</span> <span>loro</span></span>, e sia stato contemporaneo di personaggi che ci sembrano appartenere a mondi privi di qualsiasi relazione.</p>
+        </div>
+      </section>
+
+      <!-- ============ CONTEMPORANEI ============ -->
+      <section id="contemporanei" class="contemporanei">
+        <p class="occhiello" data-reveal>In particolare:</p>
+
+        <div class="due-mondi">
+          <article class="mondo mondo-prima" data-reveal>
+            <h2>Verdi è stato contemporaneo di:</h2>
+            <p data-ambito="politica"><span data-nome="Napoleone">Napoleone</span>, <span data-nome="Talleyrand">Talleyrand</span>, <span data-nome="Wellington">Wellington</span>, <span data-nome="Metternich">Metternich</span>, <span data-nome="Luigi XVIII">Luigi XVIII</span>, del rivoluzionario <span data-nome="Barras">Barras</span>, di <span data-nome="Francesco I">Francesco I</span>, dello <span data-nome="Zar Nicola I">Zar Nicola I</span>, di <span data-nome="Pio VII">Pio VII</span></p>
+            <p data-ambito="filosofia">di <span data-nome="Hegel">Hegel</span>, <span data-nome="Schopenhauer">Schopenhauer</span>, <span data-nome="Fichte">Fichte</span>, <span data-nome="Schelling">Schelling</span>, <span data-nome="Kierkegaard">Kierkegaard</span></p>
+            <p data-ambito="lettere">di <span data-nome="Foscolo">Foscolo</span>, <span data-nome="Monti">Monti</span>, <span data-nome="Manzoni">Manzoni</span>, <span data-nome="Byron">Byron</span>, <span data-nome="Goethe">Goethe</span>, <span data-nome="Jane Austen">Jane Austen</span></p>
+            <p data-ambito="scienza">di <span data-nome="Legendre">Legendre</span>, <span data-nome="Volta">Volta</span>, <span data-nome="Faraday">Faraday</span>, <span data-nome="Foucault">Foucault</span></p>
+            <p data-ambito="arti">di <span data-nome="Goya">Goya</span>, <span data-nome="David">David</span>, <span data-nome="Canova">Canova</span>, <span data-nome="Ingres">Ingres</span>, <span data-nome="Géricault">Géricault</span>, <span data-nome="Friedrich">Friedrich</span>, <span data-nome="Turner">Turner</span>, <span data-nome="Constable">Constable</span></p>
+          </article>
+
+          <article class="mondo mondo-dopo" data-reveal>
+            <h2>Ma anche di:</h2>
+            <p data-ambito="politica"><span data-nome="Gandhi">Gandhi</span>, <span data-nome="Churchill">Churchill</span>, <span data-nome="De Gaulle">De Gaulle</span>, <span data-nome="Eisenhower">Eisenhower</span>, <span data-nome="Mussolini">Mussolini</span>, <span data-nome="Hitler">Hitler</span>, <span data-nome="Stalin">Stalin</span>, <span data-nome="Lenin">Lenin</span>, <span data-nome="Mao Tse-tung">Mao Tse-tung</span>, <span data-nome="Ho Chi Minh">Ho Chi Minh</span>, <span data-nome="Gramsci">Gramsci</span>, <span data-nome="De Gasperi">De Gasperi</span>, <span data-nome="Angelo Giuseppe Roncalli">Angelo Giuseppe Roncalli</span></p>
+            <p data-ambito="filosofia">di <span data-nome="Russell">Russell</span>, <span data-nome="Bergson">Bergson</span>, <span data-nome="Husserl">Husserl</span>, <span data-nome="Wittgenstein">Wittgenstein</span>, <span data-nome="Freud">Freud</span>, <span data-nome="Jung">Jung</span>, <span data-nome="Heidegger">Heidegger</span>, <span data-nome="Jaspers">Jaspers</span>, <span data-nome="Marcuse">Marcuse</span>, <span data-nome="Schlick">Schlick</span>, <span data-nome="Carnap">Carnap</span></p>
+            <p data-ambito="lettere">di <span data-nome="Proust">Proust</span>, <span data-nome="Mann">Mann</span>, <span data-nome="Hemingway">Hemingway</span>, <span data-nome="Chaplin">Chaplin</span></p>
+            <p data-ambito="scienza">di <span data-nome="Poincaré">Poincaré</span>, <span data-nome="Einstein">Einstein</span>, <span data-nome="Madame Curie">Madame Curie</span>, <span data-nome="Fleming">Fleming</span>, <span data-nome="Bohr">Bohr</span>, <span data-nome="De Broglie">De Broglie</span>, <span data-nome="Hilbert">Hilbert</span></p>
+            <p data-ambito="arti">di <span data-nome="Picasso">Picasso</span>, <span data-nome="Kandinskij">Kandinskij</span>, <span data-nome="Léger">Léger</span>, <span data-nome="Munch">Munch</span>, <span data-nome="Braque">Braque</span>, <span data-nome="Modigliani">Modigliani</span>, <span data-nome="Ligabue">Ligabue</span>, <span data-nome="Tamara de Lempicka">Tamara de Lempicka</span>, <span data-nome="Coco Chanel">Coco Chanel</span></p>
+          </article>
+        </div>
+
+        <div class="linee-vita" data-linee data-reveal>
+          <div class="lv-testa">
+            <div class="lv-schede" role="tablist" aria-label="Ambiti">
+              {
+                ambiti.map((a, i) => (
+                  <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-scheda={a.id}>
+                    {a.etichetta}
+                  </button>
+                ))
+              }
+            </div>
+            <div class="lv-lettura" aria-live="polite">
+              <span class="lv-anno" data-anno-lettura>1813</span>
+              <span class="lv-eta">Verdi <b data-eta-lettura>0</b> anni</span>
+              <button type="button" class="lv-play" data-play aria-label="Riproduci 1813–1901">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="lv-grafico" data-grafico style={`--v0:${x(VERDI.nascita)}%; --v1:${x(VERDI.morte)}%;`}>
+            <div class="lv-assi" aria-hidden="true">
+              {tacche.map((t) => <span style={`left:${x(t)}%`}>{t}</span>)}
+            </div>
+            <div class="lv-banda" aria-hidden="true">
+              <span class="lv-banda-etichetta">Verdi</span>
+            </div>
+            <div class="lv-cursore" data-cursore aria-hidden="true"></div>
+            {
+              ambiti.map((a, i) => (
+                <ul class="lv-righe" data-righe={a.id} hidden={i !== 0} role="tabpanel">
+                  {vite
+                    .filter((p) => p.ambito === a.id)
+                    .sort((p, q) => p.nascita - q.nascita)
+                    .map((p) => (
+                      <li
+                        data-vita={p.nome}
+                        data-da={p.nascita}
+                        data-a={p.morte}
+                        tabindex="0"
+                        style={`--x0:${x(p.nascita)}%; --x1:${x(p.morte)}%;`}
+                        class:list={['lv-riga', `lv-${p.gruppo}`, { 'lv-tardi': x(p.nascita) > 52 }]}
+                      >
+                        <span class="lv-nome">
+                          {p.nome} <span class="lv-date">{p.nascita}–{p.morte}</span>
+                        </span>
+                        <span class="lv-barra" />
+                      </li>
+                    ))}
+                </ul>
+              ))
+            }
+            <input class="lv-range" type="range" min={VERDI.nascita} max={VERDI.morte} value={VERDI.nascita} step="1" aria-label="Anno" data-range />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ QUANDO NASCE VERDI ============ -->
+      <section id="quando-nasce" class="quando-nasce">
+        <h2 class="titolo-sezione" data-reveal>Quando nasce Verdi:</h2>
+
+        <div class="locandina" data-reveal>
+          <div class="locandina-testa" aria-hidden="true">
+            <span>Roncole</span><span class="locandina-anno">1813</span><span>Busseto</span>
+          </div>
+          <p class="cast"><span class="eta"><b>Goya</b> ha <i data-n="67">67</i> anni</span>, <span class="eta"><b>David</b> <i data-n="65">65</i></span>, <span class="eta"><b>Goethe</b> <i data-n="64">64</i></span>, <span class="eta">il matematico <b>Legendre</b> <i data-n="61">61</i></span>, <span class="eta"><b>Monti</b> <i data-n="59">59</i></span>, <span class="eta"><b>Talleyrand</b> <i data-n="59">59</i></span>, <span class="eta"><b>Canova</b> <i data-n="56">56</i></span>, <span class="eta">il <b>Duca di Wellington</b> <i data-n="54">54</i></span>, <span class="eta"><b>Fichte</b> <i data-n="51">51</i></span>, <span class="eta"><b>Fourier</b> <i data-n="45">45</i></span>, <span class="eta"><b>Napoleone</b> <i data-n="44">44</i></span>, <span class="eta"><b>Hegel</b> <i data-n="43">43</i></span>, <span class="eta"><b>Friedrich</b> <i data-n="39">39</i></span>, <span class="eta"><b>Schelling</b>, <b>Jane Austen</b> e <b>Turner</b> <i data-n="38">38</i></span>, <span class="eta"><b>Constable</b> <i data-n="37">37</i></span>, <span class="eta"><b>Foscolo</b> <i data-n="35">35</i></span>, <span class="eta"><b>Metternich</b> <i data-n="31">31</i></span>, <span class="eta"><b>Manzoni</b> <i data-n="28">28</i></span>, <span class="eta"><b>Byron</b> <i data-n="26">26</i></span>, <span class="eta"><b>Schopenhauer</b> <i data-n="25">25</i></span>.</p>
+          <div class="locandina-piede">
+            <p><span class="segno" aria-hidden="true">†</span> Il matematico e astronomo torinese <b>Joseph-Louis Lagrange</b> muore nello stesso anno a <i data-n="77">77</i> anni.</p>
+            <p><span class="segno" aria-hidden="true">✦</span> Sempre nello stesso anno nasce <b>Kierkegaard</b>.</p>
+          </div>
+        </div>
+
+        <div class="fantasmi" data-reveal>
+          <p><span class="f" style="--i:0">Newton</span> e <span class="f" style="--i:1">Leibniz</span> sono morti da meno di un secolo, <span class="f" style="--i:2">Tiepolo</span> da 43 anni, <span class="f" style="--i:3">Hume</span> da 37 anni, <span class="f" style="--i:4">Voltaire</span> e <span class="f" style="--i:5">Rousseau</span> da 35, <span class="f" style="--i:6">Cook</span> da 34, <span class="f" style="--i:7">Luigi XVI</span> da 20, <span class="f" style="--i:8">Robespierre</span> da 19, <span class="f" style="--i:9">George Washington</span>, <span class="f" style="--i:10">Novalis</span> e <span class="f" style="--i:11">Parini</span> da 14, <span class="f" style="--i:12">Kant</span> da 9, <span class="f" style="--i:13">Schiller</span> da 8, <span class="f" style="--i:14">Joseph Michel Montgolfier</span> da 3.</p>
+        </div>
+
+        <div class="gazzetta">
+          <div class="gazzetta-testata" aria-hidden="true" data-reveal>
+            <span class="regola"></span><span>Anno</span><b>1813</b><span>N° 1</span><span class="regola"></span>
+          </div>
+          <div class="ritagli">
+            <p class="ritaglio" data-reveal style="--r:-1.6deg">Gli Stati Uniti sono formati da soli 14 stati, non sono ancora iniziate le guerre indiane, e l’Inghilterra non ha ancora rinunciato al tentativo di riprendersi le colonie americane.</p>
+            <p class="ritaglio" data-reveal style="--r:1.2deg">Cina e Giappone sono completamente isolate dal mondo occidentale, e non è ancora stato avvistato <span class="tok" data-novita="antartide">l’Antartide</span>.</p>
+            <p class="ritaglio ritaglio-lungo" data-reveal style="--r:-0.6deg">La Spagna ha ancora un impero coloniale in America (anche se inizia a sgretolarsi), esistono ancora <span class="tok" data-novita="schiavitu">la schiavitù nelle colonie inglesi</span> <span class="tok" data-novita="schiavitu-usa">e negli Stati Uniti</span>, <span class="tok" data-novita="servitu">la servitù della gleba in Russia</span>, <span class="tok" data-novita="feudalesimo">il feudalesimo nelle terre sarde del Regno Sabaudo</span> (dove il Re Vittorio Emanuele I continua a mostrarsi in pubblico con parrucca e codino). <svg class="parrucca" viewBox="0 0 80 60" aria-hidden="true"> <path d="M14 40c-8-6-6-20 4-24 2-10 14-14 22-10 8-4 20 0 22 10 10 4 12 18 4 24" /> <path d="M18 40c0 6 4 9 8 9M62 40c0 6-4 9-8 9M40 46v10" /> <circle cx="40" cy="57" r="2.5" /> <path d="M24 22c3-3 7-3 10 0M46 22c3-3 7-3 10 0M30 14c3-3 7-3 10 0" /> </svg></p>
+            <p class="ritaglio ritaglio-breve" data-reveal style="--r:2deg">Nessuna legge tutela il lavoro minorile.</p>
+            <p class="ritaglio ritaglio-breve" data-reveal style="--r:-2.2deg">A Roma sono ancora in piena attività i cantanti castrati.</p>
+            <p class="ritaglio" data-reveal style="--r:0.8deg">Esiste ancora <span class="tok" data-novita="inquisizione">l’Inquisizione spagnola</span>, mentre <span class="tok" data-novita="indice">“De revolutionibus orbium coelestium” di Copernico e i “Dialoghi” di Galileo sono ancora all’Indice della Chiesa Cattolica</span>.</p>
+          </div>
+        </div>
+
+        <div class="non-ancora colonna">
+          <p data-reveal>Non sono ancora state inventate <span class="tok" data-novita="locomotiva">la locomotiva</span>, <span class="tok" data-novita="draisina">la “draisina”</span>, <span class="tok" data-novita="fotografia">la fotografia</span>, <span class="tok" data-novita="fiammifero">il fiammifero</span>, non è stata introdotta <span class="tok" data-novita="gas">l’illuminazione a gas</span>, non sono stati scoperti <span class="tok" data-novita="elettromagnetismo">l’elettromagnetismo</span>, <span class="tok" data-novita="carnot">la termodinamica e il ciclo di Carnot</span>. La fisica conosciuta è sostanzialmente la dinamica newtoniana, a cui si aggiungono le prime ipotesi atomiche. L’unica macchina industriale è il telaio meccanico.</p>
+          <p data-reveal>Non è ancora stata decifrata <span class="tok" data-novita="rosetta">la stele di Rosetta</span>. Non si sa quasi nulla della <span class="tok" data-novita="mesopotamia">storia della Mesopotamia</span> (tranne le notizie della Bibbia), si crede che <span class="tok" data-novita="troia">Troia</span> non sia mai esistita, si pensa che i fossili siano bizzarre formazioni rocciose, si stima che la terra abbia solamente qualche migliaia di anni, buona parte del pianeta è ancora inesplorata.</p>
+          <p data-reveal>Non esiste ancora una <span class="tok" data-novita="rotazione">prova sperimentale della rotazione terrestre</span>, non si ha la più pallida idea <span class="tok" data-novita="stelle">delle distanze delle stelle</span>, non si conosce l’esistenza di <span class="tok" data-novita="nettuno">Nettuno</span>, né quella <span class="tok" data-novita="marte">dei satelliti di Marte</span>.</p>
+          <p data-reveal>Non si usano <span class="tok" data-novita="antisettici">antisettici in chirurgia</span>, non si conosce <span class="tok" data-novita="chinino">il chinino</span>, s’ignora l’esistenza <span class="tok" data-novita="gameti">dei gameti femminili</span>, si crede ancora <span class="tok" data-novita="vis">alla “vis vitalis”</span>. È nota solo una quarantina di elementi chimici, e proprio nel 1813 Jöns Jakob Berzelius inventa la notazione moderna degli elementi <span class="formule">(O<sub>2</sub>, H<sub>2</sub>O, NH<sub>3</sub>, CO<sub>2</sub>)</span>, e scopre gli “isomeri” (elementi con stessa formula chimica ma diverse proprietà).</p>
+        </div>
+
+        <div class="macchina" data-pin data-macchina>
+          <div class="macchina-palco">
+            <div class="quadrante">
+              <svg viewBox="0 0 400 400" aria-hidden="true">
+                <circle class="q-anello" cx="200" cy="200" r="190" />
+                <circle class="q-progresso" cx="200" cy="200" r="190" pathLength="1" />
+                <g class="q-tacche">
+                  {quadrante.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} class:list={{ lunga: t.lunga }} data-tacca={t.anno} />)}
+                </g>
+                <g class="q-ruota">
+                  <circle cx="200" cy="200" r="140" />
+                  {Array.from({ length: 24 }, (_, i) => <line x1="200" y1="66" x2="200" y2="78" transform={`rotate(${i * 15} 200 200)`} />)}
+                </g>
+              </svg>
+              <div class="q-centro">
+                <span class="q-anno" data-anno-macchina>1813</span>
+                <span class="q-eta">Verdi <b data-eta-macchina>0</b> anni</span>
+              </div>
+            </div>
+            <ol class="novita">
+              {
+                novita.map((n) => (
+                  <li data-novita-tessera={n.id} data-anno={n.anno}>
+                    <span class="n-anno">{n.anno}</span>
+                    <span class="n-voce">{n.voce}</span>
+                    <span class="n-nota">{n.nota}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROLOGO ============ -->
+      <section id="prologo" class="prologo">
+        <div class="leggio" aria-hidden="true"></div>
+        <div class="colonna">
+          <p class="capolettera" data-reveal>Nelle pagine che seguono percorreremo la vicenda umana e musicale di Verdi, analizzando gli eventi politici, culturali, sociali, tecnologici che la accompagnano, e scopriremo <em>contemporaneità insospettate</em>: se non è certo possibile individuare una diretta influenza sulla scrittura e sulla poetica verdiana per tutti i fatti a lui contemporanei, è innegabile che un grande artista sappia cogliere e trasfigurare nel proprio linguaggio le tendenze, gli eventi, i valori della civiltà in cui vive ed opera.</p>
+          <p data-reveal>Per concentrare l’attenzione su storia, costume, arte, scienza non si sono prese in considerazione le contemporaneità tra la vita di Verdi e altri eventi di carattere musicale, che richiederebbero comunque una trattazione a parte.</p>
+          <p data-reveal>Ovviamente, non è stato possibile esaminare tutti gli eventi occorsi in un secolo: si è comunque cercato di segnalare quelli che sono parsi più significativi, inserendo anche alcune “curiosità”, che comunque possono servire per comprendere certi aspetti (non sempre conosciuti) della vita o della mentalità dell’epoca.</p>
+        </div>
+      </section>
+
+      <!-- ============ 1813 ============ -->
+      <section id="atto-1813" class="atto">
+        <h2 class="contatore" data-reveal aria-label="1813">
+          {
+            ['1', '8', '1', '3'].map((c, i) => (
+              <span class="cifra" style={`--i:${i}`} aria-hidden="true">
+                <span class="rullo" style={`--c:${c}`}>
+                  {Array.from({ length: 10 }, (_, d) => (
+                    <span>{d}</span>
+                  ))}
+                </span>
+              </span>
+            ))
+          }
+        </h2>
+
+        <p class="nascita" data-reveal>Il <strong>10 ottobre 1813</strong>, a <strong>Roncole</strong>, nei pressi di Busseto, nel <em>“Dipartimento del Taro”</em>, sottoposto all’amministrazione francese, nasce <strong class="nome-verdi">Joseph-Fortunin François Verdi</strong>, suddito dell’Impero Napoleonico.</p>
+
+        <div class="documenti">
+          <figure class="doc doc-casa" data-reveal data-parallasse>
+            <div class="doc-img">
+              <Image src={casaNatale} alt="Roncole Verdi, la casa natale" widths={[500]} />
+            </div>
+            <figcaption>Roncole Verdi, casa natale del Maestro</figcaption>
+          </figure>
+          <figure class="doc doc-mappa" data-reveal>
+            <div class="doc-img lente" data-lente>
+              <Image src={taro} alt="Carta storica del Dipartimento del Taro" widths={[470]} />
+            </div>
+            <figcaption>Dipartimento del Taro</figcaption>
+          </figure>
+          <figure class="doc doc-battesimo" data-reveal>
+            <div class="doc-img lente inchiostro" data-lente>
+              <Image src={battesimo} alt="Atto di battesimo manoscritto" widths={[800, 1530]} sizes="(min-width: 60rem) 56rem, 100vw" />
+            </div>
+            <figcaption>Atto di Battesimo di Joseph Franciscus Fortuninus Verdi</figcaption>
+          </figure>
+        </div>
+
+        <div class="panorama" data-pin>
+          <figure class="panorama-img">
+            <Image src={lipsia} alt="Pierre Adrien Le Beau, Battaglia di Lipsia" widths={[787]} sizes="100vw" />
+            <figcaption>Pierre Adrien Le Beau: “Battaglia di Lipsia”</figcaption>
+          </figure>
+        </div>
+
+        <div class="scrolly scrolly-mappa" data-mappa>
+          <div class="scrolly-grafica">
+            <svg class="mappa" viewBox={vistaIntera} data-vista-iniziale={vistaIntera} role="img" aria-label="Mappa dell’Europa e delle Americhe, 1813">
+              <defs>
+                <radialGradient id="mappa-vignetta" cx="50%" cy="50%" r="70%">
+                  <stop offset="60%" stop-color="#000" stop-opacity="0" />
+                  <stop offset="100%" stop-color="#000" stop-opacity="0.55" />
+                </radialGradient>
+                <filter id="ruvido">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+                  <feDisplacementMap in="SourceGraphic" scale="2.2" />
+                </filter>
+              </defs>
+              <rect x="-2000" y="-2000" width="5000" height="5000" class="mare" />
+              <path d={reticolo} class="reticolo" />
+              <path d={terra} class="terra" filter="url(#ruvido)" />
+              {
+                punti.map((p) => (
+                  <g class={`pin pin-${p.tipo}`} data-pin-id={p.id} transform={`translate(${p.x} ${p.y})`}>
+                    <circle class="pin-onda" r="6" />
+                    {p.tipo === 'verdi' ? (
+                      <path class="pin-stella" d="M0-7 2 -2 7-2 3 1.2 4.6 6.5 0 3.4-4.6 6.5-3 1.2-7-2-2-2z" />
+                    ) : p.tipo === 'battaglia' ? (
+                      <path class="pin-spade" d="M-5-5 5 5M5-5-5 5" />
+                    ) : (
+                      <circle class="pin-punto" r="3.2" />
+                    )}
+                    {p.id === 'lutzen' || p.id === 'polesine' || p.id === 'trentino' ? (
+                      <text x="-9" y="4" text-anchor="end">{p.nome}</text>
+                    ) : p.id === 'dresda' || p.id === 'friuli' ? (
+                      <text x="8" y="16">{p.nome}</text>
+                    ) : (
+                      <text x="9" y="-6">{p.nome}</text>
+                    )}
+                  </g>
+                ))
+              }
+            </svg>
+          </div>
+          <div class="scrolly-testi">
+            <div class="tappa" data-tappa="0" data-vista={tappe[0].vista} data-pins={tappe[0].pins.join(' ')}>
+              <p>Pochi giorni dopo la nascita di Verdi (dal <strong>16 al 19 ottobre</strong>), l’Imperatore dei Francesi, reduce dalla disastrosa Campagna di Russia, affronta a <strong>Lipsia</strong> le forze della Sesta Coalizione nella cosiddetta <em>“Battaglia delle Nazioni”</em>, subendo un’ulteriore e decisiva sconfitta, nonostante abbia ottenuto, alcuni mesi prima, importanti vittorie a Lützen, Bautzen e Dresda. Il giorno di Natale la Francia verrà invasa dagli eserciti alleati.</p>
+            </div>
+            <div class="tappa" data-tappa="1" data-vista={tappe[1].vista} data-pins={tappe[1].pins.join(' ')}>
+              <p>Nel <strong>gennaio</strong> dello stesso anno, sempre a seguito della sconfitta di Napoleone in Russia, il <strong>Granducato di Varsavia</strong> era stato spartito tra Russia e Prussia, e per la quarta volta in quarant’anni la Polonia era stata divisa tra le potenze confinanti.</p>
+            </div>
+            <div class="tappa" data-tappa="2" data-vista={tappe[2].vista} data-pins={tappe[2].pins.join(' ')}>
+              <p>Dal 1808 è in corso la <em>“Guerra di liberazione spagnola”</em>, il più lungo conflitto tra le guerre napoleoniche. Iniziato nel 1808 con l’invasione della Spagna, si concluderà nel 1814 con il ritiro delle truppe francesi.</p>
+              <p>Nel 1813 il conflitto, che vede gli Spagnoli e i Portoghesi lottare, con il decisivo sostegno del Regno Unito, contro gli occupanti francesi, è in pieno svolgimento.</p>
+            </div>
+            <div class="tappa" data-tappa="3" data-vista={tappe[3].vista} data-pins={tappe[3].pins.join(' ')}>
+              <p>Il <strong>21 giugno</strong> il Marchese di Wellington Arthur Wellesley, futuro vincitore di Napoleone a Waterloo (e futuro Duca di Wellington) aveva sconfitto i Francesi nella battaglia di <strong>Vitoria</strong>, che Beethoven celebrerà con l’ouverture <em>“La vittoria di Wellington”</em>.</p>
+            </div>
+            <div class="tappa" data-tappa="4" data-vista={tappe[4].vista} data-pins={tappe[4].pins.join(' ')}>
+              <p>L’<strong>8 settembre</strong> la piazzaforte francese di <strong>San Sebastian</strong> era stata costretta ad arrendersi.</p>
+            </div>
+            <div class="tappa" data-tappa="5" data-vista={tappe[5].vista} data-pins={tappe[5].pins.join(' ')}>
+              <p>In <strong>Italia</strong> l’armata francese, al comando di Eugenio di Beauharnais, sta affrontando le forze della Sesta Coalizione, nella <em>“Campagna d’Italia 1813-1814”</em>. I Francesi controllano direttamente Piemonte, Liguria, Toscana, oltre alle provincie illiriche, e indirettamente il Nord della penisola attraverso il Regno d’Italia, di cui è viceré Eugenio di Beauharnais. Il Regno di Napoli, di cui è sovrano Gioacchino Murat, è inizialmente alleato della Francia, anche se nel corso della campagna passerà nel campo nemico. Le forze della Coalizione in Italia sono formate da contingenti austriaci e inglesi, oltre che del Regno di Sardegna e del Regno di Sicilia.</p>
+            </div>
+            <div class="tappa" data-tappa="6" data-vista={tappe[6].vista} data-pins={tappe[6].pins.join(' ')}>
+              <p>Gli scontri si svolgono, oltre che nelle provincie illiriche, in <strong>Friuli</strong>, in <strong>Alto Adige</strong>, in <strong>Trentino</strong>, in <strong>Cadore</strong>, nel <strong>Polesine</strong>: le forze della Coalizione conquistano progressivamente sempre più terreno, e si sta profilando la sconfitta delle armate napoleoniche anche in Italia.</p>
+            </div>
+            <div class="tappa" data-tappa="7" data-vista={tappe[7].vista} data-pins={tappe[7].pins.join(' ')}>
+              <p>Anche nel continente americano sono in corso notevoli trasformazioni: il <strong>6 agosto</strong> Simon Bolivar, dopo aver attraversato le Ande venezuelane, era entrato trionfalmente a <strong>Caracas</strong> (allora sotto il governo della Spagna, di cui era stato Re Giuseppe Bonaparte fino alla sua fuga in Francia il 13 giugno), instaurando la Repubblica Venezuelana e iniziando l’opera di liberazione dell’America Latina dal dominio spagnolo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filosofia -->
+        <div class="scrolly scrolly-filosofia" data-costellazione>
+          <div class="scrolly-grafica">
+            <svg class="costellazione" viewBox="0 0 600 520" role="img" aria-label="Costellazione delle correnti filosofiche">
+              <g class="c-stelle-fondo" aria-hidden="true">
+                {
+                  Array.from({ length: 70 }, (_, i) => (
+                    <circle
+                      cx={(i * 137.5) % 600}
+                      cy={(i * 89.3 + (i % 7) * 31) % 520}
+                      r={(i % 3) * 0.45 + 0.4}
+                      style={`--i:${i % 9}`}
+                    />
+                  ))
+                }
+              </g>
+              <g class="c-regioni" aria-hidden="true">
+                <text x="300" y="34" class="c-regione">Germania</text>
+                <text x="140" y="352" class="c-regione">Francia · Inghilterra</text>
+                <text x="452" y="352" class="c-regione">Italia</text>
+              </g>
+              <g class="c-linee">
+                <path data-fase="2" style="--d:0" d="M160 110 L300 170" />
+                <path data-fase="2" style="--d:1" d="M300 170 L440 110" />
+                <path data-fase="2" style="--d:2" d="M440 110 L380 270" />
+                <path data-fase="2" style="--d:2" d="M300 170 L380 270" />
+                <path data-fase="3" style="--d:0" d="M70 420 L210 440" />
+                <path data-fase="3" style="--d:1" d="M210 440 L450 410" />
+                <path data-fase="4" style="--d:0" d="M160 110 C 300 300, 470 300, 500 480" class="c-arco" />
+                <path data-fase="4" style="--d:1" d="M30 250 C 200 420, 360 460, 500 480" class="c-arco" />
+              </g>
+              <g class="c-nodi">
+                <g data-fase="1" transform="translate(160 110)"><circle r="9" /><text y="-18">Kant</text><text y="30" class="c-idea">Kantismo</text></g>
+                <g data-fase="2" transform="translate(300 170)"><circle r="7" /><text y="-16">Fichte</text><text y="28" class="c-idea">Io · Non-Io</text></g>
+                <g data-fase="2" transform="translate(440 110)"><circle r="7" /><text y="-16">Schelling</text><text y="28" class="c-idea">Natura · Spirito</text></g>
+                <g data-fase="2" transform="translate(380 270)"><circle r="11" /><text y="-20">Hegel</text><text y="32" class="c-idea">Spirito Assoluto</text></g>
+                <g data-fase="1" transform="translate(300 80)" class="c-scuola"><text>Idealismo</text></g>
+                <g data-fase="3" transform="translate(70 420)"><circle r="6" /><text y="-14">Locke</text></g>
+                <g data-fase="3" transform="translate(210 440)"><circle r="8" /><text y="-16">Condillac</text><text y="30" class="c-idea">Sensismo</text></g>
+                <g data-fase="3" transform="translate(450 410)"><circle r="6" /><text y="-14">L’Italia</text></g>
+                <g data-fase="4" transform="translate(30 250)"><circle r="5" /><text y="-12" x="6" text-anchor="start">Cartesio</text></g>
+                <g data-fase="4" transform="translate(500 480)" class="c-galluppi"><circle r="9" /><text y="-16" text-anchor="end" x="-10">Galluppi</text><text y="30" text-anchor="end" x="10" class="c-idea">“Cosa in sé” · 1827</text></g>
+              </g>
+            </svg>
+          </div>
+          <div class="scrolly-testi">
+            <div class="tappa" data-fase-testo="1">
+              <p>Le correnti filosofiche dominanti in ambito tedesco sono in questo periodo il <strong>Kantismo</strong> e l’<strong>Idealismo</strong>.</p>
+            </div>
+            <div class="tappa" data-fase-testo="2">
+              <p>Il <strong>criticismo kantiano</strong>, che risale agli anni Ottanta del Settecento, analizzando le possibilità conoscitive della mente elimina la metafisica come scienza illusoria. Di poco posteriore è l’Idealismo di <strong>Fichte</strong>, fondato sulla dialettica dell’Io, che tende a superare l’estraneità kantiana di Essere e Pensiero, riconducendo ogni realtà al Pensiero stesso. Nell’orbita dell’Idealismo si colloca pure <strong>Schelling</strong>, che rivaluta romanticamente la Natura (intesa negativamente da Fichte come Non-Io), individuando l’Assoluto non nell’Io che per conoscere se stesso si contrappone alla Natura, ma nell’Unità inscindibile di Natura e Spirito. Sarà comunque <strong>Hegel</strong> (attivo negli anni giovanili di Verdi) a costruire un grandioso sistema, in cui ogni realtà particolare è sottoposta ad un processo dialettico di negazione e sintesi, attraverso il quale si attua lo Spirito Assoluto.</p>
+            </div>
+            <div class="tappa" data-fase-testo="3">
+              <p><strong>L’Italia</strong> rimane pressoché estranea a queste correnti: l’influsso culturale prevalente è di matrice francese, prevalentemente legato al <strong>Sensismo di Condillac</strong>, che ripropone l’empirismo di Locke, integrandolo con la tesi che non solo i contenuti della conoscenza, ma anche le facoltà della mente derivano dall’esperienza.</p>
+            </div>
+            <div class="tappa" data-fase-testo="4">
+              <p>Sarà <strong>Pasquale Galluppi</strong>, nel 1827, con le <em>“Lettere filosofiche sulle vicende della filosofia da Cartesio a Kant”</em>, a far conoscere in Italia alcuni temi della filosofia moderna, e particolarmente il problema della conoscenza, dal dubbio cartesiano all’inconoscibilità kantiana della “Cosa in sé”.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Letteratura -->
+        <div class="libri">
+          <p class="libri-intro" data-reveal>Al 1813 risalgono anche tre importanti opere letterarie, notevolmente diverse per carattere e stile:</p>
+          <div class="carte">
+            {
+              [
+                {
+                  img: austen,
+                  nome: 'Jane Austen',
+                  opera: '“Orgoglio e pregiudizio”',
+                  testo:
+                    '“Orgoglio e pregiudizio” di Jane Austen, straordinaria analisi psicologica della piccola nobiltà terriera inglese del primo Ottocento;',
+                },
+                {
+                  img: hoffmann,
+                  nome: 'Wilhelm Hoffmann',
+                  opera: '“Don Giovanni”',
+                  testo:
+                    '“Don Giovanni”, di Ernst Theodor Wilhelm Hoffmann, lettura in senso romantico del capolavoro mozartiano e trasformazione in eroe negativo del protagonista, che in origine non era privo di risvolti comici;',
+                },
+                {
+                  img: foscolo,
+                  nome: 'Ugo Foscolo',
+                  opera: '“Le Grazie”',
+                  testo: '“Le Grazie”, di Ugo Foscolo, poema iperclassico, di straordinaria maestria tecnica, dal linguaggio levigato e marmoreo.',
+                },
+              ].map((l, i) => (
+                <div class="carta" data-reveal style={`--i:${i}`}>
+                  <button type="button" class="carta-interno" aria-pressed="false" data-carta>
+                    <span class="carta-fronte">
+                      <span class="carta-ovale">
+                        <Image src={l.img} alt={l.nome} widths={[400]} sizes="18rem" />
+                      </span>
+                      <span class="carta-nome">{l.nome}</span>
+                      <span class="carta-opera">{l.opera}</span>
+                      <span class="carta-gira" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+                      </span>
+                    </span>
+                    <span class="carta-retro">
+                      <span class="carta-testo">{l.testo}</span>
+                    </span>
+                  </button>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Arte -->
+        <div class="galleria" data-galleria>
+          <p class="targa" data-reveal><span>Nelle arti figurative è ancora dominante il <strong>Neoclassicismo</strong>, di cui il massimo esponente è <strong>Jean-Auguste-Dominique Ingres</strong>.</span></p>
+          <div class="parete">
+            {
+              [
+                { img: napoleone, titolo: 'Ingres: Napoleone in trono', cls: 'q-alto' },
+                { img: riviere, titolo: 'Ingres: Mademoiselle Rivière', cls: 'q-alto' },
+                { img: agamennone, titolo: 'Ingres: “Gli inviati di Agamennone”', cls: 'q-largo' },
+              ].map((q, i) => (
+                <figure class={`quadro ${q.cls}`} data-reveal style={`--i:${i}`}>
+                  <button type="button" class="cornice" data-ingrandisci aria-label={`Ingrandisci: ${q.titolo}`}>
+                    <Image src={q.img} alt={q.titolo} widths={[q.img.width]} sizes="(min-width: 60rem) 40vw, 90vw" />
+                  </button>
+                  <figcaption>{q.titolo}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FINALE ============ -->
+      <section class="finale" data-pin>
+        <div class="palco">
+          <canvas class="polvere" aria-hidden="true"></canvas>
+          <div class="tenda tenda-sx" aria-hidden="true"><span class="frangia"></span></div>
+          <div class="tenda tenda-dx" aria-hidden="true"><span class="frangia"></span></div>
+          <div class="mantovana" aria-hidden="true"></div>
+          <div class="titolo titolo-finale">
+            <p class="anni"><span>1813</span><span class="trattino">–</span><span>1901</span></p>
+            <p class="sottotitolo">un secolo denso di eventi</p>
+            <p class="finale-link"><a href="#sipario">Torna all’inizio</a> <a href="/">marcofaelli.com</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="lightbox" data-lightbox>
+      <form method="dialog"><button class="chiudi" aria-label="Chiudi">×</button></form>
+      <img alt="" />
+      <p></p>
+    </dialog>
+
+    <script>
+      import '../scripts/un-secolo';
+    </script>
+  </body>
+</html>
