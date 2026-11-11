@@ -8,7 +8,7 @@ import '@fontsource-variable/hanken-grotesk/wght.css';
 import '../styles/un-secolo.css';
 import { Image } from 'astro:assets';
 import { ambiti, vite, novita, VERDI } from '../data/un-secolo';
-import { LARGHEZZA, ALTEZZA, terra, reticolo, punti, inquadra } from '../lib/mappa-1813';
+import { LARGHEZZA, ALTEZZA, CARIBE, terra, reticolo, terraCaribe, reticoloCaribe, punti, inquadra } from '../lib/mappa-1813';
 
 import verdiRitratto from '../assets/un-secolo/verdi-ritratto.png';
 import casaNatale from '../assets/un-secolo/roncole-casa-natale.png';
@@ -29,14 +29,15 @@ const tacche = [1750, 1800, 1850, 1900, 1950];
 
 // Tappe della mappa del 1813: quali luoghi si accendono e dove si sposta l'inquadratura.
 const tappe = [
-  { pins: ['lipsia', 'lutzen', 'bautzen', 'dresda', 'parigi'], vista: inquadra(['lipsia', 'lutzen', 'bautzen', 'dresda', 'parigi'], 90) },
-  { pins: ['varsavia', 'lipsia'], vista: inquadra(['varsavia', 'lipsia', 'dresda'], 120) },
-  { pins: ['vitoria', 'sansebastian'], vista: inquadra(['vitoria', 'sansebastian'], 210) },
-  { pins: ['vitoria'], vista: inquadra(['vitoria', 'sansebastian'], 110) },
-  { pins: ['sansebastian'], vista: inquadra(['vitoria', 'sansebastian'], 110) },
-  { pins: ['roncole', 'napoli', 'illiria'], vista: inquadra(['roncole', 'napoli', 'illiria', 'altoadige'], 80) },
-  { pins: ['friuli', 'altoadige', 'trentino', 'cadore', 'polesine', 'illiria'], vista: inquadra(['friuli', 'altoadige', 'trentino', 'cadore', 'polesine', 'illiria', 'roncole'], 50) },
-  { pins: ['caracas'], vista: inquadra(['caracas'], 230) },
+  { pins: ['lipsia', 'lutzen', 'bautzen', 'dresda', 'parigi'], vista: inquadra(['lipsia', 'bautzen', 'parigi'], 80) },
+  { pins: ['varsavia', 'lipsia'], vista: inquadra(['varsavia', 'lipsia', 'dresda'], 110) },
+  { pins: ['vitoria', 'sansebastian'], vista: inquadra(['vitoria', 'sansebastian'], 200) },
+  { pins: ['vitoria'], vista: inquadra(['vitoria', 'sansebastian'], 90) },
+  { pins: ['sansebastian'], vista: inquadra(['vitoria', 'sansebastian'], 90) },
+  { pins: ['roncole', 'napoli', 'illiria'], vista: inquadra(['roncole', 'napoli', 'illiria', 'altoadige'], 70) },
+  { pins: ['friuli', 'altoadige', 'trentino', 'cadore', 'polesine', 'illiria'], vista: inquadra(['friuli', 'altoadige', 'trentino', 'cadore', 'polesine', 'illiria', 'roncole'], 45) },
+  // across the ocean: the Caribbean panel drawn west of the European frame
+  { pins: ['caracas'], vista: `${CARIBE.x0} 0 ${LARGHEZZA} ${ALTEZZA}` },
 ];
 const vistaIntera = `0 0 ${LARGHEZZA} ${ALTEZZA}`;
 
@@ -372,14 +373,12 @@ const quadrante = Array.from({ length: VERDI.morte - VERDI.nascita + 1 }, (_, i)
                   <stop offset="60%" stop-color="#000" stop-opacity="0" />
                   <stop offset="100%" stop-color="#000" stop-opacity="0.55" />
                 </radialGradient>
-                <filter id="ruvido">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
-                  <feDisplacementMap in="SourceGraphic" scale="2.2" />
-                </filter>
               </defs>
               <rect x="-2000" y="-2000" width="5000" height="5000" class="mare" />
               <path d={reticolo} class="reticolo" />
-              <path d={terra} class="terra" filter="url(#ruvido)" />
+              <path d={terra} class="terra" />
+              <path d={reticoloCaribe} class="reticolo" />
+              <path d={terraCaribe} class="terra" />
               {
                 punti.map((p) => (
                   <g class={`pin pin-${p.tipo}`} data-pin-id={p.id} transform={`translate(${p.x} ${p.y})`}>
@@ -391,9 +390,9 @@ const quadrante = Array.from({ length: VERDI.morte - VERDI.nascita + 1 }, (_, i)
                     ) : (
                       <circle class="pin-punto" r="3.2" />
                     )}
-                    {p.id === 'lutzen' || p.id === 'polesine' || p.id === 'trentino' ? (
+                    {p.id === 'lutzen' || p.id === 'vitoria' || p.id === 'trentino' || p.id === 'altoadige' ? (
                       <text x="-9" y="4" text-anchor="end">{p.nome}</text>
-                    ) : p.id === 'dresda' || p.id === 'friuli' ? (
+                    ) : p.id === 'dresda' || p.id === 'friuli' || p.id === 'polesine' ? (
                       <text x="8" y="16">{p.nome}</text>
                     ) : (
                       <text x="9" y="-6">{p.nome}</text>

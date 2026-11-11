@@ -1237,25 +1237,19 @@ html.js .ritaglio[data-reveal].is-in {
   stroke: none;
 }
 
+/* words linked to a "not yet" tile: no marking in the text, just a soft glow on hover */
 .tok {
-  text-decoration: underline;
-  text-decoration-color: rgba(220, 178, 106, 0.55);
-  text-decoration-style: dotted;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-  cursor: help;
-  transition: color 0.2s, text-decoration-color 0.2s;
-}
-.ritaglio .tok {
-  text-decoration-color: rgba(207, 24, 32, 0.6);
+  transition: color 0.2s, text-shadow 0.2s;
 }
 .tok:hover,
 .tok.acceso {
   color: var(--oro-chiaro);
-  text-decoration-color: var(--oro-chiaro);
+  text-shadow: 0 0 14px rgba(246, 220, 159, 0.45);
 }
-.ritaglio .tok:hover {
-  color: var(--rosso);
+.ritaglio .tok:hover,
+.ritaglio .tok.acceso {
+  color: inherit;
+  text-shadow: none;
 }
 
 .non-ancora p {
