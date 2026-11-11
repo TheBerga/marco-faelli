@@ -3,7 +3,10 @@ titolo: Puccini e i suoi interpreti
 sottotitolo: Dalla prassi ottocentesca alla prassi contemporanea
 ordine: 2
 copertina: /media/marco-faelli-puccini-e-i-suoi-primi-interpreti.jpg
+editore: Agorà
 anno: 2026
+pagine: 295
+isbn: "9791282299428"
 link_acquisto: https://link.amazon/B0eLkq1Se
 citazione: >-
   Nel periodo in cui Puccini scrive si verifica una rapida evoluzione nella
