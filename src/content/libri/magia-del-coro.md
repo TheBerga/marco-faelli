@@ -4,6 +4,10 @@ sottotitolo: Un saggio sulla direzione corale
 coautore: Romano Gandolfi
 ordine: 3
 copertina: /media/marco-faelli-romano-gandolfi-magia-del-coro.jpg
+editore: L'Epos
+anno: 2204
+pagine: 178
+isbn: "8883022564"
 link_acquisto: https://link.amazon/B042fJl89
 scena_immagine: /media/marco-faelli-romano-gandolfi-magia-del-coro.jpg
 ---
