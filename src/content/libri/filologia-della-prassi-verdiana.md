@@ -59,6 +59,9 @@ presentazioni:
   - luogo: Conservatorio "Luigi Boccherini"
     citta: Lucca
     data: 2026-04-28
+    descrizione: Studio della prassi verdiana con gli allievi di canto della
+      Professoressa Maria Billeri, con la collaborazione della pianista Chiara
+      Mariani
     foto: /media/foto-da-marco-faelli-7.jpg
   - luogo: Rotary Club Salsomaggiore Terme
     citta: Salsomaggiore Terme
