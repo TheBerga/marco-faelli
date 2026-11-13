@@ -20,8 +20,6 @@ Questo capolavoro verdiano va in scena all’Opéra di Parigi l’11 novembre 18
 - la versione in cinque atti senza il balletto, in italiano, tratta da una rappresentazione modenese del 1886 (corrisponde alla riduzione per canto pianoforte pubblicata attualmente da Ricordi); questa edizione è sostanzialmente uguale a quella della Scala, ma con la reintroduzione del primo atto 
 - alcune versioni postume, tra cui una in quattro atti con balletto.
 
-                                                **La vicenda di Don Carlos nel melodramma di Verdi**
-
 **Primo atto**
 
 L’azione si svolge a Fontainebeau, nella foresta adiacente al castello che, già dimora di caccia nel secolo XII, era stato riedificato da Francesco I; e che, affrescato da Rosso Fiorentino e, successivamente dal Prtimaticcio e da Nicolò dell’Abate, diventerà la porta d’ingresso in Francia del Rinascimento italiano.
@@ -86,7 +84,7 @@ Nel chiostro verrà anche il suo promesso sposo di un tempo, per un ultimo salut
 
 Entrano improvvisamente il Re, l’Inquisitore e altri domenicani: Don Carlos e la Regina sono stati sorpresi insieme, e dovranno pagare. Il Re condannerà la sposa adultera, l’Inquisizione il figlio eretico. Carlos indietreggia verso la tomba di Carlo V e, improvvisamente, il cancello si apre e appare un monaco con il manto e la corona imperiale: tutti riconoscono l’Imperatore, che afferra per mano l’Infante e lo trascina con sé.
 
-                                                              **La figura storica di Don Carlos d’Asburgo**
+**La vicenda storica di Don Carlos d'Asburgo**
 
 La vicenda dell’Infante di Spagna Don Carlos, figlio di Filippo II di Spagna, e Principe delle Asturie, aveva già fornito l’argomento per molte opere, dal Cinquecento all’Ottocento, fino alla tragedia di Schiller a cui Verdi si ispirerà. Don Carlos, dal punto di vista storico, è l’infelice erede al trono di Spagna, protagonista di una vicenda umana più triste che misteriosa: nato nel 1545 dal matrimonio tra Filippo e la cugina Maria del Portogallo (che muore in seguito al parto), porta le conseguenze dei troppo frequenti matrimoni tra consanguinei degli Asburgo. Debole di costituzione, quasi deforme, incerto nel parlare, soggetto ad attacchi epilettici, mostra fin da bambino un’instabilità psichica preoccupante, e una crudeltà immotivata, che lo rende “inclinatissimo a nuocere”: vittime dei suoi eccessi saranno, tra gli altri, i compagni di giochi, i maggiordomi di corte, il suo calzolaio (costretto a mangiarsi gli stivali troppo stretti che gli aveva fatto), il confessore (che il Principe tenterà di gettare dalla finestra), il Grande Inquisitore (minacciato con un pugnale), Il Duca d’Alba e Don Giovanni d’Austria (il futuro vincitore di Lepanto), semplici cittadini (fa incendiare una casa dalla quale era stato vuotato un vaso da notte il cui contenuto lo aveva colpito), nonché gli animali che gli capitano a tiro. 
 
@@ -102,7 +100,7 @@ Dopo pochi mesi di segregazione Carlos muore, presumibilmente per cause naturali
 
 La figura di Don Carlos nel melodramma verdiano è, sul modello schilleriano, notevolmente lontana dal personaggio storico. Alcuni accenni ad una sua instabilità emotiva appaiono a tratti, e questo è accattivante: l’eroe romantico è spesso ai limiti della follia. Ma, nel complesso, l’Infante viene dipinto come un nobile idealista, animato da anacronistico spirito di libertà e da un altrettanto anacronistico principio di autodeterminazione dei popoli.  E la drammatica scena del terzo atto in cui il Principe minaccia il Re (in realtà, Carlos, minaccia solo il Duca d’Alba e i deputati delle Cortes) sembra causata dalla coraggiosa volontà di difendere il popolo fiammingo oppresso, e non da un ben più realistico desiderio di esercitare il potere al di fuori della (necessaria!) tutela paterna. Anche la storia d’amore con Elisabetta pare assai lontana dalla realtà, anche se le fonti francesi confermano che, durante le trattative che porteranno alla pace di Cateau-Cambresis, si era ipotizzato un matrimonio tra i due giovani; infine, all’amicizia con il Marchese di Posa la realtà storica sostituisce quella con lo zio Giovanni d’Austria, che  è l’esatto opposto del sognatore liberale: problematico per Filippo a causa del suo desiderio di potere (è figlio naturale di Carlo V!), reprime le rivolte dei “Moriscos” a Grenada e progetta di sposare Maria Stuarda, prigioniera di Elisabetta I, d’invadere il paese e d’imporre il Cattolicesimo.
 
-                                        **Gli altri personaggi storici della vicenda**
+**Gli altri personaggi storici della vicenda**
 
 **Filippo II**
 
@@ -519,7 +517,9 @@ Alla prima di “Don Carlos”, nonostante sia quasi paralizzata dalla paura (co
 - *“Emise i tuoni vibrati della sua bella voce, ebbe accenti calorosi, e fu attrice appassionata”*
 - *“Riuscì a mettere in evidenza tutte le bellezze della sua voce e tutta la sua efficacia drammatica”*
 - *“Trovò accenti efficacissimi e si dimostrò cantante ed attrice di prim’ordine”* 
-- *Interpretò con “molta forza di voce e colorito,…con vigore, con passione, con “grande slancio e grande intelligenza d’attrice”, confermandosi “ammirabile artista…che interpretò con passione e forza”.* 
+- *Interpretò con “molta forza di voce e colorito,…con vigore, con passione, con “grande slancio e grande intelligenza d’attrice”, confermandosi “ammirabile artista…che interpretò con passione e forza”.*
+
+
 
 L’unico appunto che le viene mosso, riguarda l’abuso di corone.
 
@@ -535,13 +535,8 @@ Secondo Gino Monaldi aveva “voce formidabile, da rivaleggiare con quella del c
 
 Secondo Carl Schmid, che pure lo ritiene “artista dall’accentuazione potente”, possiede anche “metodo di canto perfetto”; e altri giudizi gli attribuiscono “un’arte sicura, una dignità scenica inappuntabile”, e lo riconoscono “solenne”, “eccellente”, “accurato artista”, notevole per vigore di fraseggio ed estensione, e per “morbidezza d’emissione”. 
 
-  
-  
-  
-  
-  
 
 
- 
+&nbsp;
 
-  
+&nbsp;
