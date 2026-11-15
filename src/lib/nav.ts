@@ -3,6 +3,7 @@ export const nav = [
   { href: '/libri/', label: 'Libri' },
   { href: '/eventi/', label: 'Eventi' },
   { href: '/blog/', label: 'Blog' },
+  { href: '/un-secolo-denso-di-eventi/', label: 'Verdi' },
   { href: '/contatti/', label: 'Contatti' },
 ];
 

@@ -22,6 +22,7 @@ import napoleone from '../assets/un-secolo/ingres-napoleone-in-trono.png';
 import riviere from '../assets/un-secolo/ingres-mademoiselle-riviere.png';
 import agamennone from '../assets/un-secolo/ingres-inviati-di-agamennone.png';
 
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const ANNO_MIN = 1740;
 const ANNO_MAX = 1990;
 const x = (anno: number) => ((anno - ANNO_MIN) / (ANNO_MAX - ANNO_MIN)) * 100;
@@ -71,10 +72,16 @@ const quadrante = Array.from({ length: VERDI.morte - VERDI.nascita + 1 }, (_, i)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="theme-color" content="#0b0908" />
     <title>1813–1901: un secolo denso di eventi — Marco Faelli</title>
     <meta name="description" content="Giuseppe Verdi nasce nel 1813 e muore nel 1901: la sua vicenda, quindi, si svolge quasi nell’arco di un secolo." />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Marco Faelli" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="1813–1901: un secolo denso di eventi — Marco Faelli" />
+    <meta property="og:description" content="Giuseppe Verdi nasce nel 1813 e muore nel 1901: la sua vicenda, quindi, si svolge quasi nell’arco di un secolo." />
+    <meta property="og:url" content={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
