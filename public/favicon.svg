@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#fbe6c0"/>
-  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#74500f" stroke-width="1.5"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Times New Roman', serif" font-size="30" font-weight="700" fill="#74500f">MF</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b0908"/>
+  <path fill="#fbe6c0" stroke="#fbe6c0" stroke-width="7" stroke-linejoin="miter" d="M163.1 328.3 103.3 165V317.7H119.2V326H78.2V317.7H94.3V161.3H76.8V153H148.8L187 257L222.1 153H294.7V161.3H278.4V317.7H294.7V326H210.6V317.7H229V159.8L172.1 328.3ZM396.9 273.4Q393.5 265.7 389.1 259Q384.8 252.4 379 248.4Q374.3 245 368.3 244.4V317.7H391.4V326H297.7V317.7H318.7V161.3H297.7V153H435.2V200.3H426.7Q423.2 187.9 417.1 179.2Q411 170.5 401.9 165.9Q392.9 161.3 380.5 161.3H368.3V235.5Q374.3 234.9 379 231.9Q384.8 228.2 389.1 221.9Q393.5 215.6 396.9 207.9H405.2V273.4Z"/>
+  <rect x="154" y="362" width="205" height="22" fill="#cf1820"/>
 </svg>
