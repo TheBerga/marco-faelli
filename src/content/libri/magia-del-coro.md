@@ -1,6 +1,8 @@
 ---
 titolo: Magia del coro
-sottotitolo: Un saggio sulla direzione corale
+sottotitolo: "Un saggio sulla direzione corale: requisiti essenziali, gestione
+  delle prove, il suono corale, intuizione e comunicazione, stili e prassi
+  esecutiva, analisi di pagine corali"
 coautore: Romano Gandolfi
 ordine: 3
 copertina: /media/marco-faelli-romano-gandolfi-magia-del-coro.jpg
