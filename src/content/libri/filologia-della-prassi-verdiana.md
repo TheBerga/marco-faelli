@@ -67,6 +67,8 @@ presentazioni:
     citta: Salsomaggiore Terme
     data: 2023-11-23
     foto: /media/foto-da-marco-faelli-8.jpg
+  - luogo: Radio Mozart
+    citta: Modena
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
