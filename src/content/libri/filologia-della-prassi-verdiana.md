@@ -8,11 +8,12 @@ anno: 2023
 pagine: 485
 isbn: "9798851530401"
 link_acquisto: https://link.amazon/B0cM3UY5A
-citazione: L’esecuzione originale d’un melodramma verdiano doveva essere una
-  strana commistione di tradizione e di novità. Infatti, la realtà che emerge da
-  uno studio filologico della prassi dell'epoca è quantomeno sorprendente, e
-  mostra che molte convenzioni, generalmente accettate a proposito della musica
-  di Verdi, richiedono, se esaminate in una prospettiva storica, una sostanziale
+citazione: >-
+  L’esecuzione originale d’un melodramma verdiano doveva essere una strana
+  commistione di tradizione e di novità. Infatti, la realtà che emerge da uno
+  studio filologico della prassi dell'epoca è quantomeno sorprendente, e mostra
+  che molte convenzioni, generalmente accettate a proposito della musica di
+  Verdi, richiedono, se esaminate in una prospettiva storica, una sostanziale
   rivisitazione.
 scena_immagine: /media/marco-faelli-filologia-della-prassi-verdiana.jpg
 scena_nome: Verdi
@@ -21,8 +22,9 @@ presentazioni:
   - luogo: Circolo "Parma Lirica"
     citta: Parma
     data: 2023-10-31
-    descrizione: Dialogano con l'autore Maria Mercedes Carrara Verdi, Cristina
-      Bersanelli, Giuseppe Martini
+    descrizione: >-
+      Dialogano con l'autore Maria Mercedes Carrara Verdi, Cristina Bersanelli,
+      Giuseppe Martini
     foto: /media/foto-da-marco-faelli.jpg
   - luogo: Club dei Ventisette
     citta: Parma
@@ -41,10 +43,11 @@ presentazioni:
   - luogo: Sala dei Teatini
     citta: Piacenza
     data: 2024-04-21
-    descrizione: Organizzata da Fondazione Teatri di Piacenza, Circolo Amici della
-      Lirica di Piacenza, Opera Libera - Ambasciatori di Verdi. Intervengono il
-      soprano Marina Rebeka, il tenore Matteo Lippi, il pianista Gianluca
-      Ascheri, Dino Rizzo, William Fratti, Marco Faverzani, Giorgio Panicati
+    descrizione: >-
+      Organizzata da Fondazione Teatri di Piacenza, Circolo Amici della Lirica
+      di Piacenza, Opera Libera - Ambasciatori di Verdi. Intervengono il soprano
+      Marina Rebeka, il tenore Matteo Lippi, il pianista Gianluca Ascheri, Dino
+      Rizzo, William Fratti, Marco Faverzani, Giorgio Panicati
     foto: /media/foto-da-marco-faelli-3.jpg
   - luogo: Complesso Monumentale della Pilotta - Auditorium dei voltoni
     citta: Parma
@@ -59,16 +62,16 @@ presentazioni:
   - luogo: Conservatorio "Luigi Boccherini"
     citta: Lucca
     data: 2026-04-28
-    descrizione: Studio della prassi verdiana con gli allievi di canto della
-      Professoressa Maria Billeri, con la collaborazione della pianista Chiara
-      Mariani
+    descrizione: >-
+      Studio della prassi verdiana con gli allievi di canto della Professoressa
+      Maria Billeri, con la collaborazione della pianista Chiara Mariani
     foto: /media/foto-da-marco-faelli-7.jpg
   - luogo: Rotary Club Salsomaggiore Terme
     citta: Salsomaggiore Terme
     data: 2023-11-23
     foto: /media/foto-da-marco-faelli-8.jpg
   - luogo: Radio Mozart
-    citta: Modena
+    citta: Carpi
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
