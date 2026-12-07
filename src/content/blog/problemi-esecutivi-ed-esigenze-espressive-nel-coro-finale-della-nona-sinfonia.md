@@ -60,7 +60,7 @@ Ora si innesta la fuga (bt. 655): “Allegro energico, sempre ben marcato” scr
 
 La strumentazione, che coinvolge trombe, tromboni, timpani, sottolinea il taglio del tutto particolare della fuga, in cui è sorprendente il confronto fra il rigore della costruzione e il prorompente atteggiamento espressivo, tutt’altro che sobrio e severo!
 
-La fuga rappresenta il punto di maggior impegno per i coro; la tessitura è obiettivamente impervia (i soprani e i tenori propongono uno dei due soggetti partendo addirittura da un LA acuto (bt. 678), disposizione che Verdi giudicava “pessima”); in più è problematico far emergere le parti tematiche collocate, a volte, in registri poco sonori (i contralti a battuta 701 o a battuta 720, ad esempio), e riuscire a far risaltare la continua e mobilissima vitalità ritmica che la contraddistingue.
+La fuga rappresenta il punto di maggior impegno per il coro; la tessitura è obiettivamente impervia (i soprani e i tenori propongono uno dei due soggetti partendo addirittura da un LA acuto (bt. 678), disposizione che Verdi giudicava “pessima”); in più è problematico far emergere le parti tematiche collocate, a volte, in registri poco sonori (i contralti a battuta 701 o a battuta 720, ad esempio), e riuscire a far risaltare la continua e mobilissima vitalità ritmica che la contraddistingue.
 
 Al punto culminante della fuga fa seguito una specie di declamato, strutturato sugli schemi “parlanti” dell’opera buffa, che esprime un sentimento di riverente stupore di fronte al divino, e che richiede particolarmente il ricorso ad emissioni “col fiato” (“Conosci Dio, o mondo?”, battute 730 – 740).
 
