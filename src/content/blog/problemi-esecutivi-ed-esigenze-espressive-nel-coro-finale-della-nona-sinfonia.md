@@ -6,7 +6,6 @@ data: 2026-12-07
 tipo: Articolo
 bozza: false
 ---
-  
 **Problemi esecutivi ed esigenze interpretative  nel coro finale della “Nona Sinfonia”**
 
 Una delle esperienze più esaltanti per chi canti in un coro sinfonico è rappresentata certamente dall’esecuzione della “Nona Sinfonia” di Ludwig Van Beethoven, una delle opere d’arte in cui la dimensione collettiva , “corale” del concetto di umanità emerge in modo più emblematico.
@@ -15,7 +14,7 @@ L’incontro con questa partitura, però, può anche rivelarsi assai problematic
 
 Le maggiori difficoltà devono affrontarle i soprani, che cantano in una tessitura impervia: già nel loro primo intervento toccano il LA naturale (che verrà raggiunto circa settanta volte nel corso della composizione), si spingono ripetutamente al SI naturale, e devono sostenere note di lunga durata o ribattute in un registro scomodo (significativi i passi da battuta 325 a 330 e da battuta 634 a 654, nonché quelli veramente “micidiali” che si incontrano tra le battute 717 e 729 o nel “Prestissimo” finale). La parte dei soprani è resa ancora più impegnativa dalla presenza di passi di agilità, non certo collocati nel registro più idoneo (batt. 313 e segg. batt. 318 e segg., batt. 865 e segg.).
 
-Le altre sezioni del coro devono superare problemi analoghi, in quanto le note estreme sono frequenti e distribuiti in tutte le voci: le maggiori difficoltà si incontrano soprattutto nella fuga, dove l’impegno corale è maggiore, e dove ogni voce si spinge all’estremo del registro acuto; ma faticosa per tutti è anche la sezione centrale in tempo lento, dove gli acuti sono di lunga durata, e quindi ardue da sostenere alla massima sonorità. Non mancano passi di agilità “scomodi” (e non vocalizzati, ma con un testo ricco di consonanti gutturali) anche per contralti, tenori, bassi, che complicano ulteriormente la situazione (batt.313 e sgg., 596 e sgg., 610 e sgg., 895 e sgg., 506 e sgg., ecc.).
+Le altre sezioni del coro devono superare problemi analoghi, in quanto le note estreme sono frequenti e distribuiti in tutte le voci: le maggiori difficoltà si incontrano soprattutto nella fuga, dove l’impegno corale è maggiore, e dove ogni voce si spinge all’estremo del registro acuto; ma faticosa per tutti è anche la sezione centrale in tempo lento, dove gli acuti sono di lunga durata, e quindi ardui da sostenere alla massima sonorità. Non mancano passi di agilità “scomodi” (e non vocalizzati, ma con un testo ricco di consonanti gutturali) anche per contralti, tenori, bassi, che complicano ulteriormente la situazione (batt.313 e sgg., 596 e sgg., 610 e sgg., 895 e sgg., 506 e sgg., ecc.).
 
 Questo modo di scrivere suscitò perplessità fin dalla prima rappresentazione della “Nona Sinfonia”: sono note le proteste degli esasperati cantanti in quell’occasione, come è nota la totale indifferenza di Beethoven verso tali rimostranze.
 
