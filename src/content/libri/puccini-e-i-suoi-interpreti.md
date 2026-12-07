@@ -30,6 +30,8 @@ presentazioni:
     foto: /media/torre-del-lago-giardino-butterfly-2.jpg
   - luogo: "Rotary Club "
     citta: Salsomaggiore Terme
+    data: 2026-12-03
+    foto: /media/rotary-jpg.jpg
 ---
 La letteratura su Giacomo Puccini è molto ampia e analizza in modo approfondito la maggior parte degli aspetti più rilevanti della sua opera. Tuttavia, non è mai stato condotto uno studio completo sui primi interpreti delle composizioni del Maestro, né sulle loro caratteristiche tecniche e artistiche.
 
