@@ -73,6 +73,7 @@ presentazioni:
   - luogo: Radio Mozart
     citta: Carpi
     descrizione: Intervista l'autore il dott. Franco Felletti
+    foto: /media/wolfgang-amadeus-mozart-1.jpg
 ---
 Il melodramma dell’Ottocento vanta una tradizione esecutiva pressoché ininterrotta, in quanto componente essenziale di ciò che si è soliti chiamare “repertorio”: questa situazione ha creato il falso convincimento che l’atteggiamento con cui se ne affronta oggi l’esecuzione si mantenga sostanzialmente conforme allo spirito e alle consuetudini dell’epoca, e che non vi sia alcuna necessità di mediare l’approccio interpretativo con l’apporto di un’indagine di tipo storico.
 
