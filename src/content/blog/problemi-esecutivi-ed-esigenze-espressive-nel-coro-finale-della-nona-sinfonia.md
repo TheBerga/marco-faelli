@@ -20,7 +20,7 @@ Questo modo di scrivere suscitò perplessità fin dalla prima rappresentazione d
 
 E per quanto riguarda il coro, è facile immaginare che si potranno produrre (particolarmente nella sezione dei soprani) suoni aspri, gridati, calanti nelle frequenti puntate verso l’acuto, che si dovranno prevenire ponendo una particolare cura, in fase di preparazione, alla corretta impostazione del suono (appoggio di fiato e copertura soprattutto), e ricorrendo all’accorgimento di studiare i passi sillabici come si trattasse di vocalizzi, isolando i salti più difficili.
 
-La pesantezza della tessitura, inoltre, produce presto stanchezza negli esecutori, che rende problematica la ripetizione di un passo, anche se problemi tecnici o espressivi lo richiedono. E qui è necessario che il direttore di coro abbia la capacità ed esperienza sufficienti per organizzare il lavoro nel modo più produttivo, e per intuire preventivamente quando l’eccessivo affaticamento rischi di produrre effetti deleteri.
+La pesantezza della tessitura, inoltre, produce presto stanchezza negli esecutori, che rende problematica la ripetizione di un passo, anche se problemi tecnici o espressivi lo richiedono. E qui è necessario che il direttore di coro abbia capacità ed esperienza sufficienti per organizzare il lavoro nel modo più produttivo, e per intuire preventivamente quando l’eccessivo affaticamento rischi di produrre effetti deleteri.
 
 Da queste osservazioni risulta evidente quanto sia necessario, per affrontare questa partitura, disporre di un complesso corale particolarmente nutrito in tutte le sezioni, per reggere il notevole impegno vocale, e anche per poter disporre del volume di suono imposto dalle esigenze interpretative della straordinaria partitura.
 
