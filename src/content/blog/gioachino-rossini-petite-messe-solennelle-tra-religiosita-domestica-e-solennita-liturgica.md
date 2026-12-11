@@ -6,7 +6,10 @@ data: 2026-12-12
 tipo: Articolo
 bozza: false
 ---
-        **Gioachino Rossini, “Petite Messe Solennelle”: tra religiosità domestica e solennità liturgica**
+```
+                       Gioachino Rossini, “Petite Messe Solennelle”: 
+                     tra religiosità domestica e solennità liturgica
+```
 
 **Il 13 marzo 1864, in un salone del palazzo della Contessa Louise Pillet Will, a Parigi, viene presentata a uno scelto pubblico di invitati, la “Petite Messe Solennelle” di Gioachino Rossini. La composizione non è destinata a un uso liturgico (il pianoforte non è adatto all’acustica di una chiesa), ma a un ambiente più intimo, domestico. L’organico è quindi essenziale: da qui l’aggettivo “Petite”, mentre “Solennelle” indica che tutto il testo è musicato, compreso il “Credo”. Scrive Rossini nella partitura autografa: “Douze chanteurs de trois sexes Hommes, Femme et Castres seront suffisants pour sono execution, savoir huit pour les choeurs, quatre pour les solos, total Douze Cherubins”; a questi si aggiungeva il sostegno strumentale di due pianoforti e di un harmonium.**
 
