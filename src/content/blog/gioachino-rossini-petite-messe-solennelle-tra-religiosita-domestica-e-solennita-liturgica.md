@@ -6,11 +6,6 @@ data: 2026-12-12
 tipo: Articolo
 bozza: false
 ---
-```
-                       Gioachino Rossini, “Petite Messe Solennelle”: 
-                     tra religiosità domestica e solennità liturgica
-```
-
 **Il 13 marzo 1864, in un salone del palazzo della Contessa Louise Pillet Will, a Parigi, viene presentata a uno scelto pubblico di invitati, la “Petite Messe Solennelle” di Gioachino Rossini. La composizione non è destinata a un uso liturgico (il pianoforte non è adatto all’acustica di una chiesa), ma a un ambiente più intimo, domestico. L’organico è quindi essenziale: da qui l’aggettivo “Petite”, mentre “Solennelle” indica che tutto il testo è musicato, compreso il “Credo”. Scrive Rossini nella partitura autografa: “Douze chanteurs de trois sexes Hommes, Femme et Castres seront suffisants pour sono execution, savoir huit pour les choeurs, quatre pour les solos, total Douze Cherubins”; a questi si aggiungeva il sostegno strumentale di due pianoforti e di un harmonium.**
 
 **Contrariamente al desiderio di Rossini (sappiamo quanto rimpiangesse la ormai inevitabile scomparsa dei castrati), il “terzo sesso” non prese parte all’esecuzione: i ruoli femminili vennero infatti sostenuti dalle sorelle Barbara e Carlotta Marchisio, mentre il tenore era Italo Gardoni (primo interprete, tra l’altro, dei “ Masnadieri” di Verdi), e il basso Loius Agniez. Il coro era costituito da studenti del Conservatorio di Parigi, scelti personalmente da Auber, e diretti (alle spalle dei solisti e con tanto di bacchetta) dal maestro Choen. Per la cronaca, al primo pianoforte sedeva un allievo di Chopin, Georges Mathias, e nel coro cantava il baritono Victor Maurel, futuro primo Jago e primo Falstaff.**
