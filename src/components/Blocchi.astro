@@ -1,0 +1,118 @@
+---
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import type { CollectionEntry } from 'astro:content';
+import Foto from './Foto.astro';
+
+interface Props {
+  blocchi: CollectionEntry<'blog'>['data']['blocchi'];
+}
+
+const { blocchi } = Astro.props;
+
+// Paragraph blocks hold Markdown written in the CMS editor.
+const markdown = await createMarkdownProcessor();
+const html = await Promise.all(
+  blocchi.map(async (blocco) =>
+    blocco._block === 'paragrafo' && blocco.testo ? (await markdown.render(blocco.testo)).code : '',
+  ),
+);
+---
+
+{
+  blocchi.map((blocco, index) => {
+    switch (blocco._block) {
+      case 'titolo':
+        return blocco.testo && <h2>{blocco.testo}</h2>;
+      case 'paragrafo':
+        return html[index] && <Fragment set:html={html[index]} />;
+      case 'immagine':
+        return (
+          blocco.immagine && (
+            <figure class:list={['blocco-immagine', { 'blocco-immagine--larga': blocco.larghezza === 'A tutta pagina' }]}>
+              <Foto
+                src={blocco.immagine}
+                alt={blocco.descrizione ?? ''}
+                sizes={blocco.larghezza === 'A tutta pagina' ? '(min-width: 60rem) 56rem, 100vw' : '(min-width: 44rem) 40rem, 100vw'}
+              />
+              {blocco.didascalia && <figcaption>{blocco.didascalia}</figcaption>}
+            </figure>
+          )
+        );
+      case 'citazione':
+        return (
+          blocco.testo && (
+            <figure class="blocco-citazione">
+              <blockquote>
+                {blocco.testo.split(/\n\s*\n/).map((riga) => <p>{riga}</p>)}
+              </blockquote>
+              {blocco.autore && <figcaption>{blocco.autore}</figcaption>}
+            </figure>
+          )
+        );
+    }
+  })
+}
+
+<style>
+  .blocco-immagine {
+    margin: 2.25em 0;
+  }
+  .blocco-immagine :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .blocco-immagine--larga {
+    width: min(56rem, calc(100vw - 2.5rem));
+    margin-left: 50%;
+    translate: -50% 0;
+  }
+  .blocco-immagine figcaption {
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--bruno);
+    text-align: center;
+  }
+
+  .blocco-citazione {
+    margin: 2.5em 0;
+    text-align: center;
+  }
+  .blocco-citazione blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 2.8vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--rosso-scuro);
+    text-wrap: balance;
+  }
+  .blocco-citazione blockquote p {
+    margin: 0;
+  }
+  .blocco-citazione blockquote p + p {
+    margin-top: 0.6em;
+  }
+  .blocco-citazione blockquote::before {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: 0 auto 1.25rem;
+    background: var(--rosso);
+  }
+  .blocco-citazione figcaption {
+    margin-top: 1rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bruno);
+  }
+</style>

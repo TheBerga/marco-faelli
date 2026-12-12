@@ -54,8 +54,66 @@ content:
         description: Finché è attivo, lo scritto non compare sul sito.
         type: boolean
         default: false
+      - name: blocchi
+        label: Contenuto dell’articolo
+        description: Si compone aggiungendo blocchi uno dopo l’altro (titolo, paragrafo, immagine, citazione). Si possono trascinare per cambiarne l’ordine.
+        type: block
+        list:
+          collapsible:
+            collapsed: false
+        blocks:
+          - name: titolo
+            label: Titolo di sezione
+            fields:
+              - name: testo
+                label: Titolo
+                type: string
+                required: true
+          - name: paragrafo
+            label: Paragrafo
+            fields:
+              - name: testo
+                label: Testo
+                description: Uno o più paragrafi, con grassetto, corsivo ed eventuali link. Per le immagini usare il blocco Immagine.
+                type: rich-text
+                options:
+                  format: markdown
+                  media: false
+          - name: immagine
+            label: Immagine
+            fields:
+              - name: immagine
+                label: Immagine
+                type: image
+                required: true
+              - name: didascalia
+                label: Didascalia (facoltativa)
+                type: string
+              - name: descrizione
+                label: Descrizione per chi non vede l’immagine (facoltativa)
+                description: Una breve frase su cosa mostra la foto. La leggono i lettori per non vedenti e Google.
+                type: string
+              - name: larghezza
+                label: Larghezza
+                type: select
+                default: Nel testo
+                options:
+                  values: [Nel testo, A tutta pagina]
+          - name: citazione
+            label: Citazione
+            fields:
+              - name: testo
+                label: Citazione
+                description: Senza virgolette.
+                type: text
+                required: true
+              - name: autore
+                label: Autore o fonte (facoltativo)
+                description: "Per esempio: Giuseppe Verdi, lettera a Ricordi (1871)"
+                type: string
       - name: body
-        label: Testo
+        label: Testo degli articoli precedenti
+        description: Compare sul sito solo se il contenuto a blocchi qui sopra è vuoto. Per i nuovi articoli usare i blocchi.
         type: rich-text
         options:
           format: markdown

@@ -21,6 +21,24 @@ const blog = defineCollection({
     sommario: optional(z.string()),
     immagine: optional(z.string()),
     bozza: z.boolean().default(false),
+    // Article built from blocks in the CMS; when present it replaces the Markdown body.
+    blocchi: z
+      .array(
+        z.discriminatedUnion('_block', [
+          z.object({ _block: z.literal('titolo'), testo: optional(z.string()) }),
+          z.object({ _block: z.literal('paragrafo'), testo: optional(z.string()) }),
+          z.object({
+            _block: z.literal('immagine'),
+            immagine: optional(z.string()),
+            didascalia: optional(z.string()),
+            descrizione: optional(z.string()),
+            larghezza: optional(z.enum(['Nel testo', 'A tutta pagina'])),
+          }),
+          z.object({ _block: z.literal('citazione'), testo: optional(z.string()), autore: optional(z.string()) }),
+        ]),
+      )
+      .nullish()
+      .transform((list) => list ?? []),
   }),
 });
 

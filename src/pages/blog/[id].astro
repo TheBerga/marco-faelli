@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
+import Blocchi from '../../components/Blocchi.astro';
 import { getPosts } from '../../lib/content';
 import { longDate } from '../../lib/date';
 
@@ -20,7 +21,7 @@ interface Props {
 }
 
 const { post, successivo, precedente } = Astro.props;
-const { titolo, data, tipo, sommario, immagine, bozza } = post.data;
+const { titolo, data, tipo, sommario, immagine, bozza, blocchi } = post.data;
 const { Content } = await render(post);
 ---
 
@@ -45,7 +46,7 @@ const { Content } = await render(post);
         }
         {sommario && <p class="corpo__sommario">{sommario}</p>}
         <div class="prosa prosa--capolettera">
-          <Content />
+          {blocchi.length > 0 ? <Blocchi blocchi={blocchi} /> : <Content />}
         </div>
       </div>
     </div>
