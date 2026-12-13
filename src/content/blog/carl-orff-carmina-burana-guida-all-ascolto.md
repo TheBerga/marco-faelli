@@ -67,9 +67,7 @@ bozza: false
 
 **Brevissimo, ma violentissimo, è il passo (“Were diu werlt alle min”) che chiude i canti di primavera, dove il poeta libertino si augura di poter stringere fra le braccia la regina d’Inghilterra (Eleonora d’Aquitania, sposa di Enrico II d’Inghilterra, protettrice di poeti nel suo esilio a Poitiers).**
 
-```
-           “In taberna”
-```
+                     **"In taberna"**
 
 **A questo punto la scena si trasferisce “in taberna”: e il baritono ci intrattiene vantandosi della sua sregolatezza e dei suoi eccessi, in un’aria travolgente che pare il ricalco (riuscito, a dire il vero) della “Canzone di Varlaam” in “Boris”; il testo è comunemente attribuito all’“Archipoeta” di cui prima si diceva.** 
 
