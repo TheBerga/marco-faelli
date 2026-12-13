@@ -6,4 +6,5 @@ luogo: Radio Mozart
 citta: Modena
 ruolo: Intervista
 link: https://www.facebook.com/share/p/1FUwSTseUH/
+immagine: /media/img-0862.png
 ---
