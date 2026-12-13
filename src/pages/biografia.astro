@@ -19,7 +19,9 @@ const libri = await getLibri();
   {sito.ritratto && (
     <section class="carta bio-foto">
       <div class="contenitore">
-        <Foto src={sito.ritratto} alt={`Ritratto di ${sito.nome}`} class="bio__ritratto" sizes="(min-width: 56rem) 24rem, 90vw" widths={[480, 720, 960]} loading="eager" />
+        <figure class="bio-foto__cornice">
+          <Foto src={sito.ritratto} alt={`Ritratto di ${sito.nome}`} class="bio__ritratto" sizes="(min-width: 56rem) 24rem, 90vw" widths={[480, 720, 960]} loading="eager" />
+        </figure>
       </div>
     </section>
   )}
@@ -153,11 +155,19 @@ const libri = await getLibri();
     font-weight: 400;
     color: var(--rosso-scuro);
   }
-  .bio-foto :global(.bio__ritratto) {
+  .bio-foto__cornice {
     width: 100%;
     max-width: 22rem;
-    margin-inline: auto;
+    margin: 0 auto;
+    overflow: hidden;
     border-bottom: 4px solid var(--rosso);
+  }
+  .bio-foto :global(.bio__ritratto) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(1.18);
+    transform-origin: 50% 42%;
   }
   .bio-foto { padding-top: 2.5rem; }
   .bio--alternata { background: #f1e4cc; }
