@@ -1,0 +1,35 @@
+---
+import { getEntry } from 'astro:content';
+import Copertina from './Copertina.astro';
+import { externalUrl } from '../lib/nav';
+interface Props { posizione: 'inizio' | 'fine' }
+const { posizione } = Astro.props;
+const libro = await getEntry('libri', 'filologia-della-prassi-verdiana');
+const link = libro?.data.link_acquisto;
+---
+{libro && link && (
+  <aside class:list={['promo-verdi', `promo-verdi--${posizione}`]} aria-label="Il libro di Marco Faelli">
+    <a class="promo-verdi__copertina" href={externalUrl(link)} target="_blank" rel="noopener" aria-label="Acquista Filologia della prassi verdiana su Amazon">
+      <Copertina libro={libro} sizes="96px" />
+    </a>
+    <div>
+      <p class="promo-verdi__etichetta">Scopri il libro di Marco Faelli</p>
+      <p class="promo-verdi__titolo">{libro.data.titolo}</p>
+      <p class="promo-verdi__testo">Come venivano realmente eseguite le opere di Verdi? Riscopri la lirica attraverso le fonti e le testimonianze dell’Ottocento.</p>
+      <a class="promo-verdi__cta" href={externalUrl(link)} target="_blank" rel="noopener">Acquista su Amazon <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+)}
+<style>
+  .promo-verdi { display: grid; grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr); align-items: center; gap: .8rem 1.2rem; width: 100%; max-width: var(--prose); padding: 1.15rem; border: 1px solid #d8c4a3; border-left: 3px solid var(--rosso-scuro); background: #f4e6cc; color: var(--inchiostro); }
+  .promo-verdi--inizio { margin-bottom: 2rem; }
+  .promo-verdi--fine { margin-top: 3rem; }
+  .promo-verdi__copertina { display: block; }
+  .promo-verdi__copertina :global(.copertina) { box-shadow: 0 4px 10px #2a1d0833; }
+  .promo-verdi__etichetta { margin: 0 0 .35rem; font-family: var(--sans); font-size: .65rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--rosso-scuro); }
+  .promo-verdi__titolo { margin: 0; font-family: var(--display); font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.15; font-weight: 600; }
+  .promo-verdi__testo { margin: .45rem 0 .7rem; font-size: .9rem; line-height: 1.45; }
+  .promo-verdi__cta { display: inline-flex; gap: .4rem; align-items: center; background: var(--rosso-scuro); color: white; padding: .5rem .8rem; font-family: var(--sans); font-size: .82rem; font-weight: 700; text-decoration: none; }
+  .promo-verdi__cta:hover { background: var(--inchiostro); }
+  @media (min-width: 40rem) { .promo-verdi { grid-template-columns: 6rem minmax(0, 1fr); padding: 1.4rem; } }
+</style>

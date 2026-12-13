@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Blocchi from '../../components/Blocchi.astro';
+import PromoVerdi from '../../components/PromoVerdi.astro';
 import { getPosts } from '../../lib/content';
 import { longDate } from '../../lib/date';
 
@@ -44,10 +45,12 @@ const { Content } = await render(post);
             <Foto src={immagine} alt="" class="corpo__immagine" sizes="(min-width: 60rem) 56rem, 100vw" loading="eager" />
           )
         }
+        <PromoVerdi posizione="inizio" />
         {sommario && <p class="corpo__sommario">{sommario}</p>}
         <div class="prosa prosa--capolettera">
           {blocchi.length > 0 ? <Blocchi blocchi={blocchi} /> : <Content />}
         </div>
+        <PromoVerdi posizione="fine" />
       </div>
     </div>
   </article>

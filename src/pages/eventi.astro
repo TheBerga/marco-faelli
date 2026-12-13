@@ -3,9 +3,23 @@ import Base from '../layouts/Base.astro';
 import Testata from '../components/Testata.astro';
 import EventoRiga from '../components/EventoRiga.astro';
 import EventiAggiorna from '../components/EventiAggiorna.astro';
-import { getEventi } from '../lib/content';
+import { getEventi, getLibri } from '../lib/content';
+import PresentazioneRiga from '../components/PresentazioneRiga.astro';
+import { today } from '../lib/date';
 
 const { prossimi, passati } = await getEventi();
+const presentazioni = (await getLibri()).flatMap((libro) =>
+  libro.data.presentazioni.map((presentazione, indice) => ({ libro, presentazione, indice }))
+);
+const oggi = today();
+const incontri = presentazioni.map((incontro) => ({
+  tipo: 'presentazione' as const, incontro, data: incontro.presentazione.data ?? '',
+}));
+const unisci = (eventi: typeof passati, p: typeof incontri, crescente: boolean) =>
+  [...eventi.map((evento) => ({ tipo: 'evento' as const, evento, data: evento.data.data })), ...p]
+    .sort((a, b) => crescente ? a.data.localeCompare(b.data) : b.data.localeCompare(a.data));
+const inProgramma = unisci(prossimi, incontri.filter((p) => p.data && p.data >= oggi), true);
+const archivio = unisci(passati, incontri.filter((p) => !p.data || p.data < oggi), false);
 ---
 
 <Base title="Eventi" description="Concerti, presentazioni e conferenze di Marco Faelli: i prossimi appuntamenti e l’archivio degli eventi passati.">
@@ -21,16 +35,16 @@ const { prossimi, passati } = await getEventi();
           <h2 class="titolo-sezione">Prossimi <em>appuntamenti</em></h2>
         </div>
       </div>
-      <ul class="lista" data-prossimi hidden={prossimi.length === 0}>
-        {prossimi.map((evento) => <EventoRiga evento={evento} />)}
+      <ul class="lista" data-prossimi hidden={inProgramma.length === 0}>
+        {inProgramma.map((riga) => riga.tipo === 'evento' ? <EventoRiga evento={riga.evento} /> : <PresentazioneRiga {...riga.incontro} />)}
       </ul>
-      <p class="vuoto" data-prossimi-vuoto hidden={prossimi.length > 0}>
+      <p class="vuoto" data-prossimi-vuoto hidden={inProgramma.length > 0}>
         Nessun appuntamento in programma al momento.
       </p>
     </div>
   </section>
 
-  <section class="sezione" data-archivio-sezione hidden={passati.length === 0}>
+  <section class="sezione" data-archivio-sezione hidden={archivio.length === 0}>
     <div class="contenitore">
       <div class="testata-sezione">
         <div>
@@ -39,7 +53,7 @@ const { prossimi, passati } = await getEventi();
         </div>
       </div>
       <ul class="lista lista--archivio" data-archivio>
-        {passati.map((evento) => <EventoRiga evento={evento} />)}
+        {archivio.map((riga) => riga.tipo === 'evento' ? <EventoRiga evento={riga.evento} /> : <PresentazioneRiga {...riga.incontro} />)}
       </ul>
     </div>
   </section>

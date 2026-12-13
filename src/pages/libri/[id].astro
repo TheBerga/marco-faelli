@@ -20,7 +20,7 @@ interface Props {
 const { libro } = Astro.props;
 const { titolo, sottotitolo, coautore, editore, anno, pagine, isbn, link_acquisto, citazione, copertina } = libro.data;
 const { Content } = await render(libro);
-const presentazioni = [...libro.data.presentazioni].sort((a, b) => (b.data ?? '').localeCompare(a.data ?? ''));
+const presentazioni = libro.data.presentazioni.map((p, indice) => ({ ...p, indice })).sort((a, b) => (b.data ?? '').localeCompare(a.data ?? ''));
 const scheda = [
   ['Autore', coautore ? `${coautore}, ${sito.nome}` : sito.nome],
   ['Editore', editore],
@@ -96,7 +96,7 @@ const scheda = [
 
           <ul class="presentazioni">
             {presentazioni.map((presentazione) => (
-              <li>
+              <li id={`presentazione-${presentazione.indice + 1}`}>
                 <figure>
                   {presentazione.foto ? (
                     <Foto
@@ -221,6 +221,7 @@ const scheda = [
     padding: 0;
     list-style: none;
   }
+  .presentazioni li { scroll-margin-top: 1rem; }
   .presentazioni figure {
     margin: 0;
   }

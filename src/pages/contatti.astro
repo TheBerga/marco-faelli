@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Testata from '../components/Testata.astro';
 import sito from '../data/sito.json';
+import { externalUrl } from '../lib/nav';
 
 const chiave = sito.chiave_web3forms;
 const social = [
@@ -62,7 +63,12 @@ const social = [
               <ul>
                 {social.map((item) => (
                   <li>
-                    <a href={item.href} rel="noopener">
+                    <a class="social-link" href={externalUrl(item.href)} rel="noopener">
+                      {item.label === 'Facebook' ? (
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8a19 19 0 0 0-2.4-.2c-2.4 0-4.1 1.5-4.1 4.3V10H8v3h2.5v8z"/></svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h3v11H5zM6.5 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM11 9h3v1.5c.6-1 1.6-1.8 3.2-1.8 3 0 3.8 2 3.8 4.5V20h-3v-6c0-1.5-.3-2.5-1.8-2.5S14 12.6 14 14v6h-3z"/></svg>
+                      )}
                       {item.label}
                     </a>
                   </li>
@@ -246,6 +252,8 @@ const social = [
     color: var(--inchiostro);
     overflow-wrap: anywhere;
   }
+  .social-link { display: inline-flex; align-items: center; gap: .5rem; }
+  .social-link svg { width: 1.3rem; height: 1.3rem; flex: none; color: var(--rosso-scuro); }
   .lato__elenco li {
     padding-block: 0.45rem;
     border-bottom: 1px dotted rgba(23, 18, 14, 0.4);

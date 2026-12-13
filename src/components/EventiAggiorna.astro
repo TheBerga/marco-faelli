@@ -17,6 +17,11 @@
       if (archivio) archivio.prepend(evento);
       else evento.remove();
     }
+    if (archivio) {
+      const righe = [...archivio.querySelectorAll<HTMLElement>('[data-evento]')];
+      const data = (riga: HTMLElement) => riga.querySelector('time')?.getAttribute('datetime') ?? '';
+      righe.sort((a, b) => data(b).localeCompare(data(a))).forEach((riga) => archivio.append(riga));
+    }
     if (archivio?.children.length) document.querySelector<HTMLElement>('[data-archivio-sezione]')?.removeAttribute('hidden');
     if (!prossimi.querySelector('[data-evento]')) {
       prossimi.setAttribute('hidden', '');

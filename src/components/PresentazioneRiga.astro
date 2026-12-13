@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Foto from './Foto.astro';
+import { dayNumber, monthShort, year, longDate } from '../lib/date';
+
+interface Props {
+  libro: CollectionEntry<'libri'>;
+  presentazione: CollectionEntry<'libri'>['data']['presentazioni'][number];
+  indice: number;
+}
+const { libro, presentazione, indice } = Astro.props;
+const { data, luogo, citta, descrizione, foto } = presentazione;
+const href = `/libri/${libro.id}/#presentazione-${indice + 1}`;
+---
+<li class="incontro" data-evento data-fine={data ?? ''}>
+  {data ? (
+    <time class="incontro__data" datetime={data}>
+      <span class="incontro__giorno">{dayNumber(data)}</span>
+      <span class="incontro__mese">{monthShort(data)} {year(data)}</span>
+    </time>
+  ) : <span class="incontro__mese">Data non indicata</span>}
+  <div class="incontro__corpo">
+    <p class="incontro__tipo">Presentazione del libro</p>
+    <h3>{libro.data.titolo}</h3>
+    <p class="incontro__luogo"><strong>{[luogo, citta].filter(Boolean).join(', ')}</strong>{data && <span>{longDate(data)}</span>}</p>
+    {descrizione && <p class="incontro__descrizione">{descrizione}</p>}
+    {foto && <a class="incontro__foto" href={href}><Foto src={foto} alt={`Presentazione di «${libro.data.titolo}» – ${luogo}`} sizes="(min-width: 48rem) 16rem, 60vw" widths={[320, 480, 720]} /></a>}
+    <a class="freccia" href={href}>Vedi la presentazione</a>
+  </div>
+</li>
+<style>
+  .incontro { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.25rem; padding-block: 1.75rem; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .incontro:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .incontro__data { display: flex; flex-direction: column; align-items: flex-start; }
+  .incontro__giorno { font-family: var(--display); font-size: 3.25rem; font-weight: 700; line-height: .9; font-variant-numeric: lining-nums; }
+  .incontro__mese { margin-top: .5rem; font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .incontro__tipo { margin: 0 0 .4rem; font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--accento-evento, var(--oro)); }
+  h3 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 600; }
+  .incontro__luogo { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin: .6rem 0 0; font-size: 1rem; }
+  .incontro__descrizione { margin: .75rem 0 0; max-width: 40rem; font-size: 1rem; }
+  .incontro__foto { display: block; width: min(100%, 16rem); margin-top: 1rem; }
+  .incontro__foto :global(img) { width: 100%; height: auto; }
+  .freccia { margin-top: 1rem; }
+  @media (min-width: 48rem) {
+    .incontro { grid-template-columns: 9rem minmax(0, 1fr); gap: 2.5rem; padding-block: 2.25rem; }
+    .incontro__giorno { font-size: 4.75rem; }
+  }
+</style>
