@@ -375,7 +375,7 @@ content:
         type: text
       - name: ritratto
         label: Foto di Marco Faelli
-        description: Carica una foto da mostrare nella cornice ovale della locandina in homepage e in alto nella biografia.
+        description: Carica una foto da mostrare accanto alla presentazione biografica subito sotto la locandina in homepage e in alto nella biografia.
         type: image
       - name: teatri
         label: Teatri in locandina
