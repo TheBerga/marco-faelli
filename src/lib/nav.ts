@@ -1,9 +1,9 @@
 export const nav = [
   { href: '/biografia/', label: 'Biografia' },
   { href: '/libri/', label: 'Libri' },
-  { href: '/eventi/', label: 'Eventi' },
   { href: '/blog/', label: 'Blog' },
-  { href: '/un-secolo-denso-di-eventi/', label: 'Verdi' },
+  { href: '/eventi/', label: 'Eventi' },
+  { href: '/un-secolo-denso-di-eventi/', label: 'Il secolo di Verdi' },
   { href: '/contatti/', label: 'Contatti' },
 ];
 

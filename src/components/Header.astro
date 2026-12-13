@@ -67,7 +67,7 @@ const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setOpen(false);
   });
-  window.matchMedia('(min-width: 56rem)').addEventListener('change', () => setOpen(false));
+  window.matchMedia('(min-width: 70rem)').addEventListener('change', () => setOpen(false));
 </script>
 
 <style>
@@ -105,13 +105,14 @@ const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   }
   .menu ul {
     display: flex;
-    gap: clamp(1.25rem, 2.6vw, 2.5rem);
+    gap: clamp(0.8rem, 1.6vw, 1.6rem);
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .menu a {
     position: relative;
+    white-space: nowrap;
     padding-block: 0.5rem;
     font-family: var(--sans);
     font-size: 0.78rem;
@@ -250,7 +251,7 @@ const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
     overflow: hidden;
   }
 
-  @media (min-width: 56rem) {
+  @media (min-width: 70rem) {
     .menu {
       display: block;
     }
