@@ -45,13 +45,13 @@ bozza: false
 
 **Certo, la tecnica compositiva di Orff è piuttosto schematica e relativamente semplice, ma è innegabile che l’iterazione ossessiva e martellante di semplici cellule riesce a creare impressionanti tensioni e a coinvolgere fisicamente l’ascoltatore: e il rivolgersi alla fisicità dell’ascoltatore è una caratteristica  essenziale non solo della scrittura, ma dell’estetica di Orff, evidente fin dalle prime battute.**
 
-              **Fortuna imperatrix mundi**
+                                               **FORTUNA IMPERATRIX MUNDI**
 
 **Il “Prologo” si apre con una successione di accordi tensivamente dissonanti, su cui il coro lamenta con tragica grandiosità la triste volubilità della sorte, eloquente immagine musicale della “Ruota del Destino”, instabile nel suo metro ternario e inesorabile nel suo violento procedere; e immediatamente dopo, la ripercussione ostinata di una breve formula ritmica (“semper crescis, aut descrescis”) svela a poco a poco il proprio senso di “danza macabra”, ancor più esplicito nel brano seguente (“Fortune plango vulnera”).** 
 
 **Orff eleva, così, il “Prologo” (ripreso in parte alla fine dell’opera) a cifra interpretativa dell’intero lavoro, pervaso da un senso di precarietà esistenziale insito anche nella mentalità medioevale, ma che viene da lui risolto in prorompente (e nietzschiana) adesione alla vita e alle sue contraddizioni.**
 
-           **“Primo vere”**
+                                                             **PRIMO VERE**
 
 **La seconda sezione dei “Carmina” è dedicata all’arrivo della primavera, e ci propone un’atmosfera completamente diversa, che mostra quale varietà di stili e di colori Orff riesca ad accostare e a far convivere; se prima la fisica presenza di suono e ritmo toglieva il respiro, qui la rarefazione è estrema: gli strumenti si limitano a qualche successione di quinte parallele, il tempo e il ritmo sono congelati, le melodie gregoriane del coro rievocano una fantasmatica cerimonia che è profana e sacra insieme.** 
 
@@ -67,7 +67,7 @@ bozza: false
 
 **Brevissimo, ma violentissimo, è il passo (“Were diu werlt alle min”) che chiude i canti di primavera, dove il poeta libertino si augura di poter stringere fra le braccia la regina d’Inghilterra (Eleonora d’Aquitania, sposa di Enrico II d’Inghilterra, protettrice di poeti nel suo esilio a Poitiers).**
 
-                     **"In taberna"**
+                                                                        **IN TABERNA**
 
 **A questo punto la scena si trasferisce “in taberna”: e il baritono ci intrattiene vantandosi della sua sregolatezza e dei suoi eccessi, in un’aria travolgente che pare il ricalco (riuscito, a dire il vero) della “Canzone di Varlaam” in “Boris”; il testo è comunemente attribuito all’“Archipoeta” di cui prima si diceva.** 
 
@@ -75,7 +75,7 @@ bozza: false
 
 **Il n° 14 è universalmente noto con il nome di “missa potatorum”: si tratta di una divertente parodia delle preghiere litaniche che elenca nella prima parte le persone per cui si brinda, e quindi le varie categorie di bevitori, da cui nessuno è escluso. Anche questa trascinante pagina è costruita mediante la ripetizione ossessiva di brevi formule, spesso sulla stessa nota ribattuta, interrotte da trasfigurazioni comiche di frammenti d’inno liturgico, sorretta da brillanti e diversificati effetti strumentali: il crescendo e la stretta finale assumono atteggiamenti orgiastici e concludono la sezione dedicata ai “Carmina Potoria”.**
 
-         **"Cour d’amours”**\*\*
+                                                                      **COUR D'AMOUR**
 
 **Quanto segue è tutto dedicato all’amore: il primo brano (“Amor volat undique”), suggestivo nella sua essenzialità, ha tangenze impressioniste negli interventi strumentali, e accanto alle voci di ragazzi che declamano un testo piuttosto malizioso viene introdotto, per la prima volta, il soprano; al baritono è invece affidato il monologo “Dies, nox et omnia”, ricco di melismi acutissimi, quasi senza sostegno strumentale, dove il poeta ricorre a tratti all’antico  provenzale, lingua dell’amore cortese. Ritorna quindi il soprano (“Stetit  puella”), che alterna una melodia spagnoleggiante al riaffiorare di echi pucciniani, che saranno assai evidenti al n° 21 (“In trutina”), pagina di squisita dolcezza erotica, delicatissima e struggente.**
 
