@@ -384,15 +384,15 @@ content:
         list: true
       - name: email
         label: Email di contatto
+        description: Compare nella pagina Contatti, nel piè di pagina e nell’informativa Privacy.
         type: string
       - name: facebook
         label: Pagina Facebook (indirizzo completo)
+        description: Compare nei Contatti e nel piè di pagina.
         type: string
-      - name: instagram
-        label: Profilo Instagram (indirizzo completo)
-        type: string
-      - name: youtube
-        label: Canale YouTube (indirizzo completo)
+      - name: linkedin
+        label: Profilo LinkedIn (indirizzo completo)
+        description: Compare nei Contatti e nel piè di pagina.
         type: string
       - name: chiave_web3forms
         label: Chiave del modulo di contatto

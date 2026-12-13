@@ -4,8 +4,7 @@ import sito from '../data/sito.json';
 
 const social = [
   { label: 'Facebook', href: sito.facebook },
-  { label: 'Instagram', href: sito.instagram },
-  { label: 'YouTube', href: sito.youtube },
+  { label: 'LinkedIn', href: sito.linkedin },
 ].filter((item) => item.href);
 ---
 
@@ -26,6 +25,7 @@ const social = [
     <div class="piede__basso">
       <p>© {new Date().getFullYear()} {sito.nome}</p>
       <ul>
+        {sito.email && <li><a class="piede__email" href={`mailto:${sito.email}`}>{sito.email}</a></li>}
         {social.map((item) => <li><a href={item.href} rel="noopener">{item.label}</a></li>)}
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/rss.xml">RSS</a></li>
@@ -103,6 +103,11 @@ const social = [
     font-size: 0.78rem;
     letter-spacing: 0.08em;
     padding-block: 0.4rem;
+  }
+  .piede__basso .piede__email {
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
   }
   .piede__basso a {
     font-weight: 500;
