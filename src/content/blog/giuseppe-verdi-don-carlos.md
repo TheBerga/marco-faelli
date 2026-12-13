@@ -2,6 +2,7 @@
 titolo: Giuseppe Verdi, "Don Carlos"
 data: 2026-11-13
 tipo: Articolo
+immagine: /media/b3797832-fd4d-47c0-bc0a-1cacceb09408.png
 bozza: false
 ---
 **Giuseppe Verdi, Don Carlos**
