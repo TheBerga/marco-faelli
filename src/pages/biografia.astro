@@ -16,27 +16,24 @@ const libri = await getLibri();
 >
   <Testata occhiello="Curriculum" sotto={sito.qualifiche.join(' · ')}>Biografia</Testata>
 
+  {sito.ritratto && (
+    <section class="carta bio-foto">
+      <div class="contenitore">
+        <Foto src={sito.ritratto} alt={`Ritratto di ${sito.nome}`} class="bio__ritratto" sizes="(min-width: 56rem) 24rem, 90vw" widths={[480, 720, 960]} loading="eager" />
+      </div>
+    </section>
+  )}
   <section class="sezione carta">
     <div class="contenitore bio">
       <h2 class="bio__titolo">Formazione</h2>
       <div class="prosa prosa--capolettera">
         {paragrafi(cv.formazione).map((p) => <p>{p}</p>)}
       </div>
-      {
-        sito.ritratto && (
-          <Foto
-            src={sito.ritratto}
-            alt={`Ritratto di ${sito.nome}`}
-            class="bio__ritratto"
-            sizes="(min-width: 56rem) 20rem, 90vw"
-            widths={[480, 720, 960]}
-          />
-        )
-      }
+
     </div>
   </section>
 
-  <section class="sezione">
+  <section class="sezione carta bio--alternata">
     <div class="contenitore">
       <div class="testata-sezione">
         <div>
@@ -64,7 +61,7 @@ const libri = await getLibri();
     </div>
   </section>
 
-  <section class="sezione gialla">
+  <section class="sezione carta bio--repertorio">
     <div class="contenitore">
       <div class="repertorio__testa">
         <p class="occhiello">Sul podio</p>
@@ -156,12 +153,18 @@ const libri = await getLibri();
     font-weight: 400;
     color: var(--rosso-scuro);
   }
-  .bio :global(.bio__ritratto) {
+  .bio-foto :global(.bio__ritratto) {
     width: 100%;
     max-width: 22rem;
-    filter: grayscale(1) contrast(1.05);
+    margin-inline: auto;
     border-bottom: 4px solid var(--rosso);
   }
+  .bio-foto { padding-top: 2.5rem; }
+  .bio--alternata { background: #f1e4cc; }
+  .bio--repertorio { background: #fdf5e6; }
+  :global(main:has(.bio--alternata) > .testata) { background: #fdf5e6; color: var(--inchiostro); border-bottom: 1px solid #d8c4a3; }
+  :global(main:has(.bio--alternata) > .testata .occhiello) { color: var(--rosso-scuro); }
+  :global(main:has(.bio--alternata) > .testata .testata__sotto) { color: #5a4d40; }
   .bio--seguito {
     padding-top: 0;
   }
@@ -188,10 +191,10 @@ const libri = await getLibri();
     display: grid;
     gap: 0.5rem 3rem;
     padding-block: 1.6rem;
-    border-top: 1px solid var(--nero-3);
+    border-top: 1px solid #d8c4a3;
   }
   .incarichi li:last-child {
-    border-bottom: 1px solid var(--nero-3);
+    border-bottom: 1px solid #d8c4a3;
   }
   .incarichi__periodo {
     margin: 0;
@@ -199,7 +202,7 @@ const libri = await getLibri();
     font-size: 1.6rem;
     font-weight: 600;
     font-variant-numeric: lining-nums;
-    color: var(--oro);
+    color: var(--rosso-scuro);
     white-space: nowrap;
   }
   .incarichi h3 {
@@ -212,12 +215,12 @@ const libri = await getLibri();
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--avorio-2);
+    color: #5a4d40;
   }
   .incarichi__nota {
     max-width: 38rem;
     margin: 0.8rem 0 0;
-    color: var(--grigio);
+    color: #5a4d40;
   }
   .incarichi li:last-child .incarichi__periodo {
     color: var(--rosso);
@@ -226,7 +229,7 @@ const libri = await getLibri();
   .altre {
     max-width: 42rem;
     margin: 2.5rem 0 0;
-    color: var(--avorio-2);
+    color: #5a4d40;
   }
   @media (min-width: 48rem) {
     .incarichi li {
@@ -242,10 +245,10 @@ const libri = await getLibri();
   .repertorio__testa .prosa {
     margin-top: 1.75rem;
   }
-  .gialla .fregio {
+  .bio--repertorio .fregio {
     margin-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
   }
-  .gialla .fregio span {
+  .bio--repertorio .fregio span {
     background: var(--rosso-scuro);
   }
   .repertorio__titolo {

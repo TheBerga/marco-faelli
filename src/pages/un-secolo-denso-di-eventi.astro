@@ -1,5 +1,7 @@
 ---
-// Pagina nascosta: raggiungibile solo con il link diretto, esclusa da menu, sitemap e motori di ricerca.
+// Pagina speciale con navigazione condivisa e stile editoriale dedicato.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '@fontsource-variable/source-serif-4/opsz.css';
@@ -92,7 +94,7 @@ const quadrante = Array.from({ length: VERDI.morte - VERDI.nascita + 1 }, (_, i)
     <div class="grana" aria-hidden="true"></div>
     <div class="filo" aria-hidden="true"><span></span></div>
 
-    <a class="uscita" href="/">Marco Faelli</a>
+    <Header />
 
     <nav class="capitoli" aria-label="Capitoli">
       <ol>

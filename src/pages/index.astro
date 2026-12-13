@@ -10,9 +10,6 @@ import sito from '../data/sito.json';
 import cv from '../data/curriculum.json';
 
 const libri = await getLibri();
-const atti = libri.filter((libro) => libro.data.scena_immagine);
-const altri = libri.filter((libro) => !libro.data.scena_immagine);
-const numeri = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const { prossimi } = await getEventi();
 const posts = (await getPosts()).slice(0, 3);
 const paragrafi = sito.presentazione.split(/\n\s*\n/).filter(Boolean);
@@ -65,8 +62,9 @@ const tappe = [
               sizes="(min-width: 56rem) 28rem, 90vw"
               widths={[480, 720, 960]}
             />
-          ) : (
-            <dl class="maestro__tappe">
+          ) : null
+        }
+        <dl class="maestro__tappe">
               {tappe.map(({ voce, incarico }) => (
                 <div>
                   <dt>{voce}</dt>
@@ -76,9 +74,7 @@ const tappe = [
                   </dd>
                 </div>
               ))}
-            </dl>
-          )
-        }
+        </dl>
       </div>
       <div class="maestro__testo">
         {paragrafi.map((paragrafo, index) => <p class={index === 0 ? 'maestro__attacco' : undefined}>{paragrafo}</p>)}
@@ -112,64 +108,21 @@ const tappe = [
       </div>
     </div>
 
-    {
-      atti.map((libro, index) => (
-        <article class:list={['atto', { 'atto--dx': index % 2 === 1 }]} data-atto>
-          <div class="atto__scena">
-            <p class="atto__nome" aria-hidden="true">
-              {libro.data.scena_nome}
-            </p>
-
-            <figure class="atto__ritratto">
-              <Foto
-                src={libro.data.scena_immagine!}
-                alt={libro.data.scena_didascalia ?? libro.data.scena_nome ?? ''}
-                sizes="(min-width: 56rem) 45vw, 100vw"
-                widths={[640, 960, 1240]}
-              />
-              <span class="atto__tenda atto__tenda--sx" aria-hidden="true" />
-              <span class="atto__tenda atto__tenda--dx" aria-hidden="true" />
-              {libro.data.scena_didascalia && <figcaption>{libro.data.scena_didascalia}</figcaption>}
-            </figure>
-
-            <div class="atto__testo">
-              <p class="atto__numero">Atto {numeri[index]}</p>
-              <h3>
-                <a href={`/libri/${libro.id}/`}>{libro.data.titolo}</a>
-              </h3>
-              {libro.data.sottotitolo && <p class="atto__sotto">{libro.data.sottotitolo}</p>}
-              {libro.data.citazione && <blockquote>«{libro.data.citazione}»</blockquote>}
-              <a class="freccia" href={`/libri/${libro.id}/`}>
-                Scopri il libro
-              </a>
-            </div>
+    <div class="contenitore libri-home">
+      {libri.map((libro) => (
+        <article class="libro-home">
+          <a class="libro-home__copertina" href={`/libri/${libro.id}/`}>
+            <Copertina libro={libro} sizes="(min-width: 56rem) 18rem, 70vw" />
+          </a>
+          <div>
+            <h3><a href={`/libri/${libro.id}/`}>{libro.data.titolo}</a></h3>
+            {libro.data.sottotitolo && <p>{libro.data.sottotitolo}</p>}
+            {libro.data.coautore && <p>Con {libro.data.coautore}</p>}
+            <a class="freccia" href={`/libri/${libro.id}/`}>Scopri il libro</a>
           </div>
         </article>
-      ))
-    }
-
-    {
-      altri.length > 0 && (
-        <div class="contenitore">
-          <ul class="atti__altri">
-            {altri.map((libro) => (
-              <li>
-                <a class="atti__copertina" href={`/libri/${libro.id}/`} tabindex="-1" aria-hidden="true">
-                  <Copertina libro={libro} sizes="8rem" />
-                </a>
-                <div>
-                  <p class="occhiello">{libro.data.coautore ? `Con ${libro.data.coautore}` : 'E inoltre'}</p>
-                  <h3>
-                    <a href={`/libri/${libro.id}/`}>{libro.data.titolo}</a>
-                  </h3>
-                  {libro.data.sottotitolo && <p>{libro.data.sottotitolo}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
+      ))}
+    </div>
   </section>
 
   <!-- Prossimi appuntamenti -->
@@ -228,50 +181,6 @@ const tappe = [
     </div>
   </section>
 </Base>
-
-<script>
-  // Drive each act from its scroll position. Without JS (or with reduced motion) the
-  // acts simply render open and unpinned.
-  const acts = [...document.querySelectorAll<HTMLElement>('[data-atto]')];
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (value: number) => Math.min(1, Math.max(0, value));
-  let queued = false;
-
-  function update() {
-    queued = false;
-    const viewport = window.innerHeight;
-    for (const act of acts) {
-      const rect = act.getBoundingClientRect();
-      if (rect.bottom < -viewport || rect.top > viewport * 2) continue;
-      const enter = clamp(1 - rect.top / viewport); // scrolling into view
-      const pinned = clamp(-rect.top / (rect.height - viewport)); // while the scene is pinned
-      act.style.setProperty('--apertura', clamp(Math.max(0, enter - 0.45) * 0.8 + pinned * 2.4).toFixed(4));
-      act.style.setProperty('--testo', clamp((pinned - 0.12) * 4.5).toFixed(4));
-      act.style.setProperty('--p', ((enter + pinned) / 2).toFixed(4));
-    }
-  }
-
-  function start() {
-    const live = !calm.matches;
-    for (const act of acts) {
-      act.toggleAttribute('data-vivo', live);
-      if (!live) act.removeAttribute('style');
-    }
-    if (live) update();
-  }
-
-  if (acts.length) {
-    start();
-    calm.addEventListener('change', start);
-    const onScroll = () => {
-      if (queued || calm.matches) return;
-      queued = true;
-      requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-  }
-</script>
 
 <style>
   /* ---------- Palco ---------- */
@@ -461,19 +370,20 @@ const tappe = [
   .maestro__titolo :global(.maestro__ritratto) {
     width: 100%;
     max-width: 28rem;
-    margin-top: 2.5rem;
-    filter: grayscale(1) contrast(1.05);
+    margin-top: 0;
+    filter: none;
     border-bottom: 4px solid var(--rosso);
   }
   .maestro__tappe {
     display: grid;
     gap: 1.25rem;
     max-width: 24rem;
-    margin: 2.5rem 0 0;
+    margin: 0;
   }
+  .maestro__titolo :global(.maestro__ritratto) + .maestro__tappe { margin-top: 1.5rem; }
   .maestro__tappe div {
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--nero-3);
+    padding-top: 0;
+    border-top: 0;
   }
   .maestro__tappe dt {
     font-family: var(--sans);
@@ -567,216 +477,16 @@ const tappe = [
 
   /* Each act is taller than the screen: its scene stays pinned while the page scrolls
      through it, and the script below feeds the progress into --apertura and --p. */
-  .atto {
-    --apertura: 1; /* 0 = sipario chiuso, 1 = aperto */
-    --p: 0.6; /* avanzamento della scena, 0 → 1 */
-    --testo: 1; /* comparsa del testo, 0 → 1 */
-    position: relative;
+  .libri-home { display: grid; gap: 3rem; padding-block: 3rem 5rem; }
+  .libro-home { display: grid; gap: 1.5rem; align-items: start; }
+  .libro-home__copertina { display: block; width: min(100%, 18rem); margin-inline: auto; }
+  .libro-home h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  .libro-home h3 a { text-decoration: none; }
+  .libro-home p { margin-top: .75rem; color: var(--avorio-2); }
+  .libro-home .freccia { margin-top: 1rem; }
+  @media (min-width: 48rem) {
+    .libri-home { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   }
-  .atto__scena {
-    position: relative;
-    display: grid;
-    align-items: center;
-    gap: 2rem;
-    min-height: 100svh;
-    padding: calc(var(--header) + 1.5rem) var(--gutter) 2.5rem;
-    overflow: hidden;
-  }
-  .atto[data-vivo] {
-    height: 230svh;
-  }
-  .atto[data-vivo] .atto__scena {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-
-  .atto__nome {
-    position: absolute;
-    left: 50%;
-    bottom: -0.12em;
-    z-index: 0;
-    margin: 0;
-    font-family: var(--display);
-    font-size: clamp(8rem, 23vw, 24rem);
-    font-style: italic;
-    font-weight: 500;
-    line-height: 0.8;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(220, 178, 106, 0.32);
-    translate: calc(-50% + (0.5 - var(--p)) * 30vw) 0;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .atto__ritratto {
-    position: relative;
-    z-index: 1;
-    justify-self: center;
-    width: min(100%, 58svh, 30rem);
-    aspect-ratio: 4 / 5;
-    margin: 0;
-    overflow: hidden;
-    box-shadow:
-      0 0 0 1px rgba(220, 178, 106, 0.35),
-      0 3rem 6rem -2rem #000;
-  }
-  .atto__ritratto :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 20%;
-    scale: calc(1.28 - 0.28 * var(--apertura));
-    filter: grayscale(calc(1 - var(--apertura) * 0.75)) sepia(0.22) contrast(1.05);
-    will-change: scale;
-  }
-  .atto__tenda {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 51%;
-    background:
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 25%, transparent 70%, rgba(0, 0, 0, 0.55)),
-      repeating-linear-gradient(90deg, #3a0508 0%, #8f0e16 5%, #b9141d 9%, #7a0b12 14%, #2f0406 19%, #6a0a10 23%, #3a0508 26%);
-    will-change: translate;
-  }
-  .atto__tenda--sx {
-    left: 0;
-    translate: calc(var(--apertura) * -101%) 0;
-    box-shadow: 1rem 0 2rem rgba(0, 0, 0, 0.6);
-  }
-  .atto__tenda--dx {
-    right: 0;
-    transform: scaleX(-1);
-    translate: calc(var(--apertura) * 101%) 0;
-    box-shadow: -1rem 0 2rem rgba(0, 0, 0, 0.6);
-  }
-  .atto__ritratto figcaption {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 2.5rem 1rem 0.7rem;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
-    font-family: var(--sans);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--avorio-2);
-    opacity: var(--testo);
-  }
-
-  .atto__testo {
-    position: relative;
-    z-index: 2;
-    max-width: 34rem;
-    opacity: var(--testo);
-    translate: 0 calc((1 - var(--testo)) * 2.5rem);
-  }
-  .atto__numero {
-    margin: 0 0 0.9rem;
-    font-family: var(--sans);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rosso);
-  }
-  .atto h3 {
-    font-size: clamp(2rem, 4.6vw, 3.5rem);
-  }
-  .atto h3 a,
-  .atti__altri h3 a {
-    text-decoration: none;
-  }
-  .atto h3 a:hover,
-  .atti__altri h3 a:hover {
-    color: var(--oro);
-  }
-  .atto__sotto {
-    margin: 0.9rem 0 0;
-    font-family: var(--display);
-    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-    font-style: italic;
-    line-height: 1.35;
-    color: var(--oro);
-  }
-  .atto .freccia {
-    margin-top: 1.25rem;
-  }
-  .atto blockquote {
-    margin: 1.5rem 0 0.25rem;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--rosso);
-    font-size: 1.05rem;
-    font-style: italic;
-    color: var(--avorio-2);
-  }
-
-  @media (max-width: 55.99rem) {
-    .atto__scena {
-      align-content: center;
-      gap: 1.5rem;
-    }
-    .atto__ritratto {
-      width: min(78%, 36svh);
-    }
-    .atto__nome {
-      top: calc(var(--header) + 1rem);
-      bottom: auto;
-    }
-    .atto blockquote {
-      display: none;
-    }
-  }
-  @media (min-width: 56rem) {
-    .atto__scena {
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(3rem, 7vw, 7rem);
-      padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
-    }
-    .atto--dx .atto__ritratto {
-      order: 2;
-    }
-    .atto:not(.atto--dx) .atto__ritratto {
-      justify-self: end;
-    }
-    .atto--dx .atto__ritratto {
-      justify-self: start;
-    }
-    .atto--dx .atto__testo {
-      justify-self: end;
-    }
-  }
-
-  .atti__altri {
-    display: grid;
-    gap: 2rem;
-    margin: 0;
-    padding: clamp(3rem, 7vw, 5rem) 0 clamp(4rem, 9vw, 7rem);
-    list-style: none;
-  }
-  .atti__altri li {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1.75rem;
-    align-items: center;
-    padding-top: 2.5rem;
-    border-top: 1px solid rgba(253, 245, 230, 0.2);
-  }
-  .atti__copertina {
-    text-decoration: none;
-  }
-  .atti__altri h3 {
-    font-size: clamp(1.6rem, 3vw, 2.1rem);
-  }
-  .atti__altri .occhiello {
-    margin-bottom: 0.5rem;
-  }
-  .atti__altri p:not(.occhiello) {
-    margin: 0.4rem 0 0;
-    font-style: italic;
-    color: var(--avorio-2);
-  }
-
   /* ---------- Cartellone ---------- */
   .cartello {
     --accento-evento: var(--rosso-scuro);
