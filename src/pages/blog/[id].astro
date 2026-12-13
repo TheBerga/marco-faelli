@@ -4,14 +4,27 @@ import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Blocchi from '../../components/Blocchi.astro';
 import PromoVerdi from '../../components/PromoVerdi.astro';
+import Condividi from '../../components/Condividi.astro';
+import PostRiga from '../../components/PostRiga.astro';
 import { getPosts } from '../../lib/content';
 import { longDate } from '../../lib/date';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
+  const temi = [
+    /\bverdi\b/i, /\bpuccini\b/i, /\brossini\b/i, /\b(beethoven|nona sinfonia)\b/i,
+    /\b(coro|corale|corali)\b/i, /\b(prassi|esecutiv\w*|interpret\w*)\b/i,
+    /\b(opera|lirica|melodramma)\b/i, /\b(canto|vocalità|cantant\w*)\b/i,
+  ];
+  const testo = (p: CollectionEntry<'blog'>) => [p.data.titolo, p.data.sommario ?? '', p.body ?? '', ...p.data.blocchi.map((b) => 'testo' in b ? b.testo ?? '' : '')].join(' ');
+  const punteggio = (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) =>
+    temi.reduce((n, tema) => n + (tema.test(testo(a)) && tema.test(testo(b))
+      ? (tema.test(a.data.titolo) && tema.test(b.data.titolo) ? 4 : 1) : 0), 0);
   return posts.map((post, index) => ({
     params: { id: post.id },
-    props: { post, successivo: posts[index - 1], precedente: posts[index + 1] },
+    props: { post, successivo: posts[index - 1], precedente: posts[index + 1],
+      correlati: posts.filter((p) => p.id !== post.id && !p.data.bozza)
+        .sort((a, b) => punteggio(post, b) - punteggio(post, a) || b.data.data.localeCompare(a.data.data)).slice(0, 3) },
   }));
 }
 
@@ -19,9 +32,11 @@ interface Props {
   post: CollectionEntry<'blog'>;
   successivo?: CollectionEntry<'blog'>;
   precedente?: CollectionEntry<'blog'>;
+  correlati: CollectionEntry<'blog'>[];
 }
 
-const { post, successivo, precedente } = Astro.props;
+const { post, successivo, precedente, correlati } = Astro.props;
+const urlCondivisione = new URL(Astro.url.pathname, Astro.site).href;
 const { titolo, data, tipo, sommario, immagine, bozza, blocchi } = post.data;
 const { Content } = await render(post);
 ---
@@ -45,15 +60,27 @@ const { Content } = await render(post);
             <Foto src={immagine} alt="" class="corpo__immagine" sizes="(min-width: 60rem) 56rem, 100vw" loading="eager" />
           )
         }
+        <Condividi titolo={titolo} url={urlCondivisione} />
         <PromoVerdi posizione="inizio" />
         {sommario && <p class="corpo__sommario">{sommario}</p>}
         <div class="prosa prosa--capolettera">
           {blocchi.length > 0 ? <Blocchi blocchi={blocchi} /> : <Content />}
         </div>
         <PromoVerdi posizione="fine" />
+        <Condividi titolo={titolo} url={urlCondivisione} />
       </div>
     </div>
   </article>
+
+  {correlati.length > 0 && (
+    <section class="sezione correlati">
+      <div class="contenitore">
+        <p class="occhiello">Continua a leggere</p>
+        <h2 class="titolo-sezione">Articoli <em>correlati</em></h2>
+        <ul class="correlati__lista">{correlati.map((p) => <PostRiga post={p} />)}</ul>
+      </div>
+    </section>
+  )}
 
   {
     (precedente || successivo) && (
@@ -124,6 +151,7 @@ const { Content } = await render(post);
     width: 100%;
   }
 
+  .correlati__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2rem; margin: 2rem 0 0; padding: 0; list-style: none; }
   .altri {
     padding-block: 2.5rem;
     border-bottom: 1px solid var(--nero-3);

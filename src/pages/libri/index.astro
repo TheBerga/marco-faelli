@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Testata from '../../components/Testata.astro';
 import Copertina from '../../components/Copertina.astro';
 import { getLibri } from '../../lib/content';
+import { externalUrl } from '../../lib/nav';
 
 const libri = await getLibri();
 ---
@@ -32,6 +33,7 @@ const libri = await getLibri();
               {libro.data.sottotitolo && <p class="volume__sotto">{libro.data.sottotitolo}</p>}
               {libro.data.citazione && <blockquote>«{libro.data.citazione}»</blockquote>}
               <div class="volume__azioni">
+                {libro.data.link_acquisto && <a class="bottone" href={externalUrl(libro.data.link_acquisto)} target="_blank" rel="noopener">Acquista su Amazon</a>}
                 <a class="freccia" href={`/libri/${libro.id}/`}>
                   Scopri il libro
                 </a>

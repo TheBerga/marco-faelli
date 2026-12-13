@@ -7,6 +7,7 @@ import PostRiga from '../components/PostRiga.astro';
 import Foto from '../components/Foto.astro';
 import { getEventi, getLibri, getPosts } from '../lib/content';
 import sito from '../data/sito.json';
+import { externalUrl } from '../lib/nav';
 import cv from '../data/curriculum.json';
 
 const libri = await getLibri();
@@ -110,7 +111,10 @@ const tappe = [
             <h3><a href={`/libri/${libro.id}/`}>{libro.data.titolo}</a></h3>
             {libro.data.sottotitolo && <p>{libro.data.sottotitolo}</p>}
             {libro.data.coautore && <p>Con {libro.data.coautore}</p>}
-            <a class="freccia" href={`/libri/${libro.id}/`}>Scopri il libro</a>
+            <div class="libro-home__azioni">
+              {libro.data.link_acquisto && <a class="bottone" href={externalUrl(libro.data.link_acquisto)} target="_blank" rel="noopener">Acquista su Amazon</a>}
+              <a class="freccia" href={`/libri/${libro.id}/`}>Scopri il libro</a>
+            </div>
           </div>
         </article>
       ))}
@@ -474,7 +478,8 @@ const tappe = [
   .libro-home h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
   .libro-home h3 a { text-decoration: none; }
   .libro-home p { margin-top: .75rem; color: var(--avorio-2); }
-  .libro-home .freccia { margin-top: 1rem; }
+  .libro-home__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: 1.25rem; }
+  .libro-home__azioni .bottone { padding-inline: 1rem; }
   @media (min-width: 48rem) {
     .libri-home { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   }
