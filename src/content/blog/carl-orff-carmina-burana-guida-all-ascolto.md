@@ -68,7 +68,7 @@ bozza: false
 **Brevissimo, ma violentissimo, è il passo (“Were diu werlt alle min”) che chiude i canti di primavera, dove il poeta libertino si augura di poter stringere fra le braccia la regina d’Inghilterra (Eleonora d’Aquitania, sposa di Enrico II d’Inghilterra, protettrice di poeti nel suo esilio a Poitiers).**
 
 ```
-           **“In taberna”**
+           “In taberna”
 ```
 
 **A questo punto la scena si trasferisce “in taberna”: e il baritono ci intrattiene vantandosi della sua sregolatezza e dei suoi eccessi, in un’aria travolgente che pare il ricalco (riuscito, a dire il vero) della “Canzone di Varlaam” in “Boris”; il testo è comunemente attribuito all’“Archipoeta” di cui prima si diceva.** 
@@ -77,7 +77,7 @@ bozza: false
 
 **Il n° 14 è universalmente noto con il nome di “missa potatorum”: si tratta di una divertente parodia delle preghiere litaniche che elenca nella prima parte le persone per cui si brinda, e quindi le varie categorie di bevitori, da cui nessuno è escluso. Anche questa trascinante pagina è costruita mediante la ripetizione ossessiva di brevi formule, spesso sulla stessa nota ribattuta, interrotte da trasfigurazioni comiche di frammenti d’inno liturgico, sorretta da brillanti e diversificati effetti strumentali: il crescendo e la stretta finale assumono atteggiamenti orgiastici e concludono la sezione dedicata ai “Carmina Potoria”.**
 
-**“Cour d’amours”**
+         **"Cour d’amours”**\*\*
 
 **Quanto segue è tutto dedicato all’amore: il primo brano (“Amor volat undique”), suggestivo nella sua essenzialità, ha tangenze impressioniste negli interventi strumentali, e accanto alle voci di ragazzi che declamano un testo piuttosto malizioso viene introdotto, per la prima volta, il soprano; al baritono è invece affidato il monologo “Dies, nox et omnia”, ricco di melismi acutissimi, quasi senza sostegno strumentale, dove il poeta ricorre a tratti all’antico  provenzale, lingua dell’amore cortese. Ritorna quindi il soprano (“Stetit  puella”), che alterna una melodia spagnoleggiante al riaffiorare di echi pucciniani, che saranno assai evidenti al n° 21 (“In trutina”), pagina di squisita dolcezza erotica, delicatissima e struggente.**
 
