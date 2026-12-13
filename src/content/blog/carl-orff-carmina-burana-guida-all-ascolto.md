@@ -2,6 +2,7 @@
 titolo: Carl Orff, "Carmina Burana", guida all'ascolto
 data: 2026-12-13
 tipo: Articolo
+immagine: /media/o-fortuna-3e66cfbf.jpg
 bozza: false
 ---
 **I CARMINA BURANA E I “CLERICI VAGANTES”**
