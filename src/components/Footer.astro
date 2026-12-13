@@ -1,5 +1,5 @@
 ---
-import { nav } from '../lib/nav';
+import { nav, externalUrl } from '../lib/nav';
 import sito from '../data/sito.json';
 
 const social = [
@@ -20,13 +20,31 @@ const social = [
           {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
       </nav>
+      {(sito.email || social.length > 0) && (
+        <ul class="piede__contatti" aria-label="Recapiti">
+          {sito.email && (
+            <li><a class="piede__email" href={`mailto:${sito.email}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              {sito.email}
+            </a></li>
+          )}
+          {social.map((item) => (
+            <li><a href={externalUrl(item.href)} rel="noopener">
+              {item.label === 'Facebook' ? (
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8a19 19 0 0 0-2.4-.2c-2.4 0-4.1 1.5-4.1 4.3V10H8v3h2.5v8z"/></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h3v11H5zM6.5 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM11 9h3v1.5c.6-1 1.6-1.8 3.2-1.8 3 0 3.8 2 3.8 4.5V20h-3v-6c0-1.5-.3-2.5-1.8-2.5S14 12.6 14 14v6h-3z"/></svg>
+              )}
+              {item.label}
+            </a></li>
+          ))}
+        </ul>
+      )}
     </div>
 
     <div class="piede__basso">
       <p>© {new Date().getFullYear()} {sito.nome}</p>
       <ul>
-        {sito.email && <li><a class="piede__email" href={`mailto:${sito.email}`}>{sito.email}</a></li>}
-        {social.map((item) => <li><a href={item.href} rel="noopener">{item.label}</a></li>)}
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/rss.xml">RSS</a></li>
       </ul>
@@ -104,7 +122,25 @@ const social = [
     letter-spacing: 0.08em;
     padding-block: 0.4rem;
   }
-  .piede__basso .piede__email {
+  .piede__contatti {
+    flex-basis: 100%;
+    align-items: center;
+    gap: .5rem 1.75rem;
+    min-width: 0;
+  }
+  .piede__contatti li { min-width: 0; }
+  .piede__contatti a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .piede__contatti svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--oro);
+  }
+  .piede__contatti .piede__email {
     text-transform: none;
     letter-spacing: normal;
     overflow-wrap: anywhere;

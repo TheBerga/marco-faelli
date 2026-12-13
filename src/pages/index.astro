@@ -25,7 +25,7 @@ const tappe = [
     <div class="sipario sipario--sx" aria-hidden="true"></div>
     <div class="sipario sipario--dx" aria-hidden="true"></div>
 
-    <div class="locandina">
+    <div class:list={["locandina", { "locandina--ritratto": sito.ritratto }]}>
       <div class="locandina__bordo">
         <p class="locandina__riga">
           {sito.qualifiche.map((qualifica) => <span>{qualifica}</span>)}
@@ -36,6 +36,11 @@ const tappe = [
           <span>Faelli</span>
         </h1>
         <div class="fregio" aria-hidden="true"><span></span></div>
+        {sito.ritratto && (
+          <figure class="locandina__ritratto">
+            <Foto src={sito.ritratto} alt={`Ritratto di ${sito.nome}`} class="locandina__foto" sizes="(min-width: 48rem) 10rem, 40vw" widths={[320, 480, 720]} loading="eager" />
+          </figure>
+        )}
         <ul class="locandina__teatri">
           {sito.teatri.map((teatro) => <li>{teatro}</li>)}
         </ul>
@@ -53,17 +58,6 @@ const tappe = [
   <section class="sezione maestro">
     <div class="contenitore maestro__griglia">
       <div class="maestro__titolo">
-        {
-          sito.ritratto ? (
-            <Foto
-              src={sito.ritratto}
-              alt={`Ritratto di ${sito.nome}`}
-              class="maestro__ritratto"
-              sizes="(min-width: 56rem) 28rem, 90vw"
-              widths={[480, 720, 960]}
-            />
-          ) : null
-        }
         <dl class="maestro__tappe">
               {tappe.map(({ voce, incarico }) => (
                 <div>
@@ -323,6 +317,28 @@ const tappe = [
   .locandina .fregio span {
     background: var(--rosso-scuro);
   }
+  .locandina--ritratto {
+    width: min(100%, 29rem);
+  }
+  .locandina__ritratto {
+    width: clamp(6.5rem, 40cqw, 10.5rem);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto clamp(1rem, 4cqw, 1.5rem);
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid var(--bruno);
+    outline: 1px solid var(--bruno);
+    outline-offset: 3px;
+  }
+  .locandina__ritratto :global(.locandina__foto) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 43%;
+    transform: scale(1.22);
+    transform-origin: 50% 43%;
+  }
   .locandina__teatri {
     margin: 0 0 clamp(1rem, 5cqw, 1.6rem);
     padding: 0;
@@ -367,20 +383,12 @@ const tappe = [
     display: grid;
     gap: 2.5rem;
   }
-  .maestro__titolo :global(.maestro__ritratto) {
-    width: 100%;
-    max-width: 28rem;
-    margin-top: 0;
-    filter: none;
-    border-bottom: 4px solid var(--rosso);
-  }
   .maestro__tappe {
     display: grid;
     gap: 1.25rem;
     max-width: 24rem;
     margin: 0;
   }
-  .maestro__titolo :global(.maestro__ritratto) + .maestro__tappe { margin-top: 1.5rem; }
   .maestro__tappe div {
     padding-top: 0;
     border-top: 0;
