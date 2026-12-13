@@ -73,7 +73,7 @@ const { Content } = await render(post);
   </article>
 
   {correlati.length > 0 && (
-    <section class="sezione correlati">
+    <section class="sezione gialla correlati">
       <div class="contenitore">
         <p class="occhiello">Continua a leggere</p>
         <h2 class="titolo-sezione">Articoli <em>correlati</em></h2>
@@ -151,6 +151,11 @@ const { Content } = await render(post);
     width: 100%;
   }
 
+  .correlati {
+    background: #F1E4CC;
+    --accento-post: var(--rosso-scuro);
+    border-block: 1px solid #d8c4a3;
+  }
   .correlati__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2rem; margin: 2rem 0 0; padding: 0; list-style: none; }
   .altri {
     padding-block: 2.5rem;
