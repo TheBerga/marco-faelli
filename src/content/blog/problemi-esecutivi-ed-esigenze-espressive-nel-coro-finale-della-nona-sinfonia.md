@@ -1,9 +1,10 @@
 ---
 titolo: >-
   Problemi esecutivi ed esigenze espressive nel coro finale della "Nona
-  Sinfonia"
+  Sinfonia" di Beethoven
 data: 2026-12-07
 tipo: Articolo
+immagine: /media/faaa9570-db88-452d-8124-92d4ae6de8f9.png
 bozza: false
 ---
 **Problemi esecutivi ed esigenze interpretative  nel coro finale della “Nona Sinfonia”**
