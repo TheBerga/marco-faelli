@@ -168,6 +168,10 @@ content:
         label: Link per maggiori informazioni (facoltativo)
         description: Indirizzo completo, che inizia con https://
         type: string
+      - name: immagine
+        label: Foto dell’evento (facoltativa)
+        description: Carica una foto da mostrare nell’elenco degli eventi, anche nell’archivio.
+        type: image
       - name: body
         label: Descrizione
         description: Programma, interpreti, note (facoltativa).

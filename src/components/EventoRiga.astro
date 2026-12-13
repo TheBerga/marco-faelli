@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import { externalUrl } from '../lib/nav';
+import Foto from './Foto.astro';
 import { dayNumber, monthShort, year, longDate, weekday, dateRange } from '../lib/date';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { evento } = Astro.props;
-const { titolo, data, data_fine, ora, luogo, citta, ruolo, link } = evento.data;
+const { titolo, data, data_fine, ora, luogo, citta, ruolo, link, immagine } = evento.data;
 const { Content } = await render(evento);
 const fine = data_fine && data_fine > data ? data_fine : undefined;
 const quando = fine ? dateRange(data, fine) : `${weekday(data)} ${longDate(data)}`;
@@ -28,6 +29,11 @@ const dove = [luogo, citta].filter(Boolean).join(', ');
       <span>{quando}{ora && ` · ore ${ora}`}</span>
     </p>
     <div class="evento__testo"><Content /></div>
+    {immagine && (
+      <div class="evento__foto">
+        <Foto src={immagine} alt={`Foto di ${titolo}`} sizes="(min-width: 48rem) 16rem, 60vw" widths={[320, 480, 720]} />
+      </div>
+    )}
     {
       link && (
         <a class="freccia" href={externalUrl(link)} rel="noopener">
@@ -104,6 +110,15 @@ const dove = [luogo, citta].filter(Boolean).join(', ');
   }
   .evento__testo:empty {
     display: none;
+  }
+  .evento__foto {
+    width: min(100%, 16rem);
+    margin-top: 1rem;
+  }
+  .evento__foto :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .freccia {
     margin-top: 1rem;
