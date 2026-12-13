@@ -17,7 +17,6 @@ const { prossimi } = await getEventi();
 const posts = (await getPosts()).slice(0, 3);
 const paragrafi = sito.presentazione.split(/\n\s*\n/).filter(Boolean);
 const tappe = [
-  { voce: 'Esordio', incarico: cv.incarichi[0] },
   { voce: 'Oggi', incarico: cv.incarichi.at(-1) },
 ].filter((tappa) => tappa.incarico);
 ---
@@ -57,7 +56,6 @@ const tappe = [
   <section class="sezione maestro">
     <div class="contenitore maestro__griglia">
       <div class="maestro__titolo">
-        <p class="occhiello">Il Maestro</p>
         {
           sito.ritratto ? (
             <Foto
