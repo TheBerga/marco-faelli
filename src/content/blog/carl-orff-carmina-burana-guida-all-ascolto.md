@@ -1,5 +1,7 @@
 ---
-titolo: Carl Orff, "Carmina Burana", guida all'ascolto
+titolo: >-
+  Carmina Burana di Carl Orff: dalla storia dei "clerici vagantes" medievali
+  all'analisi musicale e alla guida all'ascolto.
 data: 2026-12-13
 tipo: Articolo
 sommario: >-
