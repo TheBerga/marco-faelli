@@ -4,6 +4,15 @@ titolo: >-
   solennità liturgica
 data: 2026-12-12
 tipo: Articolo
+sommario: >-
+  Un approfondimento dedicato alla Petite Messe Solennelle di Gioachino Rossini,
+  capolavoro della musica sacra ottocentesca presentato a Parigi il 13 marzo
+  1864. Attraverso un'analisi dettagliata e una guida all'ascolto (dal Kyrie al
+  Gloria, dal Credo fino all'intenso Agnus Dei), il testo esplora l'affascinante
+  dualismo stilistico della partitura. Emergono così i contrasti espressivi che
+  rendono unica questa composizione, in equilibrio tra il rigore della polifonia
+  classica e lo slancio del teatro d'opera, tra il raccoglimento intimo e la
+  grandiosità delle sontuose fughe corali.
 immagine: /media/d5ef6ebe-8de6-4dc0-a374-af1b2a16476f.png
 bozza: false
 ---
