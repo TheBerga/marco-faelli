@@ -1,7 +1,7 @@
 ---
 titolo: >-
-  Carmina Burana di Carl Orff: dalla storia dei "clerici vagantes" medievali
-  all'analisi musicale e alla guida all'ascolto.
+  I "clerici vagantes" medievali e i "Carmina Burana" di Carl Orff: analisi
+  storico-musicale e guida all'ascolto.
 data: 2026-12-13
 tipo: Articolo
 sommario: >-
