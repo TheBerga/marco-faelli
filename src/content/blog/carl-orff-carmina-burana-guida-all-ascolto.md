@@ -2,6 +2,19 @@
 titolo: Carl Orff, "Carmina Burana", guida all'ascolto
 data: 2026-12-13
 tipo: Articolo
+sommario: >-
+  Un viaggio approfondito alla scoperta dei Carmina Burana di Carl Orff, dalle
+  origini medievali del celebre manoscritto di Benediktbeuren fino alla sua
+  trasposizione musicale del Novecento. L'articolo esplora dapprima la poetica
+  irriverente dei clerici vagantes (i goliardi medievali), tra canti dedicati
+  all'amore erotico, al vino, al gioco e alla critica contro la corruzione del
+  clero. Successivamente, il testo analizza il capolavoro di Orff: il contesto
+  storico della Germania anni Trenta, l'influenza ritmica di Stravinskij e il
+  legame con il metodo didattico basato sulla fisicità del suono. Completa
+  l'analisi una guida all'ascolto dettagliata delle quattro sezioni dell'opera
+  ("Fortuna imperatrix mundi", "Primo vere", "In taberna" e "Cour d'amours"),
+  svelando i segreti di brani iconici come "O Fortuna", tra risonanze
+  gregoriane, vitalismo percussivo e parodie liturgiche.
 immagine: /media/o-fortuna-3e66cfbf.jpg
 bozza: false
 ---
