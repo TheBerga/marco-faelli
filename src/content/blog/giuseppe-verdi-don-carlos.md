@@ -522,9 +522,9 @@ Il ruolo di Eboli fu affidato, nell’edizione del 1884, a **Giuseppina Pasqua**
 
 Eccellente cantante ed attrice, così la giudicano i critici: *“Al dono naturale d’una voce bella e ben timbrata, aggiunge il merito di saper cantare con espressione e con sicurezza. La sua elegante figura concorre a dare molto risalto al personaggio che rappresenta”; “La sua voce, di bellissimo timbro, calda e sonora, splendida nelle note basse e d’una straordinaria estensione, e la sua azione sempre corretta, attraente ed efficacissima”.*
 
-La Pasuqa ha voce grande, ma anche duttile: *“La simpatica vigoria della sua voce…sa e può ridurre alle gradazioni della dolcezza e del sentimento”.* 
+La Pasqua ha voce grande, ma anche duttile: *“La simpatica vigoria della sua voce…sa e può ridurre alle gradazioni della dolcezza e del sentimento”.* 
 
-Soprattutto, è grande Amneris “dall’accento caldo, appassionato, dal gesto efficace”, che “emerge su tutti gli artisti,\*\*\*\* e nella scena del giudizio desta vero entusiasmo”. 
+Soprattutto, è grande Amneris “dall’accento caldo, appassionato, dal gesto efficace”, che “emerge su tutti gli artisti, e nella scena del giudizio desta vero entusiasmo”. 
 
 Alla prima di “Don Carlos”, nonostante sia quasi paralizzata dalla paura (come la stessa Bruschi – Chiatti, interprete di Elisabetta), una volta rinfrancata:
 
