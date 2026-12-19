@@ -13,8 +13,9 @@ sommario: >-
   legame con il metodo didattico basato sulla fisicità del suono. Completa
   l'analisi una guida all'ascolto dettagliata delle quattro sezioni dell'opera
   ("Fortuna imperatrix mundi", "Primo vere", "In taberna" e "Cour d'amours"),
-  svelando i segreti di brani iconici come "O Fortuna", tra risonanze
-  gregoriane, vitalismo percussivo e parodie liturgiche.
+  mettendo in luce la struttura e le sfumature espressive di brani iconici come
+  "O Fortuna", tra risonanze gregoriane, vitalismo percussivo e parodie
+  liturgiche.
 immagine: /media/o-fortuna-3e66cfbf.jpg
 bozza: false
 ---
