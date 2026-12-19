@@ -2,6 +2,21 @@
 titolo: "\"Don Carlos\" di Giuseppe Verdi: trama, versioni e storia vera dei personaggi"
 data: 2026-11-13
 tipo: Articolo
+sommario: >-
+  Un'analisi dedicata al "Don Carlos" di Giuseppe Verdi, considerato il più
+  ricco e articolato tra i melodrammi del compositore di Busseto. L'articolo
+  ripercorre la complessa genesi dell'opera — dal debutto parigino del 1867 nel
+  solco del Grand Opéra fino alle diverse versioni italiane in quattro e cinque
+  atti — offrendo poi una guida dettagliata alla trama atto per atto. Ampio
+  spazio è dedicato al confronto tra finzione teatrale, ispirata alla tragedia
+  di Schiller, e realtà storica nella Spagna del Cinquecento: vengono così
+  approfondite le vere vicende dell'infelice erede al trono Don Carlos
+  d'Asburgo, la figura complessa e controversa di re Filippo II, il destino
+  politico della regina Elisabetta di Valois e il ruolo dell'Inquisizione
+  spagnola, permettendo di apprezzare meglio le sfumature storiche e drammatiche
+  di questo capolavoro verdiano. Viene analizzata anche la vicenda della
+  "Leyenda negra" di Don Carlos, come appare dalle fonti storiche e dalle
+  successive creazioni letterarie.
 immagine: /media/b3797832-fd4d-47c0-bc0a-1cacceb09408.png
 bozza: false
 ---
