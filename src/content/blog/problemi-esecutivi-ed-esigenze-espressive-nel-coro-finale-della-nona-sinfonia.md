@@ -11,7 +11,7 @@ sommario: >-
   le profonde implicazioni filosofiche ed etiche rappresentano una sfida, ma
   anche un grande stimolo per il direttore di coro e per ogni sezione
   dell'organico. In questo articolo esaminiamo struttura, problemi tecnici e
-  prospettive interpretative di questo capolavoro beethoveniano.
+  prospettive interpretative del capolavoro beethoveniano.
 immagine: /media/faaa9570-db88-452d-8124-92d4ae6de8f9.png
 bozza: false
 ---
