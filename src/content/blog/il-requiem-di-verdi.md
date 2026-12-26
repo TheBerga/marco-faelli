@@ -90,7 +90,21 @@ Il tema del Giudizio divino ritorna nell'aria del Basso "Confutatis maledictis".
 
 La prima parte del "Requiem" si chiude con uno stupendo affresco musicale, il "Lacrimosa". Una sinuosa e tornita melodia, nostalgica e dolce, è affidata al Mezzosoprano, a cui risponde il Basso, contrappuntato da dolenti sospiri del Mezzosoprano. Segue un passo delicatissimo, dove su una dolcissima frase delle sezioni femminili di sapore "angelico" (“Huic ergo parce Deus”), il Soprano emerge con un impegnativo La bemolle acuto "pianissimo". Inizia quindi una monumentale costruzione contrappuntistica, che sovrappone tre spunti tematici: il tema iniziale, espresso dalle voci maschili, un controcanto pure di grande espressività delle sezioni femminili, e le lamentose sincopi del Soprano solista. Tutto il passo è squisitamente sinfonico-corale, per la stupenda fusione di voci e strumenti, e trova una prima risoluzione nel sereno ritorno del tema iniziale, qui trasfigurato in modo maggiore (n° 52), esaposto dalle sezioni femminili "sottovoce", mentre il Soprano solista sfuma un impervio Sib acuto.
 
-Un momentaneo ritorno in minore di frammenti del tema, scambiati tra le sezioni corali, coinvolge progressivamente solisti e strumenti, e riporta al clima dolente iniziale e a una successiva espansione lirica. Cinque movimenti di silenzio generale introducono poi  nell'atmosfera rarefatta di un passo "a cappella" dei solisti (Pie Jesu”), con il Soprano che si spinge a un delicato Si bemolle acuto; ancora emergono frammenti del tema (n° 54), ora più sereni e dolci, ora più ansiosi, ora più cupi se affidati alla corda dei Bassi. Una certa solennità, con le note puntate del canto sul tremolo fitto degli archi, prelude alla risoluzione liberatoria a Sol maggiore (sulla parola "Amen"), e finalmente alla stabilità conclusiva dell'accordo di Sib maggiore\*\*.\*\*
+Un momentaneo ritorno in minore di frammenti del tema, scambiati tra le sezioni corali, coinvolge progressivamente solisti e strumenti, e riporta al clima dolente iniziale e a una successiva espansione lirica. Cinque movimenti di silenzio generale introducono poi  nell'atmosfera rarefatta di un passo "a cappella" dei solisti (Pie Jesu”), con il Soprano che si spinge a un delicato Si bemolle acuto; ancora emergono frammenti del tema (n° 54), ora più sereni e dolci, ora più ansiosi, ora più cupi se affidati alla corda dei Bassi. Una certa solennità, con le note puntate del canto sul tremolo fitto degli archi, prelude alla risoluzione liberatoria a Sol maggiore (sulla parola "Amen"), e finalmente alla stabilità conclusiva dell'accordo di Sib maggiore.
+
+Può essere interessante sapere che il "Lacrimosa" non nasce con il "Requiem", ma Verdi aveva già inserito la linea melodica nella prima edizione di "Don Carlos", rappresentato a Parigi nel 1867. Esprimeva il compianto di Filippo II per Rodrigo di Posa, che è stato costretto a far uccidere, nonostante ne avesse alta considerazione, per volere dell'Inquisitore. Il testo, infatti, recita: 
+
+*Qui me rendra ce mort? Ô funèbres abîmes / Celui-là seul… parmi tant de victimes!*
+
+*Un homme, un seul, un héros était né, /  J'ai brisé cet appui que Dieu m'avait donné!*
+
+*Oui, je l'aimais… sa noble parole / À l'âme révélait un monde nouveau!*
+
+*Cet homme fier… ce cœur de flamme, / C'est moi qui l'ai jeté dans l'horreur du tombeau!*
+
+*Qui me rendra ce mort?*
+
+Il brano, però, era stato eliminato da Verdi dopo la prova generale del 24 febbraio 1867, e non era stato eseguito. 
 
 **Offertorio**
 
