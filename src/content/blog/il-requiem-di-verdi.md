@@ -2,6 +2,7 @@
 titolo: "Il \"Requiem\" di Verdi: analisi e guida all'ascolto"
 data: 2026-12-26
 tipo: Articolo
+immagine: /media/verdi-requiem-la-scala-premiere-by-tofani.jpg
 bozza: false
 ---
  **Giuseppe Verdi**
