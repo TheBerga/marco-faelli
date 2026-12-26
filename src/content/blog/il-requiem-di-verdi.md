@@ -1,5 +1,5 @@
 ---
-titolo: "Il \"Requiem\" di Verdi: "
+titolo: "Il \"Requiem\" di Verdi: analisi e guida all'ascolto"
 data: 2026-12-26
 tipo: Articolo
 bozza: false
