@@ -4,16 +4,16 @@ data: 2026-12-26
 tipo: Articolo
 sommario: >
   Eseguita per la prima volta a Milano nel 1874 in memoria di Alessandro
-  Manzoni, la Messa da Requiem è molto più di una semplice composizione
+  Manzoni, la "Messa di Requiem" è molto più di una semplice composizione
   liturgica: è una grandiosa vicenda umana e spirituale, raccontata con la forza
   drammatica tipica del genio operistico verdiano.
 
-  In questa guida dettagliata esploriamo l'intera opera passo dopo passo, dal
-  celebre e apocalittico Dies irae fino alla monumentale fuga conclusiva del
-  Libera me, Domine (nata originariamente per omaggiare Gioachino Rossini). Un
-  percorso d'ascolto pensato per svelare i segreti armonici, i contrasti emotivi
-  e l'architettura musicale di una delle pagine più travolgenti della storia
-  della musica.
+  In questa guida dettagliata esploriamo l'intera opera passo dopo passo, dalle
+  prime suggestive battute, al celebre e apocalittico "Dies irae", fino alla
+  monumentale fuga conclusiva del "Libera me, Domine" (nata originariamente per
+  omaggiare Gioachino Rossini). Un percorso d'ascolto pensato per svelare i
+  segreti armonici, i contrasti emotivi e l'architettura musicale di una delle
+  pagine più travolgenti della storia della musica.
 immagine: /media/verdi-requiem-la-scala-premiere-by-tofani.jpg
 bozza: false
 ---
@@ -40,7 +40,7 @@ Nonostante la struttura ricalchi quella della Messa funebre, e quindi presenti s
 
 La Messa si apre con un lievissimo inciso in La minore dei violoncelli in "pianissimo" con sordina, lento, quasi "fuori dal tempo", a cui rispondono i violini (sempre con sordina), con estrema dolcezza, come una carezza impalpabile. Su questo sfondo carico di attesa, intervengono prima le voci maschili, e quindi quelle femminili, sussurrando "Requiem".
 
-A un delicatissimo inciso dei violini, dove gli accenti acuti sulle sincopi sembrano produrre sottili ferite, risponde un altrettanto dolente intervento dei soprani (“Dona!“), ripetuto in progressione discendente, che pare estinguersi con rassegnazione, ma che apre a un improvviso La maggiore in pianissimo, luminoso e sereno, sulle parole "et lux" (n° 1). E qui  i violin propongono un nuovo spunto tematico, tornito e cantabile, mentre il clima oscilla tra  tristezza e speranza (“luceat eis”, in alternanza fra le sezioni del coro).
+A un delicatissimo inciso dei violini, dove gli accenti acuti sulle sincopi sembrano produrre sottili ferite, risponde un altrettanto dolente intervento dei soprani (“Dona!“), ripetuto in progressione discendente, che pare estinguersi con rassegnazione, ma che apre a un improvviso La maggiore in pianissimo, luminoso e sereno, sulle parole "et lux" (n° 1). E qui  i violini propongono un nuovo spunto tematico, tornito e cantabile, mentre il clima oscilla tra  tristezza e speranza (“luceat eis”, in alternanza fra le sezioni del coro).
 
 Una cadenza d’inganno a Fa maggiore introduce in una dimensione ultraterrena, lontana nel tempo, dove  un lungo passo "a cappella", di matrice polifonico-contrappuntistica, si sviluppa sul testo "Te decet hymnus" (n° 2): un fugato solenne, nobile, ma con momenti di rarefazione sonora estrema, in equilibrio tra delicatezza e monumentalità, dove gli accenti che Verdi scrive sulle prime entrate del fugato sembrano imitare i rintocchi di una campana.
 
@@ -90,7 +90,7 @@ Il tema del Giudizio divino ritorna nell'aria del Basso "Confutatis maledictis".
 
 La prima parte del "Requiem" si chiude con uno stupendo affresco musicale, il "Lacrimosa". Una sinuosa e tornita melodia, nostalgica e dolce, è affidata al Mezzosoprano, a cui risponde il Basso, contrappuntato da dolenti sospiri del Mezzosoprano. Segue un passo delicatissimo, dove su una dolcissima frase delle sezioni femminili di sapore "angelico" (“Huic ergo parce Deus”), il Soprano emerge con un impegnativo La bemolle acuto "pianissimo". Inizia quindi una monumentale costruzione contrappuntistica, che sovrappone tre spunti tematici: il tema iniziale, espresso dalle voci maschili, un controcanto pure di grande espressività delle sezioni femminili, e le lamentose sincopi del Soprano solista. Tutto il passo è squisitamente sinfonico-corale, per la stupenda fusione di voci e strumenti, e trova una prima risoluzione nel sereno ritorno del tema iniziale, qui trasfigurato in modo maggiore (n° 52), esaposto dalle sezioni femminili "sottovoce", mentre il Soprano solista sfuma un impervio Sib acuto.
 
-Un momentaneo ritorno in minore di frammenti del tema, scambiati tra le sezioni corali, coinvolge progressivamente solisti e strumenti, e riporta al clima dolente iniziale e a una successiva espansione lirica. Cinque movimenti di silenzio generale introducono poi  nell'atmosfera rarefatta di un passo "a cappella" dei solisti (Pie Jesu”), con il Soprano che si spinge a un delicato Si bemolle acuto; ancora emergono frammenti del tema (n° 54), ora più sereni e dolci, ora più ansiosi, ora più cupi se affidati alla corda dei Bassi. Una certa solennità, con le note puntate del canto sul tremolo fitto degli archi, prelude alla risoluzione liberatoria a Sol maggiore (sulla parola "Amen"), e finalmente alla stabilità conclusiva dell'accordo di Sib maggiore**.**
+Un momentaneo ritorno in minore di frammenti del tema, scambiati tra le sezioni corali, coinvolge progressivamente solisti e strumenti, e riporta al clima dolente iniziale e a una successiva espansione lirica. Cinque movimenti di silenzio generale introducono poi  nell'atmosfera rarefatta di un passo "a cappella" dei solisti (Pie Jesu”), con il Soprano che si spinge a un delicato Si bemolle acuto; ancora emergono frammenti del tema (n° 54), ora più sereni e dolci, ora più ansiosi, ora più cupi se affidati alla corda dei Bassi. Una certa solennità, con le note puntate del canto sul tremolo fitto degli archi, prelude alla risoluzione liberatoria a Sol maggiore (sulla parola "Amen"), e finalmente alla stabilità conclusiva dell'accordo di Sib maggiore\*\*.\*\*
 
 **Offertorio**
 
