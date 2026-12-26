@@ -1,5 +1,5 @@
 ---
-titolo: "Il \"Requiem\" di Verdi: analisi e guida all'ascolto"
+titolo: "Il \"Requiem\" di Verdi: guida all'ascolto e analisi"
 data: 2026-12-26
 tipo: Articolo
 sommario: >
