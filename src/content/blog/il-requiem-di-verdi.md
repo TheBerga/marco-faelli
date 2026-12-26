@@ -2,6 +2,18 @@
 titolo: "Il \"Requiem\" di Verdi: analisi e guida all'ascolto"
 data: 2026-12-26
 tipo: Articolo
+sommario: >
+  Eseguita per la prima volta a Milano nel 1874 in memoria di Alessandro
+  Manzoni, la Messa da Requiem è molto più di una semplice composizione
+  liturgica: è una grandiosa vicenda umana e spirituale, raccontata con la forza
+  drammatica tipica del genio operistico verdiano.
+
+  In questa guida dettagliata esploriamo l'intera opera passo dopo passo, dal
+  celebre e apocalittico Dies irae fino alla monumentale fuga conclusiva del
+  Libera me, Domine (nata originariamente per omaggiare Gioachino Rossini). Un
+  percorso d'ascolto pensato per svelare i segreti armonici, i contrasti emotivi
+  e l'architettura musicale di una delle pagine più travolgenti della storia
+  della musica.
 immagine: /media/verdi-requiem-la-scala-premiere-by-tofani.jpg
 bozza: false
 ---
